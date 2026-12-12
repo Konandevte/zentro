@@ -333,6 +333,18 @@ body:before{
   .float-card{font-size:12px;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ PRIVATE MESSAGING ============ */
+.chat{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.chat .bubble{max-width:min(78%,560px);margin:0;padding:10px 13px;border-radius:13px;background:#1a2440;color:var(--text);text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
+.chat .bubble.mine{align-self:flex-end;background:linear-gradient(135deg,#6338b8,#3156a7)}
+.chat .bubble .meta{display:block;font-size:10px;color:#c3cbe0;margin-top:5px;text-align:right}
+.chat .empty-chat{margin:auto;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.composer div{opacity:1}
+.composer input:disabled{opacity:.55}
+.composer button{border:0;border-radius:9px;background:var(--purple);color:white;font-weight:700;padding:9px 15px}
+.composer button:disabled{opacity:.4;cursor:not-allowed}
+
 </style>
 </head>
 
@@ -507,7 +519,7 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
     <div class="main-head" id="mainHead"></div>
     <div class="stage" id="stage"></div>
     <div class="chat" id="chat"></div>
-    <div class="composer"><div><input type="text" id="composerInput" placeholder="Messages are coming soon" disabled><span>😊</span></div></div>
+    <div class="composer"><div><input type="text" id="composerInput" placeholder="Select a friend to start chatting" maxlength="2000" disabled><button type="button" id="sendMessageButton" disabled>Send</button></div></div>
   </section>
 
   <aside class="right-col" id="rightCol"></aside>
@@ -680,7 +692,11 @@ const state = {
   requests: [],        // raw friend_requests rows involving me
   online: new Set(),
   presence: null,
-  reqChannel: null
+  reqChannel: null,
+  activeConversationId: null,
+  messageChannel: null,
+  chatToken: 0,
+  messages: []
 };
 
 /* ================= DASHBOARD START ================= */
@@ -851,14 +867,16 @@ function renderList() {
 
   if (state.view === "dms") {
     title.textContent = "Direct Messages";
-    filterBox.classList.add("hidden");
-    list.innerHTML = '<div class="empty"><b>Direct messages are coming soon</b>Soon you will be able to chat privately with your friends here. For now, add friends and see who is online.</div>';
+    filterBox.classList.remove("hidden");
+    const q = state.filter.trim().toLowerCase();
+    const rows = state.friends.filter(f => !q || f.username.toLowerCase().includes(q) || (f.display_name || "").toLowerCase().includes(q));
+    list.innerHTML = rows.length ? rows.map(friendCard).join("") : '<div class="empty"><b>No friends yet</b>Add a friend first, then open a private conversation here.</div>';
     return;
   }
   if (state.view === "groups") {
     title.textContent = "Group Chats";
     filterBox.classList.add("hidden");
-    list.innerHTML = '<div class="empty"><b>Group chats are coming soon</b>You will be able to create groups, invite friends and talk together.</div>';
+    list.innerHTML = '<div class="empty"><b>Group chats are coming next</b>Private messaging is now being connected. Group conversations will be added in a later update.</div>';
     return;
   }
 
@@ -870,51 +888,32 @@ function renderList() {
     title.textContent = state.tab === "online" ? "Friends Activity" : "All Friends";
     let rows = state.friends.filter(match);
     if (state.tab === "online") rows = rows.filter(f => isOnline(f.id));
-
     if (!rows.length) {
-      if (!state.friends.length) {
-        list.innerHTML = '<div class="empty"><b>No friends yet</b>Find people by username and send them a request.<br><br><button class="pill" type="button" onclick="openAddFriend()">Add a friend</button></div>';
-      } else if (q) {
-        list.innerHTML = '<div class="empty"><b>No matches</b>No friends match “' + esc(state.filter) + '”.</div>';
-      } else {
-        list.innerHTML = '<div class="empty"><b>Nobody is online</b>Your friends will show up here when they open ZENTRO.</div>';
-      }
+      if (!state.friends.length) list.innerHTML = '<div class="empty"><b>No friends yet</b>Find people by username and send them a request.<br><br><button class="pill" type="button" onclick="openAddFriend()">Add a friend</button></div>';
+      else if (q) list.innerHTML = '<div class="empty"><b>No matches</b>No friends match “' + esc(state.filter) + '”.</div>';
+      else list.innerHTML = '<div class="empty"><b>Nobody is online</b>Your friends will show up here when they open ZENTRO.</div>';
       return;
     }
     list.innerHTML = rows.map(friendCard).join("");
     return;
   }
-
   if (state.tab === "pending") {
     title.textContent = "Pending Requests";
     const inc = state.incoming.filter(r => match(r.profile));
     const out = state.outgoing.filter(r => match(r.profile));
-    if (!inc.length && !out.length) {
-      list.innerHTML = '<div class="empty"><b>No pending requests</b>Requests you send or receive will appear here.</div>';
-      return;
-    }
+    if (!inc.length && !out.length) { list.innerHTML = '<div class="empty"><b>No pending requests</b>Requests you send or receive will appear here.</div>'; return; }
     let html = "";
     if (inc.length) {
       html += '<div class="sub-label">Received · ' + inc.length + "</div>";
-      html += inc.map(r =>
-        '<div class="card" style="cursor:default">' + avatarHTML(r.profile, "", undefined) +
-        '<div class="info"><b>' + esc(r.profile.display_name || r.profile.username) + "</b><span>@" + esc(r.profile.username) + "</span></div>" +
-        '<div class="acts"><button class="pill" type="button" data-accept="' + esc(r.req.id) + '">Accept</button>' +
-        '<button class="pill danger" type="button" data-decline="' + esc(r.req.id) + '">Decline</button></div></div>'
-      ).join("");
+      html += inc.map(r => `<div class="card" style="cursor:default">${avatarHTML(r.profile, "", undefined)}<div class="info"><b>${esc(r.profile.display_name || r.profile.username)}</b><span>@${esc(r.profile.username)}</span></div><div class="acts"><button class="pill" type="button" data-accept="${esc(r.req.id)}">Accept</button><button class="pill danger" type="button" data-decline="${esc(r.req.id)}">Decline</button></div></div>`).join("");
     }
     if (out.length) {
       html += '<div class="sub-label">Sent · ' + out.length + "</div>";
-      html += out.map(r =>
-        '<div class="card" style="cursor:default">' + avatarHTML(r.profile, "", undefined) +
-        '<div class="info"><b>' + esc(r.profile.display_name || r.profile.username) + "</b><span>@" + esc(r.profile.username) + " · waiting for reply</span></div>" +
-        '<span class="pill ghost">Pending</span></div>'
-      ).join("");
+      html += out.map(r => `<div class="card" style="cursor:default">${avatarHTML(r.profile, "", undefined)}<div class="info"><b>${esc(r.profile.display_name || r.profile.username)}</b><span>@${esc(r.profile.username)} · waiting for reply</span></div><span class="pill ghost">Pending</span></div>`).join("");
     }
     list.innerHTML = html;
     return;
   }
-
   title.textContent = "Blocked";
   list.innerHTML = '<div class="empty"><b>No blocked users</b>Blocking is coming soon.</div>';
 }
@@ -924,41 +923,88 @@ function selectedProfile() {
 }
 
 function renderMain() {
-  const head = $("mainHead");
-  const stage = $("stage");
-  const chat = $("chat");
-  const f = state.view === "friends" ? selectedProfile() : null;
-
+  const head = $("mainHead"), stage = $("stage"), chat = $("chat");
+  const composer = $("composerInput"), sendButton = $("sendMessageButton");
+  const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
   if (!f) {
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div><h2>Welcome to ZENTRO</h2><small>Pick a friend to see their profile</small></div>';
-    stage.innerHTML = '<div class="stage-box"><div><div class="logo-z" style="margin:0 auto;width:54px;height:54px;font-size:28px">Z</div><b>Your squad hub</b><span>Add friends, check who is online and get ready for voice and chat.</span></div></div>';
-    chat.innerHTML = '<div class="bubble">Messages will appear here once direct messages are ready.</div>';
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div><h2>Welcome to ZENTRO</h2><small>Pick a friend to see their profile and start a private chat</small></div>';
+    stage.innerHTML = '<div class="stage-box"><div><div class="logo-z" style="margin:0 auto;width:54px;height:54px;font-size:28px">Z</div><b>Your squad hub</b><span>Choose one of your accepted friends to open a private conversation.</span></div></div>';
+    chat.innerHTML = '<div class="empty-chat">Your private messages will appear here.</div>';
+    composer.disabled = true; composer.placeholder = "Select a friend to start chatting"; sendButton.disabled = true;
     return;
   }
-
   const on = isOnline(f.id);
-  head.innerHTML =
-    '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' +
-    avatarHTML(f, "sm", on) +
-    '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? "Online now" : "Offline") + " · @" + esc(f.username) + "</small></div>" +
-    '<div class="call-pill">📞 Voice calls coming soon</div>';
+  head.innerHTML = `<button class="icon-btn back" type="button" onclick="backToList()">←</button>${avatarHTML(f, "sm", on)}<div><h2>${esc(f.display_name || f.username)}</h2><small>${on ? "Online now" : "Offline"} · @${esc(f.username)}</small></div><div class="call-pill">🔒 Private conversation</div>`;
+  stage.innerHTML = '<div class="stage-box"><div>' + avatarHTML(f, "lg", on).replace('class="avatar lg"', 'class="avatar lg" style="margin:0 auto;background:' + avatarColor(f.display_name || f.username) + '"') + '<b>Private chat</b><span>Messages are visible only to members of this conversation.</span></div></div>';
+  composer.disabled = !state.activeConversationId;
+  composer.placeholder = state.activeConversationId ? "Write a message…" : "Opening private conversation…";
+  sendButton.disabled = !state.activeConversationId;
+  renderMessages();
+}
 
-  stage.innerHTML =
-    '<div class="stage-box"><div>' + avatarHTML(f, "lg", on).replace('class="avatar lg"', 'class="avatar lg" style="margin:0 auto;background:' + avatarColor(f.display_name || f.username) + '"') +
-    '<b>Voice &amp; video call</b><span>Call controls will go live in a future update.</span></div></div>' +
-    '<div class="controls">' +
-    '<button class="ctl" type="button" title="Mute" onclick="soon(\'Voice calls\')">🎙</button>' +
-    '<button class="ctl" type="button" title="Deafen" onclick="soon(\'Voice calls\')">🎧</button>' +
-    '<button class="ctl" type="button" title="Share screen" onclick="soon(\'Screen sharing\')">🖥</button>' +
-    '<button class="ctl" type="button" title="Camera" onclick="soon(\'Video calls\')">📹</button>' +
-    '<button class="ctl end" type="button" title="End call" onclick="soon(\'Voice calls\')">✕</button></div>';
+function renderMessages() {
+  const chat = $("chat");
+  if (!state.activeConversationId) { chat.innerHTML = '<div class="empty-chat">Opening your private conversation…</div>'; return; }
+  if (!state.messages.length) { chat.innerHTML = '<div class="empty-chat">No messages yet. Say hello to start the conversation.</div>'; return; }
+  chat.innerHTML = state.messages.map(m => {
+    const mine = m.sender_id === state.me.id;
+    const when = new Date(m.created_at).toLocaleString();
+    return '<div class="bubble' + (mine ? ' mine' : '') + '">' + esc(m.content) + '<span class="meta">' + (mine ? 'You' : 'Friend') + ' · ' + esc(when) + '</span></div>';
+  }).join("");
+  chat.scrollTop = chat.scrollHeight;
+}
 
-  chat.innerHTML = '<div class="bubble">Direct messages with ' + esc(f.display_name || f.username) + ' are coming soon.</div>';
+async function stopMessageListener() {
+  if (state.messageChannel) { await db.removeChannel(state.messageChannel); state.messageChannel = null; }
+  state.activeConversationId = null;
+  state.messages = [];
+}
+
+async function openDirectChat(friendId) {
+  const friend = state.friends.find(x => x.id === friendId);
+  if (!friend || !state.me) return;
+  const token = ++state.chatToken;
+  await stopMessageListener();
+  if (token !== state.chatToken) return;
+  renderMain();
+  try {
+    const { data: conversationId, error: rpcError } = await db.rpc("get_or_create_direct_conversation", { other_user_id: friendId });
+    if (rpcError) throw rpcError;
+    if (token !== state.chatToken) return;
+    state.activeConversationId = conversationId;
+    const { data, error } = await db.from("messages").select("id,conversation_id,sender_id,content,created_at").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(100);
+    if (error) throw error;
+    if (token !== state.chatToken) return;
+    state.messages = data || [];
+    state.messageChannel = db.channel("messages-" + conversationId + "-" + state.me.id)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + conversationId }, payload => {
+        if (token !== state.chatToken || !payload.new) return;
+        if (!state.messages.some(m => m.id === payload.new.id)) { state.messages.push(payload.new); renderMessages(); }
+      }).subscribe();
+    renderMain();
+  } catch (error) {
+    console.error("Private chat error:", error);
+    toast("Could not open chat: " + (error.message || "unknown error"), true);
+    $("chat").innerHTML = '<div class="empty-chat">Could not open this conversation. Check that the Private Messaging SQL setup ran successfully.</div>';
+  }
+}
+
+async function sendCurrentMessage() {
+  const input = $("composerInput"), content = input.value.trim();
+  if (!content || content.length > 2000 || !state.activeConversationId || !state.me) return;
+  const button = $("sendMessageButton"); button.disabled = true;
+  try {
+    const { data, error } = await db.from("messages").insert({ conversation_id: state.activeConversationId, sender_id: state.me.id, content }).select("id,conversation_id,sender_id,content,created_at").single();
+    if (error) throw error;
+    if (!state.messages.some(m => m.id === data.id)) state.messages.push(data);
+    input.value = ""; renderMessages();
+  } catch (error) { console.error("Send message error:", error); toast("Message not sent: " + (error.message || "unknown error"), true); }
+  finally { button.disabled = !state.activeConversationId; input.focus(); }
 }
 
 function renderRight() {
   const box = $("rightCol");
-  const f = state.view === "friends" ? selectedProfile() : null;
+  const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
   const p = f || state.profile;
   if (!p) { box.innerHTML = ""; return; }
   const own = !f;
@@ -982,6 +1028,9 @@ $("nav").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-view]");
   if (!b) return;
   state.view = b.dataset.view;
+  state.selectedId = null;
+  state.chatToken++;
+  stopMessageListener();
   $("app").classList.remove("show-main");
   renderAll();
 });
@@ -998,6 +1047,11 @@ $("friendFilter").addEventListener("input", (e) => {
   renderList();
 });
 
+$("sendMessageButton").addEventListener("click", sendCurrentMessage);
+$("composerInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrentMessage(); }
+});
+
 $("list").addEventListener("click", async (e) => {
   const sel = e.target.closest("[data-select]");
   const acc = e.target.closest("[data-accept]");
@@ -1009,6 +1063,7 @@ $("list").addEventListener("click", async (e) => {
     state.selectedId = sel.dataset.select;
     $("app").classList.add("show-main");
     renderAll();
+    if (state.view === "dms" || state.view === "friends") await openDirectChat(state.selectedId);
   }
 });
 
@@ -1157,6 +1212,8 @@ async function logout() {
   try {
     if (state.presence) { await db.removeChannel(state.presence); state.presence = null; }
     if (state.reqChannel) { await db.removeChannel(state.reqChannel); state.reqChannel = null; }
+    if (state.messageChannel) { await db.removeChannel(state.messageChannel); state.messageChannel = null; }
+    state.activeConversationId = null; state.messages = []; state.chatToken++;
     const { error } = await db.auth.signOut();
     if (error) throw error;
   } catch (error) {
