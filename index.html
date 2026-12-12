@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,367 +7,344 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1424'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='%23ff3155' font-family='Arial' font-weight='bold'%3EZ%3C/text%3E%3C/svg%3E">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --red:#ff3155;
   --cyan:#22d9ff;
-  --bg:#070c18;
-  --muted:#9aaac2;
+  --purple:#8b5cf6;
+  --purple2:#7c3aed;
+  --teal:#14a5a8;
+  --bg:#0b0f1d;
+  --panel:#111628;
+  --panel2:#161c32;
+  --line:#242c47;
+  --text:#e8ecf8;
+  --muted:#8c97b3;
+  --green:#2fd27a;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
   margin:0;
-  min-height:100vh;
-  color:white;
-  font-family:Inter,sans-serif;
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
   background:
-    radial-gradient(ellipse at 10% 90%,#47122c55,transparent 40%),
-    radial-gradient(ellipse at 90% 10%,#063c6555,transparent 45%),
+    radial-gradient(ellipse at 8% 92%,#47122c55,transparent 42%),
+    radial-gradient(ellipse at 92% 8%,#063c6555,transparent 45%),
     linear-gradient(135deg,#070b16,#0a1424 55%,#07101d);
+  background-attachment:fixed;
 }
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.23;
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* ============ LOGIN PAGE ============ */
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
   background-image:
     linear-gradient(#7895b51c 1px,transparent 1px),
     linear-gradient(90deg,#7895b51c 1px,transparent 1px);
   background-size:55px 55px;
 }
-.page {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:35px 5%;
-}
-.layout {
-  width:1120px;
-  max-width:100%;
-  display:grid;
-  grid-template-columns:435px 1fr;
-  align-items:center;
-  gap:85px;
-}
-.auth-panel {
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 5%;position:relative}
+.layout{width:1120px;max-width:100%;display:grid;grid-template-columns:435px 1fr;align-items:center;gap:85px}
+
+.auth-panel{position:relative;padding:3px;filter:drop-shadow(0 25px 50px #000a)}
+.auth-inner{
   position:relative;
-  background:linear-gradient(145deg,#192438,#101827 65%,#111b2c);
-  border:1px solid #43536c;
-  box-shadow:0 25px 70px #0009,0 0 30px #1abfff17;
-  clip-path:polygon(0 25px,25px 0,calc(100% - 25px) 0,100% 25px,100% calc(100% - 25px),calc(100% - 25px) 100%,25px 100%,0 calc(100% - 25px));
+  background:linear-gradient(150deg,#192438,#0f1726 65%,#111b2c);
+  clip-path:polygon(0 24px,24px 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0 calc(100% - 24px));
+  border:1px solid #3a4a64;
 }
-.auth-panel:after {
-  content:"";
-  position:absolute;
-  width:130px;
-  height:4px;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-  background:var(--red);
-  box-shadow:0 0 15px var(--red);
+.auth-panel:before,.auth-panel:after{
+  content:"";position:absolute;width:110px;height:4px;left:50%;transform:translateX(-50%);
+  background:var(--red);box-shadow:0 0 16px var(--red);z-index:2;
 }
-.brand {
-  text-align:center;
-  padding:32px 20px 25px;
-  background:linear-gradient(180deg,#1c293e,#172235);
-  border-bottom:1px solid #34465f;
-}
-.brand-mark {
-  font-family:Orbitron,sans-serif;
-  font-size:54px;
-  font-weight:900;
-  display:inline-block;
-  margin-right:12px;
-  color:#ff496b;
+.auth-panel:before{top:0}
+.auth-panel:after{bottom:0}
+.corner{position:absolute;width:46px;height:46px;border:2px solid var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));z-index:2;pointer-events:none}
+.corner.tl{top:0;left:0;border-right:0;border-bottom:0;clip-path:polygon(0 0,100% 0,100% 6px,24px 6px,6px 24px,6px 100%,0 100%)}
+.corner.tr{top:0;right:0;border-left:0;border-bottom:0}
+.corner.bl{bottom:0;left:0;border-right:0;border-top:0}
+.corner.br{bottom:0;right:0;border-left:0;border-top:0}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;padding:34px 20px 24px;background:linear-gradient(180deg,#1c293e,#172235);border-bottom:1px solid #34465f}
+.brand-mark{
+  font-family:Orbitron,sans-serif;font-size:54px;font-weight:900;line-height:1;color:#ff496b;
   text-shadow:2px 2px 0 #7c1732,4px 4px 0 #35172b,0 0 18px #ff3155;
 }
-.brand-name {display:inline-block;vertical-align:8px;text-align:left}
-.brand-name h1 {
-  margin:0;
-  font-family:Orbitron,sans-serif;
-  font-size:29px;
-  letter-spacing:2px;
-  color:#ff5571;
+.brand-name h1{margin:0;font-family:Orbitron,sans-serif;font-size:29px;letter-spacing:2px;color:#ff5571}
+.brand-name p{margin:4px 0 0;font-family:Rajdhani,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;color:#54dfff}
+
+.tabs{display:flex;background:#111b2c}
+.tab{
+  flex:1;border:0;padding:15px 8px;color:#8ea4c1;background:transparent;font-weight:700;
+  font-family:Rajdhani,sans-serif;font-size:17px;letter-spacing:1px;border-bottom:2px solid #30435b;transition:.2s;
 }
-.brand-name p {
-  margin:4px 0 0;
-  font-family:Rajdhani,sans-serif;
-  font-size:15px;
-  font-weight:700;
-  letter-spacing:2px;
-  color:#54dfff;
+.tab:hover{color:#fff}
+.tab.active{color:#fff;background:linear-gradient(180deg,#ff315522,#ff315506);border-bottom-color:var(--red)}
+.tab.active.reg{background:linear-gradient(180deg,#22d9ff1c,#22d9ff05);border-bottom-color:var(--cyan)}
+
+.form-area{padding:30px 31px 24px}
+.form-area h2{text-align:center;margin:0 0 7px;font-size:23px}
+.subtitle{text-align:center;color:#9aa9c0;font-size:13px;margin:0 0 26px}
+.field{margin-bottom:17px}
+.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:600}
+.input-wrap{position:relative}
+.input-wrap input{
+  width:100%;height:46px;color:#fff;padding:0 44px;background:linear-gradient(180deg,#253148,#1b2639);
+  border:1px solid #485a74;border-radius:9px;outline:none;font-size:14px;box-shadow:inset 0 3px 8px #0004;transition:.2s;
 }
-.tabs {display:flex;background:#111b2c}
-.tab {
-  width:50%;
-  border:0;
-  padding:15px 8px;
-  color:#8ea4c1;
-  background:transparent;
-  font-weight:800;
-  cursor:pointer;
-  font-family:Rajdhani,sans-serif;
-  font-size:17px;
-  letter-spacing:1px;
-  border-bottom:2px solid #30435b;
+.input-wrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #22d9ff19,0 0 15px #22d9ff20}
+.input-wrap input::placeholder{color:#8997ad}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9eb1ca;pointer-events:none;font-size:15px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#9eb1ca;font-size:12px;font-weight:700;padding:8px;letter-spacing:.5px}
+.eye:hover{color:#fff}
+.main-button{
+  width:100%;height:48px;border:1px solid #ff7890;border-radius:9px;color:#fff;font-family:Rajdhani,sans-serif;
+  font-weight:700;font-size:19px;letter-spacing:1px;background:linear-gradient(105deg,#ff244b,#d91f52 48%,#078ddc);
+  box-shadow:0 5px 0 #79172f,0 9px 22px #ff315544;transition:.15s;
 }
-.tab.active {
-  color:white;
-  background:linear-gradient(180deg,#ff31551b,#ff315508);
-  border-bottom:2px solid var(--red);
+.main-button:hover{filter:brightness(1.15)}
+.main-button:active{transform:translateY(4px);box-shadow:0 1px 0 #79172f}
+.main-button:disabled{opacity:.65;cursor:wait}
+.message{display:none;margin-top:16px;padding:12px;border-radius:8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.message.error{display:block;color:#ffb7c3;background:#ff31551a;border:1px solid #ff315566}
+.message.success{display:block;color:#a7f5d1;background:#18c78c17;border:1px solid #18c78c66}
+.bottom-text{text-align:center;color:#9aa9c0;font-size:13px;padding:18px 0 6px}
+.bottom-text a{color:#8ebdff;text-decoration:none}
+.bottom-text a:hover{text-decoration:underline}
+
+.hero{position:relative;min-width:0;text-align:center}
+.hero-title{
+  font-family:Orbitron,sans-serif;font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.25;letter-spacing:2px;margin:0 0 14px;
+  background:linear-gradient(100deg,#ff4569,#fff 48%,#36dfff);color:transparent;background-clip:text;-webkit-background-clip:text;
 }
-.form-area {padding:30px 31px 25px}
-.form-area h2 {text-align:center;margin:0 0 7px;font-size:23px}
-.subtitle {
-  text-align:center;
-  color:#9aa9c0;
-  font-size:12px;
-  margin:0 0 28px;
+.hero-subtitle{color:#9baec7;font-size:15px;line-height:1.8;max-width:460px;margin:auto}
+.visual{position:relative;height:330px;margin:30px auto 22px;perspective:900px}
+.orb{
+  position:absolute;width:220px;height:220px;left:50%;top:50px;transform:translateX(-50%) rotateX(18deg) rotateY(-15deg);
+  border-radius:50%;border:2px solid #31d9ff88;background:radial-gradient(circle,#103b65 0%,#102039 55%,#07101e 72%);
+  box-shadow:0 0 25px #1ccfff55,inset 0 0 30px #24cfff33;animation:float 5s ease-in-out infinite;
 }
-.field {margin-bottom:17px}
-.field label {display:block;margin-bottom:9px;font-size:13px;font-weight:600}
-.input-wrap {position:relative}
-.input-wrap input {
-  width:100%;
-  height:46px;
-  color:white;
-  padding:0 43px;
-  background:linear-gradient(180deg,#253148,#1b2639);
-  border:1px solid #485a74;
-  border-radius:9px;
-  outline:none;
-  font-size:13px;
-  box-shadow:inset 0 3px 8px #0004;
+.orb:before,.orb:after{content:"";position:absolute;inset:-17px;border-radius:50%;border:2px solid transparent;border-top-color:var(--red);border-bottom-color:var(--cyan);transform:rotateX(65deg) rotateZ(20deg)}
+.orb:after{inset:-31px;transform:rotateX(65deg) rotateZ(-35deg)}
+.orb-center{position:absolute;inset:0;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-size:90px;font-weight:900;color:#ff496b;text-shadow:0 0 18px #ff3155,5px 5px 0 #4a1835}
+.float-card{
+  position:absolute;padding:12px 17px;background:linear-gradient(135deg,#1d2d48ee,#101b2eee);border:1px solid #35cfff88;
+  border-radius:12px;color:#d7f8ff;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:1px;box-shadow:0 10px 25px #0008;
+  animation:float 4s ease-in-out infinite;white-space:nowrap;
 }
-.input-wrap input:focus {
-  border-color:var(--cyan);
-  box-shadow:0 0 0 3px #22d9ff19,0 0 15px #22d9ff20;
+.card-one{left:0;top:65px;border-color:#ff557188}
+.card-two{right:0;top:105px;animation-delay:.8s}
+.card-three{left:8%;bottom:34px;animation-delay:1.4s}
+.card-four{right:6%;bottom:14px;animation-delay:.5s;border-color:#ff557188}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.features{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.feature{border:1px solid #344d68;background:#152238aa;color:#b9d5eb;padding:10px 15px;border-radius:9px;font-size:13px}
+.feature span{color:var(--cyan);margin-right:6px}
+.footer{text-align:center;margin-top:28px;font-size:12px;color:#62738c}
+
+/* ============ DASHBOARD ============ */
+.app{
+  height:100vh;height:100dvh;display:grid;
+  grid-template-columns:250px 290px minmax(0,1fr) 270px;
+  background:#0c1020;position:relative;z-index:1;
 }
-.input-wrap input::placeholder {color:#8997ad}
-.input-icon {
-  position:absolute;
-  left:14px;
-  top:13px;
-  color:#9eb1ca;
-  pointer-events:none;
+.app:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 0%,#8b5cf61a,transparent 50%),radial-gradient(ellipse at 0% 100%,#22d9ff10,transparent 45%);pointer-events:none}
+.app>*{position:relative}
+
+.sidebar{background:#0e1326;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 16px 0;min-height:0}
+.logo{display:flex;align-items:center;gap:11px;margin-bottom:22px;padding:0 4px}
+.logo-z{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:22px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;box-shadow:0 0 18px #8b5cf655;
 }
-.eye {
-  position:absolute;
-  right:12px;
-  top:11px;
-  border:0;
-  background:transparent;
-  color:#9eb1ca;
-  cursor:pointer;
-  font-size:17px;
+.logo-text b{display:block;font-family:Orbitron,sans-serif;font-size:21px;letter-spacing:1.5px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-text small{color:var(--muted);font-size:11.5px}
+.side-btn{
+  width:100%;height:42px;border:0;border-radius:9px;color:#fff;font-weight:600;font-size:14px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;
 }
-.main-button {
-  width:100%;
-  height:47px;
-  border:1px solid #ff7890;
-  border-radius:9px;
-  color:white;
-  font-family:Rajdhani,sans-serif;
-  font-weight:800;
-  font-size:18px;
-  letter-spacing:1px;
-  cursor:pointer;
-  background:linear-gradient(105deg,#ff244b,#d91f52 48%,#078ddc);
-  box-shadow:0 5px 0 #79172f,0 9px 22px #ff315544;
-  transition:.15s;
+.side-btn.add{background:linear-gradient(180deg,#9566fb,#7c3aed);box-shadow:0 4px 14px #7c3aed55}
+.side-btn.group{background:linear-gradient(180deg,#1b9a9d,#137f84)}
+.side-btn:hover{filter:brightness(1.12)}
+.nav{margin:14px 0 6px}
+.nav button{
+  width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#b9c2da;
+  font-size:14.5px;font-weight:500;text-align:left;margin-bottom:3px;transition:.15s;
 }
-.main-button:hover {filter:brightness(1.15)}
-.main-button:active {transform:translateY(4px)}
-.main-button:disabled {opacity:.65;cursor:wait}
-.message {
-  display:none;
-  margin-top:17px;
-  padding:12px;
-  border-radius:8px;
-  font-size:12px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+.nav button:hover{background:#171e38;color:#fff}
+.nav button.active{background:#1c2342;color:#fff}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.nav .count{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:2px 7px}
+.side-title{margin:16px 6px 8px;font-size:15px;font-weight:700;color:#fff}
+.side-scroll{flex:1;overflow-y:auto;min-height:0}
+.empty-mini{color:var(--muted);font-size:13px;line-height:1.6;padding:6px 8px}
+.userbar{
+  margin:0 -16px;padding:14px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#0b1022;
 }
-.message.error {
-  display:block;
-  color:#ffb7c3;
-  background:#ff31551a;
-  border:1px solid #ff315566;
+.userbar .who{min-width:0;flex:1}
+.userbar .who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userbar .who span{font-size:12px;color:var(--green)}
+.icon-btn{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#9aa6c4;font-size:15px;display:grid;place-items:center}
+.icon-btn:hover{background:#1a2140;color:#fff}
+
+.avatar{
+  position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-family:Orbitron,sans-serif;font-weight:700;font-size:16px;color:#fff;
 }
-.message.success {
-  display:block;
-  color:#a7f5d1;
-  background:#18c78c17;
-  border:1px solid #18c78c66;
+.avatar.sm{width:36px;height:36px;font-size:13px}
+.avatar.lg{width:88px;height:88px;font-size:32px}
+.avatar .dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#59627c;border:2px solid #0e1326}
+.avatar .dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.avatar.lg .dot{width:18px;height:18px;right:2px;bottom:2px;border-width:3px}
+
+.list-col{background:#0f1428;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.list-tabs{display:flex;gap:4px;padding:18px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.list-tabs button{
+  border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:500;padding:0 8px 12px;border-bottom:2px solid transparent;white-space:nowrap;
 }
-.bottom-text {
-  text-align:center;
-  color:#9aa9c0;
-  font-size:12px;
-  padding:18px 0 8px;
+.list-tabs button:hover{color:#fff}
+.list-tabs button.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.list-head{padding:16px 16px 10px}
+.list-head h3{margin:0 0 10px;font-size:15px}
+.search{
+  width:100%;height:38px;border-radius:9px;border:1px solid var(--line);background:#141a33;color:#fff;padding:0 12px;font-size:13px;outline:none;
 }
-.bottom-text a {color:#8ebdff;text-decoration:none}
-.hidden {display:none!important}
-.hero {position:relative;min-width:0;text-align:center}
-.hero-title {
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(28px,4vw,48px);
-  font-weight:900;
-  line-height:1.25;
-  letter-spacing:2px;
-  margin:0 0 15px;
-  background:linear-gradient(100deg,#ff4569,#fff 48%,#36dfff);
-  color:transparent;
-  background-clip:text;
-  -webkit-background-clip:text;
+.search:focus{border-color:var(--purple)}
+.list{flex:1;overflow-y:auto;padding:4px 14px 16px;min-height:0}
+.card{
+  display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:11px;background:#131931;
+  cursor:pointer;transition:.15s;text-align:left;width:100%;color:inherit;
 }
-.hero-subtitle {
-  color:#9baec7;
-  font-size:14px;
-  line-height:1.8;
-  max-width:460px;
-  margin:auto;
+.card:hover{border-color:#3b4570;background:#171e3b}
+.card.selected{border-color:var(--purple);background:#1a1f42}
+.card .info{min-width:0;flex:1}
+.card .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info span.on{color:var(--green)}
+.pill{
+  border:0;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:700;color:#04202a;background:var(--cyan);
 }
-.visual {position:relative;height:310px;margin:32px auto 25px;perspective:900px}
-.orb {
-  position:absolute;
-  width:220px;
-  height:220px;
-  left:50%;
-  top:45px;
-  transform:translateX(-50%) rotateX(18deg) rotateY(-15deg);
-  border-radius:50%;
-  border:2px solid #31d9ff88;
-  background:radial-gradient(circle,#103b65 0%,#102039 55%,#07101e 72%);
-  box-shadow:0 0 25px #1ccfff55,inset 0 0 30px #24cfff33;
-  animation:float 5s ease-in-out infinite;
+.pill:hover{filter:brightness(1.1)}
+.pill.ghost{background:#222a4a;color:#c9d2ee}
+.pill.danger{background:#3a1822;color:#ff8da1}
+.pill:disabled{opacity:.5;cursor:default}
+.card .acts{display:flex;gap:6px}
+.empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+.empty b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
+.sub-label{margin:10px 2px 10px;font-size:12px;color:var(--muted);font-weight:600}
+
+.main-col{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.main-head{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);background:#0e1326}
+.main-head .back{display:none}
+.main-head h2{margin:0;font-size:18px}
+.main-head small{color:var(--muted);font-size:12.5px}
+.call-pill{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid #2b3560;background:#141a36;border-radius:99px;padding:9px 16px;font-size:13px;color:#aab4d2;white-space:nowrap}
+.stage{padding:20px 22px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.stage-box{
+  width:100%;max-width:640px;aspect-ratio:16/8;border-radius:14px;border:1px dashed #34406a;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#1d2550,#0e1326 70%);padding:16px;
 }
-.orb:before,.orb:after {
-  content:"";
-  position:absolute;
-  inset:-17px;
-  border-radius:50%;
-  border:2px solid transparent;
-  border-top-color:var(--red);
-  border-bottom-color:var(--cyan);
-  transform:rotateX(65deg) rotateZ(20deg);
+.stage-box b{display:block;font-size:15px;margin:10px 0 4px}
+.stage-box span{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:10px;padding:8px 12px;background:#0c1124;border:1px solid var(--line);border-radius:99px}
+.ctl{width:40px;height:40px;border-radius:50%;border:0;background:#1a2142;color:#aab4d2;font-size:16px;display:grid;place-items:center}
+.ctl.end{background:#b3223c;color:#fff}
+.ctl:hover{filter:brightness(1.2)}
+.chat{flex:1;overflow-y:auto;padding:14px 22px;min-height:0;border-top:1px solid var(--line)}
+.bubble{max-width:520px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;padding:18px 0}
+.composer{padding:14px 22px 18px}
+.composer div{display:flex;align-items:center;gap:10px;background:#141a33;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:46px;opacity:.7}
+.composer input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:14px}
+
+.right-col{background:#0e1326;padding:22px 20px;overflow-y:auto;min-height:0}
+.profile-card{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.profile-card .avatar{margin:0 auto 12px}
+.profile-card h3{margin:0;font-size:18px}
+.profile-card .handle{color:var(--cyan);font-size:13px;margin-top:2px}
+.profile-card .status-line{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.profile-card .status-line.on{color:var(--green)}
+.kv{font-size:13px;margin-bottom:14px}
+.kv small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.kv p{margin:0;line-height:1.6;color:#d6dcf0;overflow-wrap:anywhere}
+.soon{display:flex;align-items:center;gap:10px;padding:11px 4px;color:#9aa6c4;font-size:13.5px;border-top:1px solid var(--line)}
+.soon em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--purple);border:1px solid #3b2d73;border-radius:99px;padding:2px 8px}
+
+/* modal + toast */
+.overlay{position:fixed;inset:0;z-index:50;background:#03060fcc;display:grid;place-items:center;padding:18px}
+.modal{width:440px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;background:#111731;border:1px solid #333e6b;border-radius:16px;box-shadow:0 30px 80px #000a}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.modal-head h3{margin:0;font-size:18px}
+.modal p.hint{margin:0;padding:0 20px 14px;font-size:13px;color:var(--muted);line-height:1.6}
+.modal-body{padding:0 20px 20px;overflow-y:auto}
+.search-row{display:flex;gap:8px;margin-bottom:14px}
+.search-row .search{flex:1;height:42px}
+.search-row .pill{height:42px;padding:0 16px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;background:#1a2146;border:1px solid #3a4580;color:#fff;
+  padding:12px 18px;border-radius:10px;font-size:13.5px;box-shadow:0 12px 30px #0009;max-width:90vw;
 }
-.orb:after {inset:-31px;transform:rotateX(65deg) rotateZ(-35deg)}
-.orb-center {
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  font-family:Orbitron,sans-serif;
-  font-size:90px;
-  font-weight:900;
-  color:#ff496b;
-  text-shadow:0 0 18px #ff3155,5px 5px 0 #4a1835;
+.toast.err{border-color:#ff5571;background:#2a1220}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1200px){
+  .app{grid-template-columns:230px 280px minmax(0,1fr)}
+  .right-col{display:none}
 }
-.float-card {
-  position:absolute;
-  padding:12px 17px;
-  background:linear-gradient(135deg,#1d2d48ee,#101b2eee);
-  border:1px solid #35cfff88;
-  border-radius:12px;
-  color:#d7f8ff;
-  font-family:Rajdhani,sans-serif;
-  font-weight:700;
-  letter-spacing:1px;
-  box-shadow:0 10px 25px #0008;
-  animation:float 4s ease-in-out infinite;
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .sidebar{flex-direction:row;align-items:center;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .logo{margin:0}
+  .logo-text{display:none}
+  .side-btn{width:auto;padding:0 14px;margin:0;white-space:nowrap;flex:none}
+  .nav{display:flex;margin:0;gap:4px}
+  .nav button{width:auto;margin:0;padding:9px 12px;white-space:nowrap}
+  .nav .lbl{display:none}
+  .side-title,.side-scroll{display:none}
+  .userbar{margin:0 0 0 auto;padding:0;border:0;background:transparent;flex:none}
+  .userbar .who{display:none}
+  .list-col{border-right:0}
+  .main-col{display:none}
+  .app.show-main .list-col{display:none}
+  .app.show-main .main-col{display:flex}
+  .main-head .back{display:grid}
+  .call-pill{display:none}
 }
-.card-one {left:0;top:65px}
-.card-two {right:0;top:105px;animation-delay:.8s}
-.card-three {left:10%;bottom:30px;animation-delay:1.4s}
-.card-four {right:8%;bottom:10px;animation-delay:.5s}
-@keyframes float {0%,100%{translate:0 0}50%{translate:0 -12px}}
-.features {display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.feature {
-  border:1px solid #344d68;
-  background:#152238aa;
-  color:#b9d5eb;
-  padding:10px 15px;
-  border-radius:9px;
-  font-size:12px;
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr;gap:50px;max-width:440px}
+  .hero{order:-1}
+  .visual{height:260px;transform:scale(.85);margin:5px auto}
+  .hero-title{font-size:29px}
+  .page{padding:35px 18px}
 }
-.feature span {color:var(--cyan);margin-right:6px}
-.footer {text-align:center;margin-top:30px;font-size:11px;color:#62738c}
-.dashboard {width:100%;min-height:100vh;padding:35px;display:none}
-.dash-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  border-bottom:1px solid #31415a;
-  padding-bottom:20px;
+@media(max-width:420px){
+  .form-area{padding:25px 20px}
+  .brand-name h1{font-size:23px}
+  .brand-mark{font-size:43px}
+  .float-card{font-size:12px;padding:9px}
 }
-.dash-logo {
-  font-family:Orbitron,sans-serif;
-  color:var(--red);
-  font-size:27px;
-  text-shadow:0 0 15px #ff315566;
-}
-.dash-card {
-  max-width:650px;
-  margin:90px auto;
-  padding:45px 25px;
-  text-align:center;
-  border:1px solid #344d68;
-  border-radius:18px;
-  background:linear-gradient(145deg,#19263c,#0e1727);
-  box-shadow:0 20px 60px #0008;
-}
-.avatar {
-  width:85px;
-  height:85px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  margin:0 auto 20px;
-  font-family:Orbitron,sans-serif;
-  font-size:30px;
-  color:white;
-  background:linear-gradient(135deg,var(--red),#126de5);
-  box-shadow:0 0 25px #22d9ff55;
-}
-.logout {
-  padding:10px 18px;
-  border:1px solid #ff5571;
-  border-radius:8px;
-  color:white;
-  background:#ff315522;
-  cursor:pointer;
-}
-@media(max-width:850px) {
-  .layout {grid-template-columns:1fr;gap:50px;max-width:440px}
-  .hero {order:-1}
-  .visual {height:250px;transform:scale(.85);margin:5px auto}
-  .hero-title {font-size:29px}
-  .page {padding:35px 18px}
-}
-@media(max-width:420px) {
-  .form-area {padding:25px 20px}
-  .brand-name h1 {font-size:23px}
-  .brand-mark {font-size:43px}
-  .float-card {font-size:12px;padding:9px}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 
 <body>
 
+<!-- ================= LOGIN / REGISTER ================= -->
 <div class="page" id="authPage">
 <main class="layout">
 
 <section class="auth-panel">
+<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+<div class="auth-inner">
 <header class="brand">
 <span class="brand-mark">Z</span>
 <div class="brand-name">
@@ -379,7 +355,7 @@ body:before {
 
 <div class="tabs">
 <button class="tab active" id="loginTab" type="button" onclick="showLogin()">● LOGIN</button>
-<button class="tab" id="registerTab" type="button" onclick="showRegister()">♙ REGISTER</button>
+<button class="tab reg" id="registerTab" type="button" onclick="showRegister()">+ REGISTER</button>
 </div>
 
 <div class="form-area">
@@ -392,17 +368,17 @@ body:before {
 <div class="field">
 <label for="loginUsername">Username</label>
 <div class="input-wrap">
-<span class="input-icon">♙</span>
-<input id="loginUsername" type="text" placeholder="Enter your username" maxlength="20" required>
+<span class="input-icon">👤</span>
+<input id="loginUsername" type="text" placeholder="Enter your username" maxlength="20" autocomplete="username" required>
 </div>
 </div>
 
 <div class="field">
 <label for="loginPassword">Password</label>
 <div class="input-wrap">
-<span class="input-icon">♙</span>
-<input id="loginPassword" type="password" placeholder="Enter your password" required>
-<button class="eye" type="button" onclick="togglePassword('loginPassword',this)">◉</button>
+<span class="input-icon">🔒</span>
+<input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button class="eye" type="button" onclick="togglePassword('loginPassword',this)">SHOW</button>
 </div>
 </div>
 
@@ -418,15 +394,15 @@ body:before {
 <div class="field">
 <label for="registerUsername">Username</label>
 <div class="input-wrap">
-<span class="input-icon">♙</span>
-<input id="registerUsername" type="text" placeholder="Choose a username" minlength="3" maxlength="20" required>
+<span class="input-icon">👤</span>
+<input id="registerUsername" type="text" placeholder="Choose a username" minlength="3" maxlength="20" autocomplete="username" required>
 </div>
 </div>
 
 <div class="field">
 <label for="registerAge">Age</label>
 <div class="input-wrap">
-<span class="input-icon">◷</span>
+<span class="input-icon">🎂</span>
 <input id="registerAge" type="number" placeholder="Enter your age" min="13" max="120" required>
 </div>
 </div>
@@ -434,17 +410,18 @@ body:before {
 <div class="field">
 <label for="registerPassword">Password</label>
 <div class="input-wrap">
-<span class="input-icon">♙</span>
-<input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" required>
-<button class="eye" type="button" onclick="togglePassword('registerPassword',this)">◉</button>
+<span class="input-icon">🔒</span>
+<input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+<button class="eye" type="button" onclick="togglePassword('registerPassword',this)">SHOW</button>
 </div>
 </div>
 
 <div class="field">
 <label for="registerConfirmPassword">Confirm password</label>
 <div class="input-wrap">
-<span class="input-icon">♙</span>
-<input id="registerConfirmPassword" type="password" placeholder="Enter password again" minlength="8" required>
+<span class="input-icon">🔒</span>
+<input id="registerConfirmPassword" type="password" placeholder="Enter password again" minlength="8" autocomplete="new-password" required>
+<button class="eye" type="button" onclick="togglePassword('registerConfirmPassword',this)">SHOW</button>
 </div>
 </div>
 
@@ -458,25 +435,23 @@ body:before {
 New to Zentro? <a href="#" onclick="showRegister();return false;">Create an account</a>
 </div>
 </div>
+</div>
 </section>
 
 <section class="hero">
-<h2 class="hero-title">TALK. CHAT. VIBE.</h2>
-<p class="hero-subtitle">
-Your squad. Your conversations. Your world.
-Connect with friends and build your community.
-</p>
+<h2 class="hero-title">TALK · GAME · VIBE</h2>
+<p class="hero-subtitle">Your squad. Your conversations. Your world. Connect with friends and build your community.</p>
 
 <div class="visual">
 <div class="orb"><div class="orb-center">Z</div></div>
-<div class="float-card card-one">🎙 SQUAD VOICE</div>
+<div class="float-card card-one">🎙 SQUAD VOICE #01</div>
 <div class="float-card card-two">💬 GUILD CHAT</div>
 <div class="float-card card-three">⚡ CONNECT</div>
 <div class="float-card card-four">🎮 GAME TOGETHER</div>
 </div>
 
 <div class="features">
-<div class="feature"><span>●</span> Voice chat</div>
+<div class="feature"><span>●</span> Friends</div>
 <div class="feature"><span>●</span> Private messages</div>
 <div class="feature"><span>●</span> Your community</div>
 </div>
@@ -487,248 +462,745 @@ Connect with friends and build your community.
 </main>
 </div>
 
-<div class="dashboard" id="dashboard">
-<div class="dash-top">
-<div class="dash-logo">ZENTRO</div>
-<button class="logout" onclick="logout()">LOG OUT ↗</button>
+<!-- ================= DASHBOARD ================= -->
+<div class="app hidden" id="app">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-z">Z</div>
+      <div class="logo-text"><b>ZENTRO</b><small>Your squad. Your world.</small></div>
+    </div>
+
+    <button class="side-btn add" type="button" onclick="openAddFriend()">＋ <span class="lbl">Add Friend</span></button>
+    <button class="side-btn group" type="button" onclick="soon('Group chats')">👥 <span class="lbl">Make Group</span></button>
+
+    <nav class="nav" id="nav">
+      <button type="button" data-view="friends" class="active"><span class="ico">👥</span><span class="lbl">Friends</span><span class="count hidden" id="navCount">0</span></button>
+      <button type="button" data-view="dms"><span class="ico">💬</span><span class="lbl">Direct Messages</span></button>
+      <button type="button" data-view="groups"><span class="ico">🛡️</span><span class="lbl">Group Chats</span></button>
+    </nav>
+
+    <div class="side-title">Groups</div>
+    <div class="side-scroll">
+      <div class="empty-mini">You have no groups yet. Groups will appear here once group chats are ready.</div>
+    </div>
+
+    <div class="userbar">
+      <div class="avatar sm" id="meAvatar">Z<span class="dot on"></span></div>
+      <div class="who"><b id="meName">Player</b><span>Online</span></div>
+      <button class="icon-btn" type="button" title="Microphone (coming soon)" onclick="soon('Voice chat')">🎙</button>
+      <button class="icon-btn" type="button" title="Headset (coming soon)" onclick="soon('Voice chat')">🎧</button>
+      <button class="icon-btn" type="button" title="Settings" onclick="openSettings()">⚙</button>
+    </div>
+  </aside>
+
+  <section class="list-col">
+    <div class="list-tabs" id="listTabs"></div>
+    <div class="list-head">
+      <h3 id="listTitle">Friends</h3>
+      <input class="search" id="friendFilter" type="search" placeholder="Search your friends" autocomplete="off">
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="main-col">
+    <div class="main-head" id="mainHead"></div>
+    <div class="stage" id="stage"></div>
+    <div class="chat" id="chat"></div>
+    <div class="composer"><div><input type="text" id="composerInput" placeholder="Messages are coming soon" disabled><span>😊</span></div></div>
+  </section>
+
+  <aside class="right-col" id="rightCol"></aside>
 </div>
 
-<div class="dash-card">
-<div class="avatar" id="avatarLetter">Z</div>
-<h1 id="welcomeName">Welcome to ZENTRO</h1>
-<p id="usernameText" style="color:#8da5c1">Loading your profile...</p>
-<p style="color:#9aacc4;line-height:1.7">
-Your account is connected. Your ZENTRO experience starts here.
-</p>
-</div>
-</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
 
 <script>
+/* ================= SUPABASE ================= */
 const SUPABASE_URL = "https://qsqtbsdvyeamqcletwlc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_f-e40pXNu1qeMJKL4zxA8Q_bpe0QzgN";
+// Supabase publishable key: intended for browser use. Never put a service-role key here.\nconst SUPABASE_KEY = "sb_publishable_f-e40pXNu1qeMJKL4zxA8Q_bpe0QzgN";
 
 let db = null;
-
 try {
   if (!window.supabase) throw new Error("Supabase library did not load.");
-  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-} catch(error) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch (error) {
   console.error(error);
-  showMessage("Supabase connection error: "+error.message,"error");
+  document.addEventListener("DOMContentLoaded", () => showMessage("Supabase connection error: " + error.message, "error"));
 }
 
-function showMessage(message,type) {
-  const box = document.getElementById("message");
+/* ================= HELPERS ================= */
+function $(id) { return document.getElementById(id); }
+
+function esc(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showMessage(message, type) {
+  const box = $("message");
   box.textContent = message;
-  box.className = "message "+type;
+  box.className = "message " + type;
 }
-
 function clearMessage() {
-  const box = document.getElementById("message");
+  const box = $("message");
   box.textContent = "";
   box.className = "message";
 }
 
+let toastTimer = null;
+function toast(text, isError) {
+  const root = $("toastRoot");
+  root.innerHTML = '<div class="toast' + (isError ? " err" : "") + '" role="status">' + esc(text) + "</div>";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { root.innerHTML = ""; }, 3200);
+}
+function soon(name) { toast(name + " is coming soon to ZENTRO."); }
+
+function avatarColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return "linear-gradient(135deg,hsl(" + h + ",70%,52%),hsl(" + ((h + 60) % 360) + ",75%,42%))";
+}
+function avatarHTML(profile, size, online) {
+  const name = (profile && (profile.display_name || profile.username)) || "?";
+  const cls = size ? "avatar " + size : "avatar";
+  const dot = online === undefined ? "" : '<span class="dot' + (online ? " on" : "") + '"></span>';
+  return '<div class="' + cls + '" style="background:' + avatarColor(name) + '">' + esc(name.charAt(0).toUpperCase()) + dot + "</div>";
+}
+
+/* ================= AUTH UI ================= */
 function showLogin() {
-  document.getElementById("loginForm").classList.remove("hidden");
-  document.getElementById("registerForm").classList.add("hidden");
-  document.getElementById("loginTab").classList.add("active");
-  document.getElementById("registerTab").classList.remove("active");
-  document.getElementById("bottomText").innerHTML =
-    'New to Zentro? <a href="#" onclick="showRegister();return false;">Create an account</a>';
+  $("loginForm").classList.remove("hidden");
+  $("registerForm").classList.add("hidden");
+  $("loginTab").classList.add("active");
+  $("registerTab").classList.remove("active");
+  $("bottomText").innerHTML = 'New to Zentro? <a href="#" onclick="showRegister();return false;">Create an account</a>';
   clearMessage();
 }
-
 function showRegister() {
-  document.getElementById("loginForm").classList.add("hidden");
-  document.getElementById("registerForm").classList.remove("hidden");
-  document.getElementById("loginTab").classList.remove("active");
-  document.getElementById("registerTab").classList.add("active");
-  document.getElementById("bottomText").innerHTML =
-    'Already have an account? <a href="#" onclick="showLogin();return false;">Login</a>';
+  $("loginForm").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+  $("loginTab").classList.remove("active");
+  $("registerTab").classList.add("active");
+  $("bottomText").innerHTML = 'Already have an account? <a href="#" onclick="showLogin();return false;">Login</a>';
   clearMessage();
 }
-
-function togglePassword(id,button) {
-  const input = document.getElementById(id);
+function togglePassword(id, button) {
+  const input = $(id);
   input.type = input.type === "password" ? "text" : "password";
-  button.textContent = input.type === "password" ? "◉" : "◎";
+  button.textContent = input.type === "password" ? "SHOW" : "HIDE";
 }
 
-/*
-  Username is mapped to a synthetic internal email.
-  It is never displayed or sent to the user.
-*/
-function usernameToEmail(username) {
-  return username.toLowerCase()+"@zentro-login.invalid";
-}
+/* Username is mapped to a synthetic internal email (never shown to users). */
+function usernameToEmail(username) { return username.toLowerCase() + "@zentro-login.invalid"; }
+function validUsername(username) { return /^[a-zA-Z0-9_]{3,20}$/.test(username); }
 
-function validUsername(username) {
-  return /^[a-zA-Z0-9_]{3,20}$/.test(username);
-}
-
-/* REGISTRATION */
-
-document.getElementById("registerFormElement").addEventListener("submit",async(event)=>{
+/* ================= REGISTRATION ================= */
+$("registerFormElement").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!db) return showMessage("Supabase is not connected.","error");
+  if (!db) return showMessage("Supabase is not connected.", "error");
 
-  const username = document.getElementById("registerUsername").value.trim().toLowerCase();
-  const age = Number(document.getElementById("registerAge").value);
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("registerConfirmPassword").value;
+  const username = $("registerUsername").value.trim().toLowerCase();
+  const age = Number($("registerAge").value);
+  const password = $("registerPassword").value;
+  const confirmPassword = $("registerConfirmPassword").value;
 
-  if (!validUsername(username)) {
-    return showMessage("Username must be 3–20 characters and use only letters, numbers or underscores.","error");
-  }
+  if (!validUsername(username)) return showMessage("Username must be 3–20 characters and use only letters, numbers or underscores.", "error");
+  if (!Number.isInteger(age) || age < 13 || age > 120) return showMessage("Please enter a valid age (13 or older).", "error");
+  if (password.length < 8) return showMessage("Password must contain at least 8 characters.", "error");
+  if (password !== confirmPassword) return showMessage("Passwords do not match.", "error");
 
-  if (!Number.isInteger(age) || age < 13 || age > 120) {
-    return showMessage("Please enter a valid age.","error");
-  }
-
-  if (password.length < 8) {
-    return showMessage("Password must contain at least 8 characters.","error");
-  }
-
-  if (password !== confirmPassword) {
-    return showMessage("Passwords do not match.","error");
-  }
-
-  const button = document.getElementById("registerButton");
+  const button = $("registerButton");
   button.disabled = true;
   button.textContent = "CREATING ACCOUNT...";
 
   try {
-    const {data,error} = await db.auth.signUp({
-      email:usernameToEmail(username),
-      password:password,
-      options:{
-        data:{
-          username:username,
-          display_name:username,
-          age:String(age)
-        }
-      }
+    const { data, error } = await db.auth.signUp({
+      email: usernameToEmail(username),
+      password: password,
+      options: { data: { username: username, display_name: username, age: String(age) } }
     });
-
     if (error) throw error;
 
     if (data.session) {
-      showMessage("Account created successfully! Welcome to ZENTRO.","success");
+      showMessage("Account created successfully! Welcome to ZENTRO.", "success");
       await loadDashboard(data.user);
     } else {
-      showMessage("Account created. If confirmation is still enabled, check your Supabase settings and turn it off.","success");
+      showMessage("Account created. If email confirmation is still enabled in Supabase, turn it off in Authentication settings.", "success");
     }
-  } catch(error) {
-    console.error("Registration error:",error);
-    showMessage("Registration failed: "+(error.message || "Unknown error"),"error");
+  } catch (error) {
+    console.error("Registration error:", error);
+    showMessage("Registration failed: " + (error.message || "Unknown error"), "error");
   } finally {
     button.disabled = false;
     button.textContent = "CREATE ACCOUNT →";
   }
 });
 
-/* LOGIN */
-
-document.getElementById("loginFormElement").addEventListener("submit",async(event)=>{
+/* ================= LOGIN ================= */
+$("loginFormElement").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!db) return showMessage("Supabase is not connected.","error");
+  if (!db) return showMessage("Supabase is not connected.", "error");
 
-  const username = document.getElementById("loginUsername").value.trim().toLowerCase();
-  const password = document.getElementById("loginPassword").value;
+  const username = $("loginUsername").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+  if (!validUsername(username)) return showMessage("Enter a valid username.", "error");
 
-  if (!validUsername(username)) {
-    return showMessage("Enter a valid username.","error");
-  }
-
-  const button = document.getElementById("loginButton");
+  const button = $("loginButton");
   button.disabled = true;
   button.textContent = "CONNECTING...";
 
   try {
-    const {data,error} = await db.auth.signInWithPassword({
-      email:usernameToEmail(username),
-      password:password
-    });
-
+    const { data, error } = await db.auth.signInWithPassword({ email: usernameToEmail(username), password: password });
     if (error) throw error;
     await loadDashboard(data.user);
-  } catch(error) {
-    console.error("Login error:",error);
-    showMessage("Login failed. Check your username and password.","error");
+  } catch (error) {
+    console.error("Login error:", error);
+    showMessage("Login failed. Check your username and password.", "error");
   } finally {
     button.disabled = false;
     button.textContent = "ENTER THE LOBBY →";
   }
 });
 
-/* DASHBOARD */
+/* ================= APP STATE ================= */
+const state = {
+  me: null,            // auth user
+  profile: null,       // my profile row
+  started: false,
+  view: "friends",     // friends | dms | groups
+  tab: "online",       // online | all | pending | blocked
+  filter: "",
+  selectedId: null,
+  friends: [],         // profile rows of accepted friends
+  incoming: [],        // { req, profile }
+  outgoing: [],        // { req, profile }
+  requests: [],        // raw friend_requests rows involving me
+  online: new Set(),
+  presence: null,
+  reqChannel: null
+};
 
+/* ================= DASHBOARD START ================= */
 async function loadDashboard(user) {
   if (!user) return;
+  if (state.started && state.me && state.me.id === user.id) return;
 
-  document.getElementById("authPage").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
+  state.started = true;
+  state.me = user;
 
-  let username = user.user_metadata?.username || "Player";
-  let displayName = user.user_metadata?.display_name || username;
+  $("authPage").classList.add("hidden");
+  $("app").classList.remove("hidden");
+
+  const username = (user.user_metadata && user.user_metadata.username) || "player";
+  state.profile = { id: user.id, username: username, display_name: (user.user_metadata && user.user_metadata.display_name) || username };
 
   try {
-    const {data,error} = await db
-      .from("profiles")
-      .select("username,display_name")
-      .eq("id",user.id)
-      .maybeSingle();
-
+    const { data, error } = await db.from("profiles").select("id,username,display_name,bio,status,avatar_url,created_at").eq("id", user.id).maybeSingle();
     if (error) throw error;
-
-    if (data) {
-      username = data.username || username;
-      displayName = data.display_name || displayName;
-    }
-  } catch(error) {
-    console.error("Profile loading error:",error);
+    if (data) state.profile = data;
+  } catch (error) {
+    console.error("Profile loading error:", error);
   }
 
-  document.getElementById("welcomeName").textContent = "Welcome, "+displayName;
-  document.getElementById("avatarLetter").textContent = displayName.charAt(0).toUpperCase();
-  document.getElementById("usernameText").textContent = "@"+username;
+  renderMe();
+  renderAll();
+  await loadFriends();
+  startPresence();
+  startRequestListener();
 }
 
-/* LOGOUT */
+function renderMe() {
+  const p = state.profile;
+  const name = p.display_name || p.username;
+  $("meName").textContent = name;
+  $("meAvatar").style.background = avatarColor(name);
+  $("meAvatar").innerHTML = esc(name.charAt(0).toUpperCase()) + '<span class="dot on"></span>';
+}
 
+/* ================= FRIENDS DATA ================= */
+async function loadFriends() {
+  if (!db || !state.me) return;
+  const myId = state.me.id;
+
+  try {
+    const { data: reqs, error } = await db
+      .from("friend_requests")
+      .select("id,sender_id,receiver_id,status,created_at")
+      .or("sender_id.eq." + myId + ",receiver_id.eq." + myId);
+    if (error) throw error;
+
+    state.requests = reqs || [];
+
+    const ids = [...new Set(state.requests.map(r => (r.sender_id === myId ? r.receiver_id : r.sender_id)))];
+    const map = {};
+    if (ids.length) {
+      const { data: profs, error: pErr } = await db
+        .from("profiles")
+        .select("id,username,display_name,bio,status,created_at")
+        .in("id", ids);
+      if (pErr) throw pErr;
+      (profs || []).forEach(p => { map[p.id] = p; });
+    }
+
+    state.friends = [];
+    state.incoming = [];
+    state.outgoing = [];
+
+    state.requests.forEach(r => {
+      const otherId = r.sender_id === myId ? r.receiver_id : r.sender_id;
+      const profile = map[otherId];
+      if (!profile) return;
+      if (r.status === "accepted") state.friends.push(profile);
+      else if (r.status === "pending" && r.receiver_id === myId) state.incoming.push({ req: r, profile: profile });
+      else if (r.status === "pending" && r.sender_id === myId) state.outgoing.push({ req: r, profile: profile });
+    });
+
+    state.friends.sort((a, b) => a.username.localeCompare(b.username));
+    renderAll();
+  } catch (error) {
+    console.error("Friends loading error:", error);
+    toast("Could not load friends: " + (error.message || "unknown error"), true);
+  }
+}
+
+/* ================= REALTIME ================= */
+function startPresence() {
+  if (!db || state.presence) return;
+  try {
+    const channel = db.channel("zentro-online", { config: { presence: { key: state.me.id } } });
+    channel
+      .on("presence", { event: "sync" }, () => {
+        state.online = new Set(Object.keys(channel.presenceState()));
+        renderAll();
+      })
+      .subscribe(async (status) => {
+        if (status === "SUBSCRIBED") await channel.track({ at: Date.now() });
+      });
+    state.presence = channel;
+  } catch (error) {
+    console.error("Presence error:", error);
+  }
+}
+
+function startRequestListener() {
+  if (!db || state.reqChannel) return;
+  try {
+    state.reqChannel = db
+      .channel("friend-requests-" + state.me.id)
+      .on("postgres_changes", { event: "*", schema: "public", table: "friend_requests" }, () => loadFriends())
+      .subscribe();
+  } catch (error) {
+    console.error("Request listener error:", error);
+  }
+  /* Backup refresh in case Realtime is not enabled for this table. */
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.started) loadFriends();
+  });
+}
+
+/* ================= RENDERING ================= */
+function isOnline(id) { return state.online.has(id); }
+
+function renderAll() {
+  if (!state.started) return;
+  renderNav();
+  renderTabs();
+  renderList();
+  renderMain();
+  renderRight();
+}
+
+function renderNav() {
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+  const n = state.incoming.length;
+  const badge = $("navCount");
+  badge.textContent = n;
+  badge.classList.toggle("hidden", n === 0);
+}
+
+function renderTabs() {
+  const box = $("listTabs");
+  if (state.view !== "friends") { box.innerHTML = ""; box.style.display = "none"; return; }
+  box.style.display = "flex";
+  const onlineCount = state.friends.filter(f => isOnline(f.id)).length;
+  const pending = state.incoming.length + state.outgoing.length;
+  const tabs = [
+    ["online", "Online (" + onlineCount + ")"],
+    ["all", "All Friends (" + state.friends.length + ")"],
+    ["pending", "Pending (" + pending + ")"],
+    ["blocked", "Blocked"]
+  ];
+  box.innerHTML = tabs.map(t => '<button type="button" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? "active" : "") + '">' + esc(t[1]) + "</button>").join("");
+}
+
+function friendCard(f) {
+  const on = isOnline(f.id);
+  return '<button type="button" class="card' + (state.selectedId === f.id ? " selected" : "") + '" data-select="' + esc(f.id) + '">' +
+    avatarHTML(f, "", on) +
+    '<div class="info"><b>' + esc(f.display_name || f.username) + '</b><span class="' + (on ? "on" : "") + '">' + (on ? "Online" : "Offline") + ' · @' + esc(f.username) + "</span></div>" +
+    "</button>";
+}
+
+function renderList() {
+  const list = $("list");
+  const title = $("listTitle");
+  const filterBox = $("friendFilter");
+
+  if (state.view === "dms") {
+    title.textContent = "Direct Messages";
+    filterBox.classList.add("hidden");
+    list.innerHTML = '<div class="empty"><b>Direct messages are coming soon</b>Soon you will be able to chat privately with your friends here. For now, add friends and see who is online.</div>';
+    return;
+  }
+  if (state.view === "groups") {
+    title.textContent = "Group Chats";
+    filterBox.classList.add("hidden");
+    list.innerHTML = '<div class="empty"><b>Group chats are coming soon</b>You will be able to create groups, invite friends and talk together.</div>';
+    return;
+  }
+
+  filterBox.classList.remove("hidden");
+  const q = state.filter.trim().toLowerCase();
+  const match = f => !q || f.username.toLowerCase().includes(q) || (f.display_name || "").toLowerCase().includes(q);
+
+  if (state.tab === "online" || state.tab === "all") {
+    title.textContent = state.tab === "online" ? "Friends Activity" : "All Friends";
+    let rows = state.friends.filter(match);
+    if (state.tab === "online") rows = rows.filter(f => isOnline(f.id));
+
+    if (!rows.length) {
+      if (!state.friends.length) {
+        list.innerHTML = '<div class="empty"><b>No friends yet</b>Find people by username and send them a request.<br><br><button class="pill" type="button" onclick="openAddFriend()">Add a friend</button></div>';
+      } else if (q) {
+        list.innerHTML = '<div class="empty"><b>No matches</b>No friends match “' + esc(state.filter) + '”.</div>';
+      } else {
+        list.innerHTML = '<div class="empty"><b>Nobody is online</b>Your friends will show up here when they open ZENTRO.</div>';
+      }
+      return;
+    }
+    list.innerHTML = rows.map(friendCard).join("");
+    return;
+  }
+
+  if (state.tab === "pending") {
+    title.textContent = "Pending Requests";
+    const inc = state.incoming.filter(r => match(r.profile));
+    const out = state.outgoing.filter(r => match(r.profile));
+    if (!inc.length && !out.length) {
+      list.innerHTML = '<div class="empty"><b>No pending requests</b>Requests you send or receive will appear here.</div>';
+      return;
+    }
+    let html = "";
+    if (inc.length) {
+      html += '<div class="sub-label">Received · ' + inc.length + "</div>";
+      html += inc.map(r =>
+        '<div class="card" style="cursor:default">' + avatarHTML(r.profile, "", undefined) +
+        '<div class="info"><b>' + esc(r.profile.display_name || r.profile.username) + "</b><span>@" + esc(r.profile.username) + "</span></div>" +
+        '<div class="acts"><button class="pill" type="button" data-accept="' + esc(r.req.id) + '">Accept</button>' +
+        '<button class="pill danger" type="button" data-decline="' + esc(r.req.id) + '">Decline</button></div></div>'
+      ).join("");
+    }
+    if (out.length) {
+      html += '<div class="sub-label">Sent · ' + out.length + "</div>";
+      html += out.map(r =>
+        '<div class="card" style="cursor:default">' + avatarHTML(r.profile, "", undefined) +
+        '<div class="info"><b>' + esc(r.profile.display_name || r.profile.username) + "</b><span>@" + esc(r.profile.username) + " · waiting for reply</span></div>" +
+        '<span class="pill ghost">Pending</span></div>'
+      ).join("");
+    }
+    list.innerHTML = html;
+    return;
+  }
+
+  title.textContent = "Blocked";
+  list.innerHTML = '<div class="empty"><b>No blocked users</b>Blocking is coming soon.</div>';
+}
+
+function selectedProfile() {
+  return state.friends.find(f => f.id === state.selectedId) || null;
+}
+
+function renderMain() {
+  const head = $("mainHead");
+  const stage = $("stage");
+  const chat = $("chat");
+  const f = state.view === "friends" ? selectedProfile() : null;
+
+  if (!f) {
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div><h2>Welcome to ZENTRO</h2><small>Pick a friend to see their profile</small></div>';
+    stage.innerHTML = '<div class="stage-box"><div><div class="logo-z" style="margin:0 auto;width:54px;height:54px;font-size:28px">Z</div><b>Your squad hub</b><span>Add friends, check who is online and get ready for voice and chat.</span></div></div>';
+    chat.innerHTML = '<div class="bubble">Messages will appear here once direct messages are ready.</div>';
+    return;
+  }
+
+  const on = isOnline(f.id);
+  head.innerHTML =
+    '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' +
+    avatarHTML(f, "sm", on) +
+    '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? "Online now" : "Offline") + " · @" + esc(f.username) + "</small></div>" +
+    '<div class="call-pill">📞 Voice calls coming soon</div>';
+
+  stage.innerHTML =
+    '<div class="stage-box"><div>' + avatarHTML(f, "lg", on).replace('class="avatar lg"', 'class="avatar lg" style="margin:0 auto;background:' + avatarColor(f.display_name || f.username) + '"') +
+    '<b>Voice &amp; video call</b><span>Call controls will go live in a future update.</span></div></div>' +
+    '<div class="controls">' +
+    '<button class="ctl" type="button" title="Mute" onclick="soon(\'Voice calls\')">🎙</button>' +
+    '<button class="ctl" type="button" title="Deafen" onclick="soon(\'Voice calls\')">🎧</button>' +
+    '<button class="ctl" type="button" title="Share screen" onclick="soon(\'Screen sharing\')">🖥</button>' +
+    '<button class="ctl" type="button" title="Camera" onclick="soon(\'Video calls\')">📹</button>' +
+    '<button class="ctl end" type="button" title="End call" onclick="soon(\'Voice calls\')">✕</button></div>';
+
+  chat.innerHTML = '<div class="bubble">Direct messages with ' + esc(f.display_name || f.username) + ' are coming soon.</div>';
+}
+
+function renderRight() {
+  const box = $("rightCol");
+  const f = state.view === "friends" ? selectedProfile() : null;
+  const p = f || state.profile;
+  if (!p) { box.innerHTML = ""; return; }
+  const own = !f;
+  const on = own ? true : isOnline(p.id);
+  const name = p.display_name || p.username;
+  const since = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+
+  box.innerHTML =
+    '<div class="profile-card">' + avatarHTML(p, "lg", on) +
+    "<h3>" + esc(name) + '</h3><div class="handle">@' + esc(p.username) + "</div>" +
+    '<div class="status-line ' + (on ? "on" : "") + '">' + (on ? "● Online" : "○ Offline") + (own ? " (you)" : "") + "</div></div>" +
+    '<div class="kv"><small>About</small><p>' + esc(p.bio || "No bio yet.") + "</p></div>" +
+    (since ? '<div class="kv"><small>Member since</small><p>' + esc(since) + "</p></div>" : "") +
+    '<div class="soon"><span>👥</span> Invite to group <em>Soon</em></div>' +
+    '<div class="soon"><span>🖥</span> Screen share <em>Soon</em></div>' +
+    '<div class="soon"><span>⚙</span> Group settings <em>Soon</em></div>';
+}
+
+/* ================= EVENTS ================= */
+$("nav").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-view]");
+  if (!b) return;
+  state.view = b.dataset.view;
+  $("app").classList.remove("show-main");
+  renderAll();
+});
+
+$("listTabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tab]");
+  if (!b) return;
+  state.tab = b.dataset.tab;
+  renderAll();
+});
+
+$("friendFilter").addEventListener("input", (e) => {
+  state.filter = e.target.value;
+  renderList();
+});
+
+$("list").addEventListener("click", async (e) => {
+  const sel = e.target.closest("[data-select]");
+  const acc = e.target.closest("[data-accept]");
+  const dec = e.target.closest("[data-decline]");
+
+  if (acc) { await respondToRequest(acc.dataset.accept, "accepted", acc); return; }
+  if (dec) { await respondToRequest(dec.dataset.decline, "rejected", dec); return; }
+  if (sel) {
+    state.selectedId = sel.dataset.select;
+    $("app").classList.add("show-main");
+    renderAll();
+  }
+});
+
+function backToList() { $("app").classList.remove("show-main"); }
+
+async function respondToRequest(id, status, button) {
+  if (button) button.disabled = true;
+  try {
+    const { data, error } = await db
+      .from("friend_requests")
+      .update({ status: status })
+      .eq("id", id)
+      .eq("receiver_id", state.me.id)
+      .eq("status", "pending")
+      .select("id")
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("This request is no longer pending or you are not its receiver.");
+    toast(status === "accepted" ? "Friend request accepted." : "Friend request declined.");
+    await loadFriends();
+  } catch (error) {
+    console.error(error);
+    toast("Could not update the request: " + (error.message || "unknown error"), true);
+    if (button) button.disabled = false;
+  }
+}
+
+/* ================= ADD FRIEND MODAL ================= */
+function closeModal() { $("modalRoot").innerHTML = ""; }
+
+function openAddFriend() {
+  $("modalRoot").innerHTML =
+    '<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Add friend">' +
+    '<div class="modal-head"><h3>Add a friend</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div>' +
+    '<p class="hint">Type the start of a username to find people on ZENTRO.</p>' +
+    '<div class="modal-body"><div class="search-row"><input class="search" id="userSearch" type="text" placeholder="Username" maxlength="20" autocomplete="off">' +
+    '<button class="pill" type="button" id="userSearchBtn">Search</button></div><div id="searchResults"></div></div></div></div>';
+
+  $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeModal(); });
+  $("userSearchBtn").addEventListener("click", searchUsers);
+  $("userSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") searchUsers(); });
+  $("userSearch").focus();
+}
+
+function relationTo(id) {
+  const myId = state.me.id;
+  const r = state.requests.find(x => (x.sender_id === myId && x.receiver_id === id) || (x.sender_id === id && x.receiver_id === myId));
+  if (!r) return "none";
+  if (r.status === "accepted") return "friend";
+  if (r.status === "pending") return r.sender_id === myId ? "sent" : "received";
+  if (r.status === "rejected" && r.sender_id === myId) return "declined";
+  return "none";
+}
+
+async function searchUsers() {
+  const results = $("searchResults");
+  const term = $("userSearch").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (term.length < 2) {
+    results.innerHTML = '<div class="empty">Type at least 2 letters or numbers.</div>';
+    return;
+  }
+  results.innerHTML = '<div class="empty">Searching…</div>';
+
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("id,username,display_name")
+      .ilike("username", term + "%")
+      .neq("id", state.me.id)
+      .limit(10);
+    if (error) throw error;
+
+    if (!data || !data.length) {
+      results.innerHTML = '<div class="empty"><b>No users found</b>Check the spelling and try again.</div>';
+      return;
+    }
+
+    results.innerHTML = data.map(u => {
+      const rel = relationTo(u.id);
+      let action;
+      if (rel === "friend") action = '<span class="pill ghost">Friends</span>';
+      else if (rel === "sent") action = '<span class="pill ghost">Request sent</span>';
+      else if (rel === "declined") action = '<span class="pill ghost">Declined</span>';
+      else if (rel === "received") action = '<button class="pill" type="button" data-accept-user="' + esc(u.id) + '">Accept</button>';
+      else action = '<button class="pill" type="button" data-add="' + esc(u.id) + '">Add</button>';
+      return '<div class="card" style="cursor:default">' + avatarHTML(u, "", undefined) +
+        '<div class="info"><b>' + esc(u.display_name || u.username) + "</b><span>@" + esc(u.username) + "</span></div>" + action + "</div>";
+    }).join("");
+  } catch (error) {
+    console.error("Search error:", error);
+    results.innerHTML = '<div class="empty"><b>Search failed</b>' + esc(error.message || "Unknown error") + "</div>";
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const add = e.target.closest("[data-add]");
+  const acc = e.target.closest("[data-accept-user]");
+
+  if (add) {
+    add.disabled = true;
+    try {
+      const { error } = await db.from("friend_requests").insert({ sender_id: state.me.id, receiver_id: add.dataset.add });
+      if (error) throw error;
+      add.outerHTML = '<span class="pill ghost">Request sent</span>';
+      toast("Friend request sent.");
+      loadFriends();
+    } catch (error) {
+      console.error(error);
+      if (error.code === "23505") {
+        add.outerHTML = '<span class="pill ghost">Request sent</span>';
+        toast("You already sent this person a request.");
+      } else {
+        add.disabled = false;
+        toast("Could not send the request: " + (error.message || "unknown error"), true);
+      }
+    }
+  }
+
+  if (acc) {
+    const r = state.requests.find(x => x.sender_id === acc.dataset.acceptUser && x.receiver_id === state.me.id && x.status === "pending");
+    if (r) {
+      await respondToRequest(r.id, "accepted", acc);
+      acc.outerHTML = '<span class="pill ghost">Friends</span>';
+    }
+  }
+});
+
+/* ================= SETTINGS MODAL ================= */
+function openSettings() {
+  const p = state.profile;
+  $("modalRoot").innerHTML =
+    '<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Settings">' +
+    '<div class="modal-head"><h3>Account</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div>' +
+    '<div class="modal-body" style="padding-top:12px">' +
+    '<div class="card" style="cursor:default">' + avatarHTML(p, "", true) + '<div class="info"><b>' + esc(p.display_name || p.username) + "</b><span>@" + esc(p.username) + "</span></div></div>" +
+    '<p class="hint" style="padding:0 0 16px">Profile editing, privacy controls and account recovery are coming soon.</p>' +
+    '<button class="pill danger" type="button" style="width:100%;height:42px;font-size:14px" onclick="logout()">Log out</button>' +
+    "</div></div></div>";
+  $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeModal(); });
+}
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* ================= LOGOUT ================= */
 async function logout() {
   try {
-    const {error} = await db.auth.signOut();
+    if (state.presence) { await db.removeChannel(state.presence); state.presence = null; }
+    if (state.reqChannel) { await db.removeChannel(state.reqChannel); state.reqChannel = null; }
+    const { error } = await db.auth.signOut();
     if (error) throw error;
-
-    document.getElementById("dashboard").style.display = "none";
-    document.getElementById("authPage").style.display = "flex";
-    document.getElementById("loginPassword").value = "";
-    showLogin();
-  } catch(error) {
-    alert("Logout failed: "+error.message);
+  } catch (error) {
+    console.error("Logout error:", error);
   }
+
+  state.started = false;
+  state.me = null;
+  state.profile = null;
+  state.friends = [];
+  state.incoming = [];
+  state.outgoing = [];
+  state.requests = [];
+  state.online = new Set();
+  state.selectedId = null;
+  state.view = "friends";
+  state.tab = "online";
+  state.filter = "";
+  $("friendFilter").value = "";
+
+  closeModal();
+  $("app").classList.add("hidden");
+  $("app").classList.remove("show-main");
+  $("authPage").classList.remove("hidden");
+  $("loginPassword").value = "";
+  showLogin();
 }
 
-/* RESTORE SESSION */
-
+/* ================= RESTORE SESSION ================= */
 async function checkSession() {
   if (!db) return;
-
   try {
-    const {data,error} = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
     if (error) throw error;
     if (data.session) await loadDashboard(data.session.user);
-  } catch(error) {
-    console.error("Session error:",error);
+  } catch (error) {
+    console.error("Session error:", error);
   }
 }
 
 if (db) {
-  db.auth.onAuthStateChange((event,session)=>{
+  db.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session) {
-      loadDashboard(session.user);
+      /* Deferred so we never call Supabase inside its own auth callback. */
+      setTimeout(() => loadDashboard(session.user), 0);
     }
   });
   checkSession();
