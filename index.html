@@ -389,6 +389,38 @@ body:before{
 #sendMessageButton:disabled{opacity:.45;cursor:not-allowed}
 @media(hover:none){.message-reply{opacity:1;pointer-events:auto}}
 @media(max-width:760px){.message-group{max-width:82%}.message-avatar{width:30px;height:30px}.message-avatar .avatar{width:30px;height:30px}.message-reply{width:25px;height:25px}}
+
+/* ============ GROUP CHAT + 1:1 CALL CONTROLS ============ */
+.group-side-link{display:flex;align-items:center;gap:8px;width:100%;padding:8px 9px;margin:2px 0;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left;font-size:12px;cursor:pointer}
+.group-side-link:hover,.group-side-link.active{background:#1b2342;color:#fff}
+.group-side-avatar{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:linear-gradient(135deg,#5836a7,#3156a7);color:#fff;font-size:11px;font-weight:700}
+.group-side-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-list-card{width:100%;display:flex;align-items:center;gap:12px;padding:13px 12px;margin:3px 0;border:1px solid var(--line);border-radius:12px;background:#121a32;color:var(--text);text-align:left;cursor:pointer}
+.group-list-card:hover,.group-list-card.selected{border-color:#6550b8;background:#191f3b}
+.group-list-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#6240b9,#2852a7);font-size:18px}
+.group-list-info{min-width:0;flex:1}.group-list-info b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.group-list-info span{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.group-create-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.group-create-top .pill{white-space:nowrap}
+.group-choice{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13px;color:var(--text)}
+.group-choice input{accent-color:var(--purple);width:16px;height:16px}
+.chat-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chat-tool{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#151d39;color:#d8def3;display:grid;place-items:center;font-size:16px;cursor:pointer}
+.chat-tool:hover{border-color:#7860c6;background:#211b42}
+.call-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:#050816d9;backdrop-filter:blur(9px)}
+.call-card{width:min(720px,96vw);max-height:92vh;overflow:auto;border:1px solid #38436c;border-radius:20px;background:#10172d;color:#f0f3ff;box-shadow:0 28px 90px #0009;padding:18px}
+.call-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.call-top strong{font-size:15px}.call-status{font-size:12px;color:#aab6d3}
+.call-stage{position:relative;min-height:250px;border-radius:15px;background:radial-gradient(ellipse at 50% 20%,#252c4e,#090e1d 72%);display:grid;place-items:center;overflow:hidden}
+.call-stage video{width:100%;height:100%;max-height:55vh;object-fit:cover;background:#080c17}
+.call-stage .remote-video{position:absolute;inset:0}.call-stage .local-video{position:absolute;right:12px;bottom:12px;width:clamp(100px,22%,180px);height:clamp(76px,18%,130px);border:2px solid #a78bfa;border-radius:12px;object-fit:cover;z-index:2}
+.call-stage .call-audio-avatar{display:grid;place-items:center;gap:12px;text-align:center;color:#e9edfa;font-size:14px}
+.call-stage .call-audio-avatar .avatar{width:82px;height:82px;font-size:28px}
+.call-controls{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.call-controls button{min-width:92px;padding:11px 15px;border:1px solid #3a456b;border-radius:12px;background:#1b2542;color:#edf1ff;font-weight:600;cursor:pointer}
+.call-controls button.danger{border-color:#a93855;background:#a82d4b;color:#fff}.call-controls button.primary{border-color:#6f57c4;background:#6544b5;color:#fff}
+.call-incoming-actions{display:flex;justify-content:center;gap:12px;margin-top:18px}.call-incoming-actions button{padding:12px 20px;border:0;border-radius:12px;color:#fff;font-weight:700;cursor:pointer}.call-incoming-actions .accept{background:#23845f}.call-incoming-actions .decline{background:#b33452}
+.call-note{margin-top:12px;color:#8f9ab8;font-size:11px;text-align:center;line-height:1.5}
+@media(max-width:650px){.call-card{padding:13px}.call-stage{min-height:210px}.call-controls{gap:7px}.call-controls button{min-width:78px;padding:10px}}
+
 </style>
 </head>
 
@@ -528,7 +560,7 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
     </div>
 
     <button class="side-btn add" type="button" title="Add a friend" aria-label="Add a friend" onclick="openAddFriend()">＋ <span class="lbl">Add Friend</span></button>
-    <button class="side-btn group" type="button" title="Make a group" aria-label="Make a group" onclick="soon('Group chats')">👥 <span class="lbl">Make Group</span></button>
+    <button class="side-btn group" type="button" title="Make a group" aria-label="Make a group" onclick="openCreateGroup()">👥 <span class="lbl">Make Group</span></button>
 
     <nav class="nav" id="nav">
       <button type="button" data-view="friends" class="active"><span class="ico">👥</span><span class="lbl">Friends</span><span class="count hidden" id="navCount">0</span></button>
@@ -537,16 +569,14 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
     </nav>
 
     <div class="side-title">Groups</div>
-    <div class="side-scroll">
-      <div class="empty-mini">You have no groups yet. Groups will appear here once group chats are ready.</div>
-    </div>
+    <div class="side-scroll" id="groupSidebar"><div class="empty-mini">Your groups will appear here.</div></div>
 
     <div class="userbar">
       <div class="avatar sm" id="meAvatar" title="Change profile picture" role="button" tabindex="0" aria-label="Change profile picture">Z<span class="dot on"></span></div>
       <input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       <div class="who"><b id="meName">Player</b><span>Online</span></div>
-      <button class="icon-btn" type="button" title="Microphone (coming soon)" onclick="soon('Voice chat')">🎙</button>
-      <button class="icon-btn" type="button" title="Headset (coming soon)" onclick="soon('Voice chat')">🎧</button>
+      <button class="icon-btn" type="button" title="Voice calls are available in a private chat" onclick="showVoiceHelp()">🎙</button>
+      <button class="icon-btn" type="button" title="Voice calls are available in a private chat" onclick="showVoiceHelp()">🎧</button>
       <button class="icon-btn" type="button" title="Settings" onclick="openSettings()">⚙</button>
     </div>
   </aside>
@@ -572,6 +602,7 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
 
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
+<div id="callRoot"></div>
 
 <script>
 /* ================= SUPABASE ================= */
@@ -767,7 +798,12 @@ const state = {
   isTyping: false,
   typingFriendTimer: null,
   typingLocalTimer: null,
-  replyTarget: null
+  replyTarget: null,
+  typingUserId: null,
+  groups: [],
+  selectedGroupId: null,
+  activeConversationType: null,
+  callInbox: null
 };
 
 /* ================= DASHBOARD START ================= */
@@ -795,8 +831,10 @@ async function loadDashboard(user) {
   renderMe();
   renderAll();
   await loadFriends();
+  await loadGroups();
   startPresence();
   startRequestListener();
+  startCallInbox();
 }
 
 function renderMe() {
@@ -897,8 +935,136 @@ function renderAll() {
   renderNav();
   renderTabs();
   renderList();
+  renderGroupSidebar();
   renderMain();
   renderRight();
+}
+
+function renderGroupSidebar() {
+  const box = $("groupSidebar");
+  if (!box) return;
+  if (!state.groups.length) {
+    box.innerHTML = '<div class="empty-mini">Create a group to start a shared chat.</div>';
+    return;
+  }
+  box.innerHTML = state.groups.map(g => '<button type="button" class="group-side-link ' + (state.selectedGroupId === g.id && state.view === "groups" ? 'active' : '') + '" data-group-id="' + esc(g.id) + '"><span class="group-side-avatar">' + esc((g.name || 'G').slice(0,1).toUpperCase()) + '</span><span class="group-side-name">' + esc(g.name) + '</span></button>').join('');
+}
+
+
+/* ================= GROUP CONVERSATIONS ================= */
+async function loadGroups() {
+  if (!state.me) return;
+  try {
+    const { data: memberships, error: membershipError } = await db.from("conversation_members").select("conversation_id").eq("user_id", state.me.id);
+    if (membershipError) throw membershipError;
+    const ids = [...new Set((memberships || []).map(x => x.conversation_id))];
+    if (!ids.length) { state.groups = []; renderGroupSidebar(); if (state.view === "groups") renderList(); return; }
+
+    const { data: conversations, error: conversationsError } = await db.from("conversations").select("id,name,type,owner_id,created_at").in("id", ids).eq("type", "group").order("created_at", { ascending: false });
+    if (conversationsError) throw conversationsError;
+    const groupIds = (conversations || []).map(g => g.id);
+    if (!groupIds.length) { state.groups = []; renderGroupSidebar(); if (state.view === "groups") renderList(); return; }
+
+    const { data: members, error: membersError } = await db.from("conversation_members").select("conversation_id,user_id").in("conversation_id", groupIds);
+    if (membersError) throw membersError;
+    const userIds = [...new Set((members || []).map(x => x.user_id))];
+    const profileMap = {};
+    if (userIds.length) {
+      const { data: profiles, error: profilesError } = await db.from("profiles").select("id,username,display_name,avatar_url,bio,status,created_at").in("id", userIds);
+      if (profilesError) throw profilesError;
+      const hydrated = await resolveProfileAvatars(profiles || []);
+      hydrated.forEach(p => { profileMap[p.id] = p; });
+    }
+    state.groups = (conversations || []).map(g => ({
+      ...g,
+      members: (members || []).filter(m => m.conversation_id === g.id).map(m => profileMap[m.user_id]).filter(Boolean)
+    }));
+    renderGroupSidebar();
+    if (state.view === "groups") renderList();
+  } catch (error) {
+    console.error("Group loading error:", error);
+    toast("Could not load groups: " + (error.message || "unknown error"), true);
+  }
+}
+
+function openCreateGroup() {
+  if (!state.friends.length) { toast("Add at least one friend before creating a group.", true); return; }
+  const choices = state.friends.map(f => '<label class="group-choice">' + avatarHTML(f, "sm", undefined) + '<span style="flex:1">' + esc(f.display_name || f.username) + ' <small style="color:var(--muted)">@' + esc(f.username) + '</small></span><input type="checkbox" value="' + esc(f.id) + '"></label>').join("");
+  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Create group"><div class="modal-head"><h3>Create a group</h3><button class="icon-btn" type="button" onclick="closeModal()">✕</button></div><div class="modal-body"><label class="hint" for="newGroupName">Group name</label><input id="newGroupName" class="search" maxlength="40" placeholder="e.g. Game Squad"><p class="hint" style="padding:10px 0 5px">Choose friends to add</p><div id="groupFriendChoices">' + choices + '</div><button class="pill" id="createGroupSubmit" type="button" style="width:100%;margin-top:15px">Create group</button></div></div></div>';
+  $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
+  $("createGroupSubmit").addEventListener("click", createGroupFromModal);
+  $("newGroupName").focus();
+}
+
+async function createGroupFromModal() {
+  const name = $("newGroupName").value.trim();
+  const friendIds = [...$("groupFriendChoices").querySelectorAll('input[type="checkbox"]:checked')].map(x => x.value);
+  if (name.length < 2 || name.length > 40) { toast("Group name must be 2–40 characters.", true); return; }
+  if (!friendIds.length) { toast("Choose at least one friend.", true); return; }
+  const button = $("createGroupSubmit"); button.disabled = true; button.textContent = "Creating…";
+  try {
+    const { data, error } = await db.rpc("zentro_create_group_conversation", { p_name: name, p_friend_ids: friendIds });
+    if (error) throw error;
+    closeModal();
+    await loadGroups();
+    state.view = "groups"; state.selectedId = null; state.selectedGroupId = data;
+    $("app").classList.add("show-main");
+    renderAll();
+    await openGroupChat(data);
+    toast("Group created.");
+  } catch (error) {
+    console.error("Create group error:", error);
+    toast("Could not create group: " + (error.message || "unknown error"), true);
+  } finally {
+    const current = $("createGroupSubmit");
+    if (current) { current.disabled = false; current.textContent = "Create group"; }
+  }
+}
+
+async function openGroupChat(groupId) {
+  const group = state.groups.find(g => g.id === groupId);
+  if (!group || !state.me) return;
+  const token = ++state.chatToken;
+  await stopMessageListener();
+  if (token !== state.chatToken) return;
+  state.selectedGroupId = groupId;
+  state.activeConversationId = groupId;
+  state.activeConversationType = "group";
+  state.typingFriend = false;
+  state.typingUserId = null;
+  renderMain();
+  try {
+    let result = await db.from("messages").select("id,conversation_id,sender_id,content,created_at,reply_to").eq("conversation_id", groupId).order("created_at", { ascending: true }).limit(100);
+    if (result.error && /reply_to|schema cache|column/i.test(result.error.message || "")) result = await db.from("messages").select("id,conversation_id,sender_id,content,created_at").eq("conversation_id", groupId).order("created_at", { ascending: true }).limit(100);
+    if (result.error) throw result.error;
+    if (token !== state.chatToken) return;
+    state.messages = result.data || [];
+    await hydrateReplyMessages(state.messages);
+    if (token !== state.chatToken) return;
+    state.messageChannelReady = false;
+    state.messageChannel = db.channel("zentro-conversation-" + groupId, { config: { broadcast: { self: false } } })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + groupId }, async payload => {
+        if (token !== state.chatToken || !payload.new) return;
+        await hydrateReplyMessages([payload.new]);
+        if (token !== state.chatToken) return;
+        if (!state.messages.some(m => m.id === payload.new.id)) { state.messages.push(payload.new); renderMessages(); }
+      })
+      .on("broadcast", { event: "typing" }, message => {
+        if (token !== state.chatToken || !message || !message.payload || message.payload.user_id === state.me.id) return;
+        const member = group.members.some(p => p.id === message.payload.user_id);
+        if (!member) return;
+        state.typingFriend = !!message.payload.is_typing;
+        state.typingUserId = message.payload.is_typing ? message.payload.user_id : null;
+        clearTimeout(state.typingFriendTimer);
+        if (state.typingFriend) state.typingFriendTimer = setTimeout(() => { state.typingFriend = false; state.typingUserId = null; renderMessages(); }, 2600);
+        renderMessages();
+      })
+      .subscribe(status => { if (status === "SUBSCRIBED" && token === state.chatToken) { state.messageChannelReady = true; if (state.isTyping && $("composerInput").value.trim()) sendTypingSignal(true); } });
+    renderMain();
+  } catch (error) {
+    console.error("Open group error:", error);
+    toast("Could not open group: " + (error.message || "unknown error"), true);
+  }
 }
 
 function renderNav() {
@@ -948,7 +1114,9 @@ function renderList() {
   if (state.view === "groups") {
     title.textContent = "Group Chats";
     filterBox.classList.add("hidden");
-    list.innerHTML = '<div class="empty"><b>Group chats are coming next</b>Private messaging is now being connected. Group conversations will be added in a later update.</div>';
+    const create = '<div class="group-create-top"><span class="sub-label">Your conversations</span><button class="pill" type="button" onclick="openCreateGroup()">＋ New group</button></div>';
+    const rows = state.groups.map(g => '<button type="button" class="group-list-card ' + (state.selectedGroupId === g.id ? 'selected' : '') + '" data-group-id="' + esc(g.id) + '"><span class="group-list-icon">👥</span><span class="group-list-info"><b>' + esc(g.name) + '</b><span>' + g.members.length + ' members · Group chat</span></span></button>').join('');
+    list.innerHTML = create + (rows || '<div class="empty"><b>No groups yet</b>Create a group and add your accepted friends.</div>');
     return;
   }
 
@@ -998,25 +1166,28 @@ function renderMain() {
   const head = $("mainHead"), stage = $("stage"), chat = $("chat");
   const composer = $("composerInput"), sendButton = $("sendMessageButton");
   const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
-  if (!f) {
-    state.replyTarget = null;
-    renderReplyPreview();
+  const group = state.view === "groups" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
+  if (!f && !group) {
+    state.replyTarget = null; renderReplyPreview();
     stage.style.display = "flex";
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div><h2>Welcome to ZENTRO</h2><small>Pick a friend to see their profile and start a private chat</small></div>';
-    stage.innerHTML = '<div class="stage-box"><div><div class="logo-z" style="margin:0 auto;width:54px;height:54px;font-size:28px">Z</div><b>Your squad hub</b><span>Choose one of your accepted friends to open a private conversation.</span></div></div>';
-    chat.innerHTML = '<div class="empty-chat">Your private messages will appear here.</div>';
-    composer.disabled = true; composer.placeholder = "Select a friend to start chatting"; sendButton.disabled = true;
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div><h2>' + (state.view === "groups" ? 'Group Chats' : 'Welcome to ZENTRO') + '</h2><small>' + (state.view === "groups" ? 'Create a group to chat with several friends.' : 'Pick a friend to see their profile and start a private chat') + '</small></div>';
+    stage.innerHTML = '<div class="stage-box"><div><div class="logo-z" style="margin:0 auto;width:54px;height:54px;font-size:28px">' + (state.view === "groups" ? '👥' : 'Z') + '</div><b>' + (state.view === "groups" ? 'Your group space' : 'Your squad hub') + '</b><span>' + (state.view === "groups" ? 'Create a group and invite your accepted friends.' : 'Choose one of your accepted friends to open a private conversation.') + '</span>' + (state.view === "groups" ? '<button class="pill" type="button" onclick="openCreateGroup()" style="margin-top:14px">＋ Create group</button>' : '') + '</div></div>';
+    chat.innerHTML = '<div class="empty-chat">' + (state.view === "groups" ? 'Group messages will appear here.' : 'Your private messages will appear here.') + '</div>';
+    composer.disabled = true; composer.placeholder = state.view === "groups" ? "Create or select a group first" : "Select a friend to start chatting"; sendButton.disabled = true;
     return;
   }
   stage.style.display = "none";
-  const on = isOnline(f.id);
-  head.innerHTML = `<button class="icon-btn back" type="button" onclick="backToList()">←</button>${avatarHTML(f, "sm", on)}<div><h2>${esc(f.display_name || f.username)}</h2><small>${on ? "Online now" : "Offline"} · @${esc(f.username)}</small></div><div class="call-pill">🔒 Private conversation</div>`;
-  stage.innerHTML = '<div class="stage-box"><div>' + avatarHTML(f, "lg", on).replace('class="avatar lg"', 'class="avatar lg" style="margin:0 auto;background:' + avatarColor(f.display_name || f.username) + '"') + '<b>Private chat</b><span>Messages are visible only to members of this conversation.</span></div></div>';
+  if (group) {
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div class="group-list-icon" style="width:38px;height:38px">👥</div><div><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="call-pill">Group chat</div>';
+  } else {
+    const on = isOnline(f.id);
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + avatarHTML(f, "sm", on) + '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? 'Online now' : 'Offline') + ' · @' + esc(f.username) + '</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Start voice call" aria-label="Start voice call" onclick="startCall(\'audio\')">☎</button><button class="chat-tool" type="button" title="Start video call" aria-label="Start video call" onclick="startCall(\'video\')">▣</button></div>';
+  }
+  stage.innerHTML = '';
   composer.disabled = !state.activeConversationId;
-  composer.placeholder = state.activeConversationId ? "Write a message…" : "Opening private conversation…";
+  composer.placeholder = state.activeConversationId ? "Write a message…" : "Opening conversation…";
   sendButton.disabled = !state.activeConversationId;
-  renderReplyPreview();
-  renderMessages();
+  renderReplyPreview(); renderMessages();
 }
 
 function renderMessages() {
@@ -1029,16 +1200,18 @@ function renderMessages() {
   const friend = selectedProfile();
   let html = state.messages.map(m => {
     const mine = m.sender_id === state.me.id;
-    const person = mine ? state.profile : friend;
+    const group = state.activeConversationType === "group" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
+    const person = mine ? state.profile : (group ? group.members.find(p => p.id === m.sender_id) : friend);
     const avatar = person ? avatarHTML(person, "sm", undefined) : '<div class="avatar sm">' + (mine ? 'Y' : 'F') + '</div>';
     const when = new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const quoted = m.reply_message || (m.reply_to ? state.messages.find(x => x.id === m.reply_to) : null);
-    const quoteName = quoted ? (quoted.sender_id === state.me.id ? "You" : (friend ? (friend.display_name || friend.username) : "Friend")) : "Replied message";
+    const quotePerson = quoted ? (quoted.sender_id === state.me.id ? state.profile : (state.activeConversationType === "group" ? (group ? group.members.find(p => p.id === quoted.sender_id) : null) : friend)) : null;
+    const quoteName = quoted ? (quotePerson ? (quotePerson.display_name || quotePerson.username) : "Member") : "Replied message";
     const quote = m.reply_to ? '<div class="reply-quote"><strong>' + esc(quoteName) + '</strong><span>' + esc(quoted ? quoted.content : "Original message") + '</span></div>' : '';
 
     return '<div class="message-row ' + (mine ? 'sent' : 'received') + '">' +
       '<div class="message-avatar">' + avatar + '</div>' +
-      '<div class="message-group"><span class="message-sender">' + esc(person ? (person.display_name || person.username) : (mine ? 'You' : 'Friend')) + '</span><div class="message-content-row"><div class="bubble' + (mine ? ' mine' : '') + '">' + quote + '<span class="message-text">' + esc(m.content) + '</span></div>' +
+      '<div class="message-group"><span class="message-sender">' + esc(person ? (person.display_name || person.username) : (mine ? 'You' : 'Member')) + '</span><div class="message-content-row"><div class="bubble' + (mine ? ' mine' : '') + '">' + quote + '<span class="message-text">' + esc(m.content) + '</span></div>' +
       '<button class="message-reply" type="button" data-reply-id="' + esc(m.id) + '" title="Reply" aria-label="Reply to message"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '</div><span class="message-meta">' + esc(when) + '</span></div></div>';
   }).join("");
@@ -1046,9 +1219,11 @@ function renderMessages() {
   if (!state.messages.length && !state.typingFriend) {
     html = '<div class="empty-chat">No messages yet. Say hello to start the conversation.</div>';
   }
-  if (state.typingFriend && friend) {
-    html += '<div class="typing-row"><div class="message-avatar">' + avatarHTML(friend, "sm", undefined) +
-      '</div><div class="typing-bubble" aria-label="' + esc(friend.display_name || friend.username) + ' is typing">' +
+  const typingGroup = state.activeConversationType === "group" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
+  const typingPerson = typingGroup ? typingGroup.members.find(p => p.id === state.typingUserId) : friend;
+  if (state.typingFriend && typingPerson) {
+    html += '<div class="typing-row"><div class="message-avatar">' + avatarHTML(typingPerson, "sm", undefined) +
+      '</div><div class="typing-bubble" aria-label="' + esc(typingPerson.display_name || typingPerson.username) + ' is typing">' +
       '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>';
   }
 
@@ -1119,6 +1294,7 @@ async function stopMessageListener() {
   clearTimeout(state.typingFriendTimer);
   if (state.messageChannel) { await db.removeChannel(state.messageChannel); state.messageChannel = null; }
   state.activeConversationId = null;
+  state.activeConversationType = null;
   state.messages = [];
   state.replyTarget = null;
   renderReplyPreview();
@@ -1136,6 +1312,9 @@ async function openDirectChat(friendId) {
     if (rpcError) throw rpcError;
     if (token !== state.chatToken) return;
     state.activeConversationId = conversationId;
+    state.activeConversationType = "direct";
+    state.selectedGroupId = null;
+    state.typingUserId = null;
     let messageResult = await db.from("messages").select("id,conversation_id,sender_id,content,created_at,reply_to").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(100);
     if (messageResult.error && /reply_to|schema cache|column/i.test(messageResult.error.message || "")) {
       messageResult = await db.from("messages").select("id,conversation_id,sender_id,content,created_at").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(100);
@@ -1160,9 +1339,10 @@ async function openDirectChat(friendId) {
         if (token !== state.chatToken || !message || !message.payload) return;
         if (message.payload.user_id !== friendId) return;
         state.typingFriend = !!message.payload.is_typing;
+        state.typingUserId = state.typingFriend ? friendId : null;
         clearTimeout(state.typingFriendTimer);
         if (state.typingFriend) {
-          state.typingFriendTimer = setTimeout(() => { state.typingFriend = false; renderMessages(); }, 2600);
+          state.typingFriendTimer = setTimeout(() => { state.typingFriend = false; state.typingUserId = null; renderMessages(); }, 2600);
         }
         renderMessages();
       })
@@ -1208,6 +1388,11 @@ async function sendCurrentMessage() {
 }
 function renderRight() {
   const box = $("rightCol");
+  const activeGroup = state.view === "groups" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
+  if (activeGroup) {
+    box.innerHTML = '<div class="profile-card"><div class="group-list-icon" style="width:76px;height:76px;margin:0 auto 12px;font-size:28px">👥</div><h3>' + esc(activeGroup.name) + '</h3><div class="handle">Group conversation</div><div class="status-line">' + activeGroup.members.length + ' members</div></div><div class="profile-section-title">Members</div>' + activeGroup.members.map(p => '<div class="profile-fact">' + avatarHTML(p, "sm", isOnline(p.id)) + '<span>' + esc(p.display_name || p.username) + (p.id === state.me.id ? ' (you)' : '') + '</span></div>').join('');
+    return;
+  }
   const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
   const p = f || state.profile;
   if (!p) { box.innerHTML = ""; return; }
@@ -1232,10 +1417,18 @@ $("nav").addEventListener("click", (e) => {
   if (!b) return;
   state.view = b.dataset.view;
   state.selectedId = null;
+  state.selectedGroupId = null;
   state.chatToken++;
   stopMessageListener();
   $("app").classList.remove("show-main");
   renderAll();
+});
+
+$("groupSidebar").addEventListener("click", async (e) => {
+  const button = e.target.closest("[data-group-id]");
+  if (!button) return;
+  state.view = "groups"; state.selectedId = null; state.selectedGroupId = button.dataset.groupId;
+  $("app").classList.add("show-main"); renderAll(); await openGroupChat(state.selectedGroupId);
 });
 
 $("listTabs").addEventListener("click", (e) => {
@@ -1307,11 +1500,16 @@ $("composerInput").addEventListener("keydown", (e) => {
 
 $("list").addEventListener("click", async (e) => {
   const sel = e.target.closest("[data-select]");
+  const group = e.target.closest("[data-group-id]");
   const acc = e.target.closest("[data-accept]");
   const dec = e.target.closest("[data-decline]");
 
   if (acc) { await respondToRequest(acc.dataset.accept, "accepted", acc); return; }
   if (dec) { await respondToRequest(dec.dataset.decline, "rejected", dec); return; }
+  if (group) {
+    state.selectedGroupId = group.dataset.groupId; state.selectedId = null;
+    $("app").classList.add("show-main"); renderAll(); await openGroupChat(state.selectedGroupId); return;
+  }
   if (sel) {
     state.selectedId = sel.dataset.select;
     $("app").classList.add("show-main");
@@ -1445,6 +1643,244 @@ document.addEventListener("click", async (e) => {
   }
 });
 
+
+/* ================= ONE-TO-ONE VOICE / VIDEO CALLS ================= */
+const callState = { inbox: null, active: null, incoming: null };
+const CALL_ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+
+function subscribeToChannel(channel, timeoutMs = 12000) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => { if (!settled) { settled = true; reject(new Error("Realtime connection timed out. Check your internet connection.")); } }, timeoutMs);
+    channel.subscribe(status => {
+      if (settled) return;
+      if (status === "SUBSCRIBED") { settled = true; clearTimeout(timer); resolve(channel); }
+      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+        settled = true; clearTimeout(timer); reject(new Error("Could not connect the call signalling channel (" + status + ")."));
+      }
+    });
+  });
+}
+
+async function sendCallInboxEvent(userId, event, payload) {
+  const channel = db.channel("zentro-call-inbox-" + userId, { config: { broadcast: { self: false, ack: true } } });
+  try {
+    await subscribeToChannel(channel);
+    const result = await channel.send({ type: "broadcast", event, payload });
+    if (result !== "ok") throw new Error("Call invitation could not be delivered.");
+  } finally { await db.removeChannel(channel); }
+}
+
+function startCallInbox() {
+  if (!db || !state.me || state.callInbox) return;
+  state.callInbox = db.channel("zentro-call-inbox-" + state.me.id, { config: { broadcast: { self: false } } })
+    .on("broadcast", { event: "call-invite" }, message => handleIncomingCall(message && message.payload))
+    .on("broadcast", { event: "call-decline" }, message => {
+      const p = message && message.payload;
+      if (callState.active && p && p.room === callState.active.room) { updateCallStatus("Call declined."); cleanupCall(false); }
+    })
+    .subscribe(status => { if (status === "CHANNEL_ERROR") console.error("Call inbox channel error"); });
+}
+
+function showVoiceHelp() { toast("Open a friend's private chat to start a voice or video call."); }
+
+function handleIncomingCall(invite) {
+  if (!invite || invite.to !== state.me.id || !invite.from || !invite.room || !["audio", "video"].includes(invite.mode)) return;
+  const caller = state.friends.find(f => f.id === invite.from);
+  if (!caller) return; // Only accept calls from accepted friends.
+  if (callState.active || callState.incoming) {
+    sendCallInboxEvent(invite.from, "call-decline", { room: invite.room, from: state.me.id, reason: "busy" }).catch(() => {});
+    return;
+  }
+  callState.incoming = { ...invite, caller };
+  renderIncomingCall();
+}
+
+function renderIncomingCall() {
+  const invite = callState.incoming;
+  if (!invite) return;
+  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true"><div class="call-top"><strong>Incoming ' + (invite.mode === "video" ? "video" : "voice") + ' call</strong><span class="call-status">ZENTRO</span></div><div class="call-stage"><div class="call-audio-avatar">' + avatarHTML(invite.caller, "lg", true) + '<b>' + esc(invite.caller.display_name || invite.caller.username) + '</b><span>is calling you…</span></div></div><div class="call-incoming-actions"><button class="accept" type="button" data-call-action="accept">Accept</button><button class="decline" type="button" data-call-action="decline">Decline</button></div><p class="call-note">Your microphone' + (invite.mode === "video" ? ' and camera' : '') + ' will only be requested after you accept.</p></section></div>';
+}
+
+function renderActiveCall(statusText) {
+  const call = callState.active;
+  if (!call) return;
+  const name = esc(call.remoteName || "ZENTRO friend");
+  const video = call.mode === "video";
+  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage">' + (video ? '<video id="remoteCallVideo" class="remote-video" autoplay playsinline></video><video id="localCallVideo" class="local-video" autoplay muted playsinline></video>' : '<div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>Voice call</span></div>') + '<audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Use headphones when possible. Calls connect directly between the two browsers.</p></section></div>';
+  attachCallMediaElements();
+}
+
+function attachCallMediaElements() {
+  const call = callState.active;
+  if (!call) return;
+  const local = $("localCallVideo");
+  const remoteVideo = $("remoteCallVideo");
+  const remoteAudio = $("remoteCallAudio");
+  if (local && call.localStream) local.srcObject = call.localStream;
+  if (remoteVideo && call.remoteStream) { remoteVideo.srcObject = call.remoteStream; remoteVideo.muted = true; }
+  if (remoteAudio && call.remoteStream) remoteAudio.srcObject = call.remoteStream;
+}
+function updateCallStatus(text) { const el = $("callStatus"); if (el) el.textContent = text; }
+
+async function createPeerConnection(call) {
+  const pc = new RTCPeerConnection({ iceServers: CALL_ICE_SERVERS });
+  call.pc = pc;
+  call.localStream.getTracks().forEach(track => pc.addTrack(track, call.localStream));
+  pc.onicecandidate = event => {
+    if (event.candidate && callState.active === call) sendCallSignal("ice", { candidate: event.candidate.toJSON() }).catch(console.warn);
+  };
+  pc.ontrack = event => {
+    if (callState.active !== call) return;
+    if (!call.remoteStream) call.remoteStream = new MediaStream();
+    const incomingStream = event.streams && event.streams[0];
+    if (incomingStream) call.remoteStream = incomingStream;
+    else if (!call.remoteStream.getTracks().some(t => t.id === event.track.id)) call.remoteStream.addTrack(event.track);
+    attachCallMediaElements();
+  };
+  pc.onconnectionstatechange = () => {
+    if (callState.active !== call) return;
+    if (pc.connectionState === "connected") updateCallStatus("Connected");
+    else if (pc.connectionState === "connecting") updateCallStatus("Connecting…");
+    else if (pc.connectionState === "failed") updateCallStatus("Connection failed. Network may require a TURN relay.");
+    else if (pc.connectionState === "disconnected") updateCallStatus("Connection interrupted…");
+  };
+}
+
+async function openCallRoom(call) {
+  const channel = db.channel("zentro-call-" + call.room, { config: { broadcast: { self: false, ack: true } } });
+  channel.on("broadcast", { event: "call-signal" }, message => handleCallSignal(message && message.payload));
+  await subscribeToChannel(channel);
+  call.channel = channel;
+}
+async function sendCallSignal(type, extra = {}) {
+  const call = callState.active;
+  if (!call || !call.channel) return;
+  const result = await call.channel.send({ type: "broadcast", event: "call-signal", payload: { type, from: state.me.id, ...extra } });
+  if (result !== "ok") throw new Error("Could not send call signal.");
+}
+
+async function startCall(mode) {
+  const friend = selectedProfile();
+  if (!friend || state.view === "groups") { toast("Open a friend's private chat before calling.", true); return; }
+  if (callState.active || callState.incoming) { toast("Finish the current call first.", true); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === "undefined") {
+    toast("This browser does not support voice/video calls.", true); return;
+  }
+  const room = (crypto.randomUUID ? crypto.randomUUID() : "call-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+  const call = { role: "caller", room, mode, remoteId: friend.id, remoteName: friend.display_name || friend.username, remoteProfile: friend, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false };
+  try {
+    call.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === "video" });
+    callState.active = call;
+    await createPeerConnection(call);
+    await openCallRoom(call);
+    renderActiveCall("Calling…");
+    await sendCallInboxEvent(friend.id, "call-invite", { room, from: state.me.id, to: friend.id, from_name: state.profile.display_name || state.profile.username, mode });
+  } catch (error) {
+    console.error("Start call error:", error);
+    toast("Could not start call: " + (error.message || "unknown error"), true);
+    await cleanupCall(false);
+  }
+}
+
+async function acceptIncomingCall() {
+  const invite = callState.incoming;
+  if (!invite || callState.active) return;
+  callState.incoming = null;
+  const call = { role: "callee", room: invite.room, mode: invite.mode, remoteId: invite.from, remoteName: invite.caller.display_name || invite.caller.username, remoteProfile: invite.caller, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false };
+  callState.active = call;
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("This browser cannot access a microphone or camera.");
+    call.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.mode === "video" });
+    await createPeerConnection(call);
+    await openCallRoom(call);
+    renderActiveCall("Joining call…");
+    await sendCallSignal("accepted");
+  } catch (error) {
+    console.error("Accept call error:", error);
+    toast("Could not join call: " + (error.message || "unknown error"), true);
+    await cleanupCall(true);
+  }
+}
+
+async function declineIncomingCall() {
+  const invite = callState.incoming;
+  callState.incoming = null;
+  $("callRoot").innerHTML = "";
+  if (invite) {
+    try { await sendCallInboxEvent(invite.from, "call-decline", { room: invite.room, from: state.me.id }); }
+    catch (error) { console.warn("Could not notify caller:", error); }
+  }
+}
+
+async function handleCallSignal(message) {
+  const call = callState.active;
+  if (!call || !message || message.from !== call.remoteId || !call.pc) return;
+  try {
+    if (message.type === "accepted" && call.role === "caller") {
+      const offer = await call.pc.createOffer();
+      await call.pc.setLocalDescription(offer);
+      await sendCallSignal("offer", { description: call.pc.localDescription });
+      updateCallStatus("Connecting…");
+    } else if (message.type === "offer" && call.role === "callee") {
+      await call.pc.setRemoteDescription(message.description);
+      for (const candidate of call.queuedCandidates.splice(0)) await call.pc.addIceCandidate(candidate);
+      const answer = await call.pc.createAnswer();
+      await call.pc.setLocalDescription(answer);
+      await sendCallSignal("answer", { description: call.pc.localDescription });
+      updateCallStatus("Connecting…");
+    } else if (message.type === "answer" && call.role === "caller") {
+      await call.pc.setRemoteDescription(message.description);
+      for (const candidate of call.queuedCandidates.splice(0)) await call.pc.addIceCandidate(candidate);
+    } else if (message.type === "ice" && message.candidate) {
+      const candidate = new RTCIceCandidate(message.candidate);
+      if (call.pc.remoteDescription) await call.pc.addIceCandidate(candidate);
+      else call.queuedCandidates.push(candidate);
+    } else if (message.type === "hangup" || message.type === "decline") {
+      updateCallStatus("Call ended."); await cleanupCall(false);
+    }
+  } catch (error) {
+    console.error("Call signalling error:", error);
+    updateCallStatus("Call setup error: " + (error.message || "unknown error"));
+  }
+}
+
+async function cleanupCall(notifyRemote) {
+  const call = callState.active;
+  if (call && notifyRemote && call.channel) {
+    try { await sendCallSignal("hangup"); } catch (_) {}
+  }
+  if (call && call.pc) { try { call.pc.close(); } catch (_) {} }
+  if (call && call.localStream) call.localStream.getTracks().forEach(track => track.stop());
+  if (call && call.channel) { try { await db.removeChannel(call.channel); } catch (_) {} }
+  callState.active = null;
+  callState.incoming = null;
+  $("callRoot").innerHTML = "";
+}
+
+async function toggleCallMute() {
+  const call = callState.active; if (!call || !call.localStream) return;
+  call.muted = !call.muted;
+  call.localStream.getAudioTracks().forEach(track => { track.enabled = !call.muted; });
+  const button = $("muteCallButton"); if (button) button.textContent = call.muted ? "Unmute mic" : "Mute mic";
+}
+async function toggleCallCamera() {
+  const call = callState.active; if (!call || !call.localStream) return;
+  call.cameraOff = !call.cameraOff;
+  call.localStream.getVideoTracks().forEach(track => { track.enabled = !call.cameraOff; });
+  const button = $("cameraCallButton"); if (button) button.textContent = call.cameraOff ? "Turn camera on" : "Turn camera off";
+}
+
+$("callRoot").addEventListener("click", async event => {
+  const button = event.target.closest("[data-call-action]"); if (!button) return;
+  const action = button.dataset.callAction;
+  if (action === "accept") await acceptIncomingCall();
+  else if (action === "decline") await declineIncomingCall();
+  else if (action === "hangup") await cleanupCall(true);
+  else if (action === "mute") await toggleCallMute();
+  else if (action === "camera") await toggleCallCamera();
+});
+
 /* ================= SETTINGS MODAL ================= */
 function openSettings() {
   const p = state.profile;
@@ -1464,6 +1900,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal
 /* ================= LOGOUT ================= */
 async function logout() {
   try {
+    await cleanupCall(false);
+    if (callState.inbox) { await db.removeChannel(callState.inbox); callState.inbox = null; }
     if (state.presence) { await db.removeChannel(state.presence); state.presence = null; }
     if (state.reqChannel) { await db.removeChannel(state.reqChannel); state.reqChannel = null; }
     if (state.messageChannel) { await db.removeChannel(state.messageChannel); state.messageChannel = null; }
@@ -1483,6 +1921,9 @@ async function logout() {
   state.requests = [];
   state.online = new Set();
   state.selectedId = null;
+  state.selectedGroupId = null;
+  state.groups = [];
+  state.activeConversationType = null;
   state.view = "friends";
   state.tab = "online";
   state.filter = "";
