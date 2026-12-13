@@ -346,50 +346,193 @@ body:before{
 .composer button:disabled{opacity:.4;cursor:not-allowed}
 
 
-/* ============ POLISHED PRIVATE CHAT UI ============ */
-.main-col{background:linear-gradient(180deg,#0d1224 0%,#0a0f1e 100%)}
-.main-head{min-height:76px;padding:14px 24px;background:rgba(15,20,40,.96);box-shadow:0 6px 24px #0002;z-index:1}
-.main-head h2{font-size:17px;letter-spacing:.2px}
-.main-head small{display:block;margin-top:4px}
-.main-head .avatar{box-shadow:0 0 0 3px #8b5cf62a}
-.call-pill{font-size:12px;padding:8px 13px;background:#171d38;border-color:#343d68}
-.chat{
-  flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:14px;
-  overflow-y:auto;min-height:0;padding:26px clamp(16px,3vw,34px) 22px;border-top:0;
-  background:radial-gradient(ellipse at 50% 0%,#20264a24,transparent 62%);
-  scrollbar-width:thin;scrollbar-color:#39436b transparent;
+/* ============ ZENTRO MESSENGER LAYOUT — REFERENCE INSPIRED ============ */
+/* Keep the existing login/register page. This section styles only the signed-in app. */
+.app{
+  grid-template-columns:64px 246px minmax(360px,1fr) 238px;
+  background:#eef2f8;
+  color:#1d2940;
+  isolation:isolate;
 }
-.chat .bubble{
-  display:block;align-self:flex-start;width:fit-content;max-width:min(72%,560px);min-width:76px;
-  margin:0;padding:12px 16px 9px;border:1px solid #303b60;border-radius:17px 17px 17px 5px;
-  background:linear-gradient(145deg,#1b2542,#171f38);color:#f0f3ff;text-align:left;
-  box-shadow:0 7px 20px #0002;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.55;font-size:14px;
+.app:before{display:none}
+.sidebar{
+  padding:16px 9px 0;
+  align-items:center;
+  background:#fff;
+  border-right:1px solid #e3e8f1;
+  color:#24334d;
 }
-.chat .bubble.mine{
-  align-self:flex-end;border-color:#7956d9;border-radius:17px 17px 5px 17px;
-  background:linear-gradient(135deg,#7044c9,#4c55b5);box-shadow:0 7px 22px #5635ad35;
-}
-.chat .bubble .meta{display:block;margin-top:7px;font-size:10px;line-height:1.3;color:#c8c8e4;text-align:right;opacity:.9}
-.chat .empty-chat{margin:auto;max-width:320px;padding:24px;text-align:center;color:#a4aecb;font-size:13px;line-height:1.8;border:1px dashed #343d65;border-radius:16px;background:#141a302e}
-.composer{padding:14px clamp(14px,2.5vw,28px) 20px;background:linear-gradient(180deg,transparent,#0b1020 35%)}
-.composer>div{
-  display:flex;align-items:center;gap:12px;min-height:54px;height:auto;padding:5px 6px 5px 18px;
-  border:1px solid #343e69;border-radius:16px;background:#151b34;opacity:1;
-  box-shadow:0 8px 28px #0003;transition:border-color .18s,box-shadow .18s;
-}
-.composer>div:focus-within{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf622,0 8px 28px #0003}
-.composer input{min-width:0;height:42px;font-size:14px;color:#f5f6ff}
-.composer input::placeholder{color:#7f8aa9}
-.composer button{min-width:76px;height:42px;padding:0 18px;border-radius:12px;background:linear-gradient(135deg,#9566fb,#7042d5);box-shadow:0 4px 14px #7042d544;font-size:13px;transition:transform .15s,filter .15s}
-.composer button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
-.composer button:disabled{box-shadow:none}
-@media(max-width:900px){
-  .main-head{min-height:68px;padding:12px 16px}
-  .chat{padding:20px 16px;gap:12px}
-  .chat .bubble{max-width:84%}
-  .composer{padding:10px 14px 14px}
-}
+.logo{width:44px;justify-content:center;margin:0 0 22px;padding:0}
+.logo-z{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#163d93,#2368c8);box-shadow:0 5px 14px #163d9330;font-size:20px}
+.logo-text,.side-title,.side-scroll,.side-btn .lbl,.nav .lbl,.userbar .who{display:none!important}
+.side-btn{width:40px;height:40px;min-width:40px;padding:0;margin:0 0 9px;border-radius:11px;font-size:18px;box-shadow:none!important}
+.side-btn.add{background:#173f98;color:#fff}
+.side-btn.group{background:#f1f5fb;color:#37517c}
+.nav{width:100%;margin:15px 0 0;display:flex;flex-direction:column;align-items:center;gap:7px}
+.nav button{width:42px;height:42px;padding:0;margin:0;justify-content:center;border-radius:11px;color:#70809b;font-size:0}
+.nav button .ico{width:auto;font-size:18px}
+.nav button .count{position:absolute;top:1px;right:0;font-size:9px;padding:1px 5px}
+.nav button:hover{background:#eef3fc;color:#183e91}
+.nav button.active{background:#e8efff;color:#153f98;box-shadow:inset 3px 0 #1d5bc1}
+.userbar{width:100%;margin:auto -9px 0;padding:12px 0 14px;justify-content:center;flex-wrap:wrap;gap:6px;background:#fff;border-top:1px solid #e8edf4}
+.userbar .avatar{width:34px;height:34px}
+.userbar button{width:30px;height:30px;color:#63738f}
+.userbar button[title^="Microphone"],.userbar button[title^="Headset"]{display:none}
 
+.list-col{background:#f8faff;border-right:1px solid #e1e7f0;color:#25334c}
+.list-head{order:1;padding:20px 16px 12px}
+.list-head h3{font-size:17px;font-weight:700;color:#22314b;margin:0 0 13px}
+.search{height:38px;border-radius:9px;border:1px solid #e3e9f2;background:#fff;color:#263653;padding:0 12px;box-shadow:0 2px 7px #20385d08}
+.search::placeholder{color:#a3aec0}
+.search:focus{border-color:#7aa5e8;box-shadow:0 0 0 3px #2368c814}
+.list-tabs{order:2;padding:13px 13px 0;border-bottom:1px solid #e6ebf3;gap:7px}
+.list-tabs button{color:#8a97aa;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.35px;padding:0 7px 10px}
+.list-tabs button.active{color:#2378bc;border-bottom-color:#2a8acb}
+.list{order:3;padding:7px 8px 18px}
+.card{
+  gap:10px;padding:11px 9px;margin:0;border:0;border-bottom:1px solid #edf0f5;border-radius:0;
+  background:transparent;color:#25334c;box-shadow:none;min-height:72px;
+}
+.card:hover{background:#f0f5fc;border-color:#e7edf5}
+.card.selected{background:#eaf2ff;border:0;border-bottom:1px solid #d9e6fb;box-shadow:inset 3px 0 #3188ca}
+.card .avatar{width:39px;height:39px;font-size:14px}
+.card .avatar .dot{border-color:#f8faff}
+.card .info b{font-size:12.5px;color:#263550;font-weight:700}
+.card .info span{font-size:10.5px;color:#8b97a9;margin-top:4px}
+.card .info span.on{color:#26976e}
+.empty{color:#8794a8}
+.empty b{color:#34415a}
+.sub-label{color:#9aa6b7;text-transform:uppercase;letter-spacing:.5px;font-size:10px}
+.pill{background:#2468bf;color:#fff}
+.pill.ghost{background:#edf2fa;color:#52637f}
+.pill.danger{background:#fff0f1;color:#c34a58}
+
+.main-col{background:#fff;border-right:1px solid #e0e7f0;min-width:0;color:#25334b}
+.main-head{
+  min-height:69px;padding:12px 20px;background:#fff;border-bottom:1px solid #e8edf4;
+  color:#24324a;gap:12px;box-shadow:none;
+}
+.main-head .avatar{width:38px;height:38px;font-size:14px;box-shadow:0 0 0 2px #edf2fa}
+.main-head h2{font-size:14px;font-weight:700;color:#25334b}
+.main-head small{display:block;margin-top:4px;color:#8c98a9;font-size:10.5px}
+.main-head .back{color:#536782}
+.chat-tools{margin-left:auto;display:flex;align-items:center;gap:9px}
+.chat-tool{width:31px;height:31px;border:0;border-radius:8px;background:transparent;color:#5d6d87;font-size:16px;display:grid;place-items:center}
+.chat-tool:hover{background:#f0f4fa;color:#1d5ba9}
+.chat-tool.close{margin-left:7px;font-size:20px;color:#8b96a8}
+.call-pill{margin-left:auto;border:0;background:#f1f5fb;color:#71809a;font-size:10px;padding:7px 10px}
+.stage{background:#fff;color:#35445f}
+.stage-box{background:#f8faff;border:1px dashed #cbd7e8;color:#32425f}
+.stage-box span{color:#8b98ac}
+
+.chat{
+  flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:16px;
+  overflow-y:auto;min-height:0;padding:25px clamp(16px,2.5vw,30px) 24px;
+  border:0;background:#fff;scrollbar-width:thin;scrollbar-color:#d8deea transparent;
+}
+.message-row{width:100%;display:flex;align-items:flex-end;gap:9px;min-width:0}
+.message-row.received{justify-content:flex-start}
+.message-row.sent{justify-content:flex-end}
+.message-avatar{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.message-avatar .avatar{width:30px;height:30px;font-size:11px}
+.message-group{max-width:min(78%,570px);min-width:50px;display:flex;flex-direction:column;align-items:flex-start}
+.message-row.sent .message-group{align-items:flex-end}
+.chat .bubble{
+  display:block;width:fit-content;max-width:100%;min-width:74px;margin:0;padding:11px 15px 10px;
+  border:0;border-radius:16px 16px 16px 5px;background:#727784;color:#fff;text-align:left;
+  box-shadow:none;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5;font-size:12px;
+}
+.chat .bubble.mine,.message-row.sent .bubble{
+  align-self:flex-end;border:0;border-radius:16px 16px 5px 16px;
+  background:linear-gradient(135deg,#174ca9,#16367f);color:#fff;box-shadow:0 4px 12px #173f9517;
+}
+.chat .bubble .meta{display:block;margin-top:6px;font-size:9px;line-height:1.3;color:inherit;opacity:.68;text-align:inherit}
+.message-row.received .meta{padding-left:4px}
+.message-row.sent .meta{padding-right:4px;text-align:right}
+.chat .empty-chat{margin:auto;max-width:300px;padding:22px;text-align:center;color:#a0aabd;font-size:12px;line-height:1.8}
+.typing-row{display:flex;align-items:flex-end;gap:9px;width:100%;animation:typingIn .18s ease-out}
+.typing-bubble{height:34px;min-width:62px;padding:0 14px;border-radius:15px 15px 15px 5px;background:#eef1f6;display:flex;align-items:center;justify-content:center;gap:4px}
+.typing-bubble .typing-dot{width:7px;height:7px;border-radius:50%;background:#8792a5;animation:typingBounce .95s infinite ease-in-out}
+.typing-bubble .typing-dot:nth-child(2){animation-delay:.14s}
+.typing-bubble .typing-dot:nth-child(3){animation-delay:.28s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+@keyframes typingIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.composer{padding:13px 20px 18px;background:#fff;border-top:1px solid #edf0f5}
+.composer>div{
+  display:flex;align-items:center;gap:10px;min-height:47px;height:auto;padding:4px 5px 4px 16px;
+  border:1px solid #e3e8f0;border-radius:11px;background:#fff;opacity:1;box-shadow:0 3px 12px #1a37600a;
+  transition:border-color .18s,box-shadow .18s;
+}
+.composer>div:focus-within{border-color:#75a9e7;box-shadow:0 0 0 3px #2c78c514}
+.composer input{min-width:0;flex:1;height:38px;font-size:12px;color:#2b3b57;background:transparent;border:0;outline:none}
+.composer input::placeholder{color:#a6afbd}
+.composer button{min-width:36px;width:36px;height:36px;padding:0;border:0;border-radius:9px;background:#1e70c3;color:#fff;box-shadow:0 3px 9px #1e70c333;font-size:17px;font-weight:700}
+.composer button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.composer button:disabled{box-shadow:none;background:#9eb6d0}
+
+.right-col{
+  display:block;background:linear-gradient(165deg,#174596 0%,#123477 58%,#101f4e 100%);
+  padding:24px 18px;overflow-y:auto;min-height:0;color:#fff;border:0;
+}
+.profile-card{text-align:center;padding:4px 0 18px;border-bottom:1px solid #ffffff27;margin-bottom:16px}
+.profile-card .avatar{width:88px;height:88px;font-size:30px;margin:0 auto 13px;border:4px solid #ffffff24;box-shadow:0 9px 25px #061a493b}
+.profile-card .avatar .dot{border-color:#17418d}
+.profile-card h3{margin:0;font-size:15px;color:#fff;font-weight:700}
+.profile-card .handle{color:#b9d1ff;font-size:11px;margin-top:5px}
+.profile-card .status-line{margin-top:9px;font-size:10px;color:#c4d5f5}
+.profile-card .status-line.on{color:#a6f0cf}
+.profile-social{display:flex;justify-content:center;gap:9px;margin-top:13px}
+.profile-social span{width:25px;height:25px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px}
+.profile-divider{height:1px;background:#ffffff25;margin:15px 0}
+.profile-fact{display:flex;align-items:center;gap:10px;padding:8px 2px;color:#d8e4fb;font-size:11px;overflow-wrap:anywhere}
+.profile-fact .fact-icon{width:17px;text-align:center;color:#a9caff;font-size:14px;flex:none}
+.profile-section-title{margin:17px 0 9px;color:#fff;font-size:9px;font-weight:700;letter-spacing:.75px;text-transform:uppercase}
+.profile-history{border-left:2px solid #6b9ee9;margin:4px 0 0 6px;padding:0 0 3px 13px}
+.profile-history-item{position:relative;margin:0 0 14px;color:#d9e5fb;font-size:10px;line-height:1.5}
+.profile-history-item:before{content:"";position:absolute;width:7px;height:7px;border:2px solid #9bc0ff;border-radius:50%;background:#17418d;left:-19px;top:3px}
+.profile-history-item small{display:block;color:#a9c3ed;font-size:9px;margin-bottom:3px}
+.kv{font-size:11px;margin:13px 0;color:#dce7fb}
+.kv small{display:block;color:#a9c3ed;font-size:9px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.kv p{margin:0;line-height:1.55;color:#e7efff;overflow-wrap:anywhere}
+.soon{display:flex;align-items:center;gap:9px;padding:10px 2px;color:#d2e0fb;font-size:10px;border-top:1px solid #ffffff22}
+.soon em{margin-left:auto;font-style:normal;font-size:9px;color:#c9d9ff;border:1px solid #ffffff55;border-radius:99px;padding:2px 7px}
+
+/* Request/search dialogs retain their dark ZENTRO treatment for readability. */
+.overlay .modal{background:#111731;color:#e8ecf8}
+.toast{z-index:100}
+
+@media(max-width:1120px){
+  .app{grid-template-columns:58px 220px minmax(320px,1fr);grid-template-rows:minmax(0,1fr)}
+  .sidebar{flex-direction:column;align-items:center;gap:0;padding:16px 9px 0;overflow:visible;border-bottom:0}
+  .logo{margin:0 0 22px}
+  .logo-text,.side-title,.side-scroll,.side-btn .lbl,.nav .lbl,.userbar .who{display:none!important}
+  .side-btn{width:40px;min-width:40px;padding:0;margin:0 0 9px;white-space:normal;flex:none}
+  .nav{display:flex;flex-direction:column;align-items:center;margin:15px 0 0;gap:7px}
+  .nav button{width:42px;height:42px;padding:0;margin:0;justify-content:center;white-space:normal}
+  .nav .ico{width:auto}
+  .list-col{display:flex;border-right:1px solid #e1e7f0}
+  .main-col{display:flex}
+  .right-col{display:none}
+}
+@media(max-width:760px){
+  .app{grid-template-columns:56px minmax(0,1fr)}
+  .sidebar{grid-column:1;grid-row:1}
+  .list-col{grid-column:2;grid-row:1;display:flex}
+  .main-col{grid-column:2;grid-row:1;display:none}
+  .app.show-main .list-col{display:none}
+  .app.show-main .main-col{display:flex}
+  .main-head .back{display:grid}
+  .main-head{padding:11px 13px}
+  .chat{padding:18px 13px}
+  .composer{padding:10px 12px 13px}
+}
+@media(max-width:420px){
+  .message-group{max-width:84%}
+  .right-col{display:none}
+  .main-head h2{font-size:13px}
+  .chat-tools{gap:2px}
+}
 </style>
 </head>
 
@@ -528,8 +671,8 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
       <div class="logo-text"><b>ZENTRO</b><small>Your squad. Your world.</small></div>
     </div>
 
-    <button class="side-btn add" type="button" onclick="openAddFriend()">＋ <span class="lbl">Add Friend</span></button>
-    <button class="side-btn group" type="button" onclick="soon('Group chats')">👥 <span class="lbl">Make Group</span></button>
+    <button class="side-btn add" type="button" title="Add a friend" aria-label="Add a friend" onclick="openAddFriend()">＋ <span class="lbl">Add Friend</span></button>
+    <button class="side-btn group" type="button" title="Make a group" aria-label="Make a group" onclick="soon('Group chats')">👥 <span class="lbl">Make Group</span></button>
 
     <nav class="nav" id="nav">
       <button type="button" data-view="friends" class="active"><span class="ico">👥</span><span class="lbl">Friends</span><span class="count hidden" id="navCount">0</span></button>
@@ -740,8 +883,13 @@ const state = {
   reqChannel: null,
   activeConversationId: null,
   messageChannel: null,
+  messageChannelReady: false,
   chatToken: 0,
-  messages: []
+  messages: [],
+  typingFriend: false,
+  isTyping: false,
+  typingFriendTimer: null,
+  typingLocalTimer: null
 };
 
 /* ================= DASHBOARD START ================= */
@@ -981,7 +1129,7 @@ function renderMain() {
   }
   stage.style.display = "none";
   const on = isOnline(f.id);
-  head.innerHTML = `<button class="icon-btn back" type="button" onclick="backToList()">←</button>${avatarHTML(f, "sm", on)}<div><h2>${esc(f.display_name || f.username)}</h2><small>${on ? "Online now" : "Offline"} · @${esc(f.username)}</small></div><div class="call-pill">🔒 Private conversation</div>`;
+  head.innerHTML = `<button class="icon-btn back" type="button" onclick="backToList()" aria-label="Back to conversations">←</button>${avatarHTML(f, "sm", on)}<div class="chat-person"><h2>${esc(f.display_name || f.username)}</h2><small>${on ? "Online now" : "Offline"} · @${esc(f.username)}</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Voice calls are coming soon" onclick="soon('Voice calls')">☎</button><button class="chat-tool" type="button" title="Email is not connected" onclick="soon('Email')">✉</button><button class="chat-tool close" type="button" title="Close conversation" onclick="backToList()">×</button></div>`;
   stage.innerHTML = '<div class="stage-box"><div>' + avatarHTML(f, "lg", on).replace('class="avatar lg"', 'class="avatar lg" style="margin:0 auto;background:' + avatarColor(f.display_name || f.username) + '"') + '<b>Private chat</b><span>Messages are visible only to members of this conversation.</span></div></div>';
   composer.disabled = !state.activeConversationId;
   composer.placeholder = state.activeConversationId ? "Write a message…" : "Opening private conversation…";
@@ -991,17 +1139,71 @@ function renderMain() {
 
 function renderMessages() {
   const chat = $("chat");
-  if (!state.activeConversationId) { chat.innerHTML = '<div class="empty-chat">Opening your private conversation…</div>'; return; }
-  if (!state.messages.length) { chat.innerHTML = '<div class="empty-chat">No messages yet. Say hello to start the conversation.</div>'; return; }
-  chat.innerHTML = state.messages.map(m => {
+  if (!state.activeConversationId) {
+    chat.innerHTML = '<div class="empty-chat">Opening your private conversation…</div>';
+    return;
+  }
+
+  const friend = selectedProfile();
+  let html = state.messages.map(m => {
     const mine = m.sender_id === state.me.id;
-    const when = new Date(m.created_at).toLocaleString();
-    return '<div class="bubble' + (mine ? ' mine' : '') + '">' + esc(m.content) + '<span class="meta">' + (mine ? 'You' : 'Friend') + ' · ' + esc(when) + '</span></div>';
+    const when = new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const person = mine ? state.profile : friend;
+    const avatar = person ? avatarHTML(person, "sm", undefined) : '<div class="avatar sm">' + (mine ? 'Y' : 'F') + '</div>';
+    return '<div class="message-row ' + (mine ? 'sent' : 'received') + '">' +
+      (mine ? '' : '<div class="message-avatar">' + avatar + '</div>') +
+      '<div class="message-group"><div class="bubble' + (mine ? ' mine' : '') + '">' + esc(m.content) + '</div>' +
+      '<span class="meta">' + (mine ? 'You' : esc(friend ? (friend.display_name || friend.username) : 'Friend')) + ' · ' + esc(when) + '</span></div>' +
+      (mine ? '<div class="message-avatar">' + avatar + '</div>' : '') +
+      '</div>';
   }).join("");
+
+  if (!state.messages.length && !state.typingFriend) {
+    html = '<div class="empty-chat">No messages yet. Say hello to start the conversation.</div>';
+  }
+  if (state.typingFriend && friend) {
+    html += '<div class="typing-row"><div class="message-avatar">' + avatarHTML(friend, "sm", undefined) +
+      '</div><div class="typing-bubble" aria-label="' + esc(friend.display_name || friend.username) + ' is typing">' +
+      '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>';
+  }
+
+  chat.innerHTML = html;
   chat.scrollTop = chat.scrollHeight;
 }
 
+function sendTypingSignal(isTyping) {
+  if (!state.messageChannel || !state.messageChannelReady || !state.me) return;
+  state.messageChannel.send({
+    type: "broadcast",
+    event: "typing",
+    payload: { user_id: state.me.id, is_typing: !!isTyping }
+  }).catch(error => console.debug("Typing signal was not sent:", error));
+}
+
+function handleComposerTyping() {
+  if (!state.activeConversationId || !state.me) return;
+  const hasText = $("composerInput").value.trim().length > 0;
+  if (!hasText) {
+    if (state.isTyping) sendTypingSignal(false);
+    state.isTyping = false;
+    clearTimeout(state.typingLocalTimer);
+    return;
+  }
+  if (!state.isTyping) sendTypingSignal(true);
+  state.isTyping = true;
+  clearTimeout(state.typingLocalTimer);
+  state.typingLocalTimer = setTimeout(() => {
+    sendTypingSignal(false);
+    state.isTyping = false;
+  }, 1600);
+}
 async function stopMessageListener() {
+  if (state.isTyping) sendTypingSignal(false);
+  state.isTyping = false;
+  state.messageChannelReady = false;
+  state.typingFriend = false;
+  clearTimeout(state.typingLocalTimer);
+  clearTimeout(state.typingFriendTimer);
   if (state.messageChannel) { await db.removeChannel(state.messageChannel); state.messageChannel = null; }
   state.activeConversationId = null;
   state.messages = [];
@@ -1023,11 +1225,31 @@ async function openDirectChat(friendId) {
     if (error) throw error;
     if (token !== state.chatToken) return;
     state.messages = data || [];
-    state.messageChannel = db.channel("messages-" + conversationId + "-" + state.me.id)
+    state.typingFriend = false;
+    state.messageChannelReady = false;
+    state.messageChannel = db.channel("zentro-conversation-" + conversationId, {
+      config: { broadcast: { self: false } }
+    })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + conversationId }, payload => {
         if (token !== state.chatToken || !payload.new) return;
         if (!state.messages.some(m => m.id === payload.new.id)) { state.messages.push(payload.new); renderMessages(); }
-      }).subscribe();
+      })
+      .on("broadcast", { event: "typing" }, message => {
+        if (token !== state.chatToken || !message || !message.payload) return;
+        if (message.payload.user_id !== friendId) return;
+        state.typingFriend = !!message.payload.is_typing;
+        clearTimeout(state.typingFriendTimer);
+        if (state.typingFriend) {
+          state.typingFriendTimer = setTimeout(() => { state.typingFriend = false; renderMessages(); }, 2600);
+        }
+        renderMessages();
+      })
+      .subscribe(status => {
+        if (status === "SUBSCRIBED" && token === state.chatToken) {
+          state.messageChannelReady = true;
+          if (state.isTyping && $("composerInput").value.trim()) sendTypingSignal(true);
+        }
+      });
     renderMain();
   } catch (error) {
     console.error("Private chat error:", error);
@@ -1040,6 +1262,9 @@ async function sendCurrentMessage() {
   const input = $("composerInput"), content = input.value.trim();
   if (!content || content.length > 2000 || !state.activeConversationId || !state.me) return;
   const button = $("sendMessageButton"); button.disabled = true;
+  clearTimeout(state.typingLocalTimer);
+  if (state.isTyping) sendTypingSignal(false);
+  state.isTyping = false;
   try {
     const { data, error } = await db.from("messages").insert({ conversation_id: state.activeConversationId, sender_id: state.me.id, content }).select("id,conversation_id,sender_id,content,created_at").single();
     if (error) throw error;
@@ -1057,19 +1282,25 @@ function renderRight() {
   const own = !f;
   const on = own ? true : isOnline(p.id);
   const name = p.display_name || p.username;
-  const since = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+  const since = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "Not available";
+  const bio = p.bio || "No bio added yet.";
 
   box.innerHTML =
     '<div class="profile-card">' + avatarHTML(p, "lg", on) +
-    "<h3>" + esc(name) + '</h3><div class="handle">@' + esc(p.username) + "</div>" +
-    '<div class="status-line ' + (on ? "on" : "") + '">' + (on ? "● Online" : "○ Offline") + (own ? " (you)" : "") + "</div></div>" +
-    '<div class="kv"><small>About</small><p>' + esc(p.bio || "No bio yet.") + "</p></div>" +
-    (since ? '<div class="kv"><small>Member since</small><p>' + esc(since) + "</p></div>" : "") +
+    '<h3>' + esc(name) + '</h3><div class="handle">@' + esc(p.username) + '</div>' +
+    '<div class="status-line ' + (on ? 'on' : '') + '">' + (on ? '● Online' : '○ Offline') + (own ? ' · You' : '') + '</div>' +
+    '<div class="profile-social"><span title="ZENTRO profile">Z</span><span title="Private account">◆</span><span title="Friends">♧</span></div></div>' +
+    '<div class="profile-fact"><span class="fact-icon">⌂</span><span>' + (own ? 'Your ZENTRO profile' : 'ZENTRO member') + '</span></div>' +
+    '<div class="profile-fact"><span class="fact-icon">◷</span><span>Member since ' + esc(since) + '</span></div>' +
+    '<div class="profile-fact"><span class="fact-icon">◎</span><span>' + (on ? 'Active now' : 'Currently offline') + '</span></div>' +
+    '<div class="profile-divider"></div>' +
+    '<div class="profile-section-title">About</div><div class="kv"><p>' + esc(bio) + '</p></div>' +
+    '<div class="profile-section-title">Conversation</div>' +
+    '<div class="profile-history"><div class="profile-history-item"><small>PRIVATE CHAT</small>Messages in this conversation are shared with its members.</div>' +
+    '<div class="profile-history-item"><small>YOUR CONNECTION</small>' + (own ? 'This is your own profile.' : 'You are connected as ZENTRO friends.') + '</div></div>' +
     '<div class="soon"><span>👥</span> Invite to group <em>Soon</em></div>' +
-    '<div class="soon"><span>🖥</span> Screen share <em>Soon</em></div>' +
-    '<div class="soon"><span>⚙</span> Group settings <em>Soon</em></div>';
+    '<div class="soon"><span>🖥</span> Screen share <em>Soon</em></div>';
 }
-
 /* ================= EVENTS ================= */
 $("nav").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-view]");
@@ -1095,6 +1326,7 @@ $("friendFilter").addEventListener("input", (e) => {
 });
 
 $("sendMessageButton").addEventListener("click", sendCurrentMessage);
+$("composerInput").addEventListener("input", handleComposerTyping);
 $("composerInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrentMessage(); }
 });
