@@ -421,6 +421,121 @@ body:before{
 .call-note{margin-top:12px;color:#8f9ab8;font-size:11px;text-align:center;line-height:1.5}
 @media(max-width:650px){.call-card{padding:13px}.call-stage{min-height:210px}.call-controls{gap:7px}.call-controls button{min-width:78px;padding:10px}}
 
+
+/* ============ SETTINGS, GROUP DETAILS & MOBILE POLISH ============ */
+.friends-add-tab{margin-left:auto;border:1px solid #3b456d!important;border-radius:8px!important;padding:7px 9px!important;color:#c5b5ff!important;font-size:11px!important}
+.group-list-icon img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.group-list-icon.group-side-photo{width:29px;height:29px;border-radius:9px;font-size:12px}
+.group-list-icon.group-head-photo{width:40px;height:40px;border-radius:12px;font-size:16px}
+.group-list-icon.group-panel-photo{width:76px;height:76px;border-radius:20px;font-size:28px;margin:0 auto 12px}
+.group-panel-head{text-align:center;padding:7px 0 17px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.group-panel-head h3{margin:0;font-size:16px;color:#fff}
+.group-panel-head p{margin:6px 0 12px;color:var(--muted);font-size:11px}
+.group-members-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;color:#e8ecfa;font-size:12px}
+.group-members-heading span{color:var(--muted);font-size:11px}
+.group-members-list{display:flex;flex-direction:column;gap:6px}
+.group-member-card{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid #252e50;border-radius:10px;background:#121a32;min-width:0}
+.group-member-info{min-width:0;flex:1}
+.group-member-info b{display:block;font-size:11.5px;color:#e9edfa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-member-info small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.group-member-card em{font-style:normal;color:#c4b5fd;font-size:9px;border:1px solid #57488a;border-radius:20px;padding:3px 6px}
+.group-head-title{min-width:0;flex:1}
+.group-head-title h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-modal{width:490px}
+.settings-body{padding:12px 20px 20px}
+.settings-profile-row{display:flex;align-items:center;gap:14px;padding:12px;margin:0 0 15px;border:1px solid var(--line);border-radius:12px;background:#141a33}
+.settings-profile-row>div:last-child{min-width:0;display:flex;flex-direction:column;gap:5px}
+.settings-profile-row b{font-size:14px;color:#f0f3ff}
+.settings-profile-row small{font-size:11px;color:var(--muted)}
+.settings-profile-row .pill{align-self:flex-start;margin-top:3px}
+.settings-label{display:block;margin:13px 0 6px;color:#cbd4ec;font-size:12px;font-weight:700}
+.settings-note{display:block;margin:5px 0 10px;color:#8995b4;font-size:10.5px;line-height:1.5}
+.settings-textarea{display:block;min-height:88px;height:88px;padding:10px 12px;resize:vertical}
+.settings-save{width:100%;height:42px;margin-top:12px}
+.settings-section{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.settings-section h4{margin:0 0 10px;font-size:13px;color:#e8ecfa}
+.settings-section .search{margin:0 0 9px}
+.settings-logout{padding-top:16px}
+.settings-logout button{width:100%;height:42px}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .sidebar{flex-direction:row;align-items:center;gap:8px;padding:9px 10px;overflow-x:auto}
+  .logo{margin:0 4px 0 0}
+  .side-btn{width:40px;min-width:40px;height:40px;margin:0;padding:0;font-size:17px}
+  .side-btn .lbl,.nav .lbl,.logo-text,.side-title,.side-scroll,.userbar .who{display:none!important}
+  .nav{display:flex;align-items:center;gap:4px;margin:0;flex:none}
+  .nav button{width:40px;height:40px;padding:0;margin:0;justify-content:center}
+  .userbar{margin:0 0 0 auto;padding:0;border:0;background:transparent;flex:none;gap:4px}
+  .userbar .icon-btn{width:34px;height:34px}
+  .list-col{border-right:0;min-height:0}
+  .main-col{display:none;min-height:0}
+  .app.show-main .list-col{display:none}
+  .app.show-main .main-col{display:flex}
+  .main-head .back{display:grid}
+  .right-col{display:none!important}
+}
+@media(max-width:680px){
+  html,body{width:100%;height:100%;overflow:hidden}
+  .app{width:100%;height:100dvh;min-height:0;overflow:hidden;grid-template-columns:54px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .sidebar{grid-column:1;grid-row:1;min-width:0;padding:10px 5px calc(8px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;gap:6px;overflow:hidden;border-right:1px solid var(--line);border-bottom:0}
+  .logo{margin:0 0 8px;padding:0}
+  .logo-z{width:36px;height:36px;font-size:18px}
+  .side-btn{width:38px;min-width:38px;height:38px;flex:none;margin:0;padding:0;border-radius:10px;font-size:16px}
+  .nav{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;margin:6px 0}
+  .nav button{width:40px;height:40px;min-width:40px;padding:0;margin:0;justify-content:center;border-radius:10px}
+  .userbar{width:100%;margin:auto -5px 0;padding:8px 0 0;flex-direction:column;align-items:center;gap:5px;border-top:1px solid var(--line);background:transparent}
+  .userbar .avatar{width:32px;height:32px}
+  .userbar .icon-btn{width:35px;height:35px}
+  .list-col,.main-col{grid-column:2;grid-row:1;min-width:0;width:100%;height:100%;}
+  .list-head{padding:13px 12px 9px}
+  .list-head h3{font-size:14px}
+  .list-tabs{padding:12px 9px 0;gap:2px}
+  .list-tabs button{font-size:11px;padding:0 7px 10px}
+  .friends-add-tab{font-size:10px!important;padding:6px 7px!important}
+  .list{padding:4px 9px 12px}
+  .card{gap:9px;padding:10px;margin-bottom:7px}
+  .card .info b{font-size:12px}
+  .card .info span{font-size:10.5px}
+  .main-head{min-height:60px;padding:9px 10px;gap:8px}
+  .main-head h2{font-size:14px}
+  .main-head small{font-size:10px}
+  .chat-tools{gap:4px}
+  .chat-tool{width:32px;height:32px;font-size:14px}
+  .chat{padding:13px 9px 12px;gap:11px}
+  .message-group{max-width:calc(100% - 42px)}
+  .message-avatar,.message-avatar .avatar{width:29px;height:29px}
+  .message-reply{width:25px;height:25px;opacity:1;pointer-events:auto}
+  .composer{padding:8px 9px calc(9px + env(safe-area-inset-bottom))}
+  .composer>div{min-height:46px;padding-left:12px;gap:7px}
+  .composer input{font-size:13px;min-width:0}
+  #sendMessageButton{width:38px;height:38px;min-width:38px}
+  .group-list-card{padding:10px 8px;gap:9px}
+  .group-create-top{flex-wrap:wrap}
+  .group-head-title h2{font-size:13px}
+  .overlay{padding:8px;align-items:center}
+  .modal{width:100%;max-width:100%;max-height:calc(100dvh - 16px);border-radius:14px}
+  .modal-head{padding:14px 15px 7px}
+  .modal-body,.settings-body{padding:8px 15px 15px}
+  .search-row{gap:6px}
+  .search-row .search{min-width:0}
+  .call-overlay{padding:8px}
+  .call-card{width:100%;max-height:calc(100dvh - 16px);padding:12px;border-radius:15px}
+  .call-stage{min-height:190px}
+  .call-top strong{font-size:13px}
+  .call-controls button{min-width:0;flex:1;padding:10px 8px;font-size:11px}
+  .toast{bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:440px;text-align:center}
+}
+@media(max-width:380px){
+  .app{grid-template-columns:50px minmax(0,1fr)}
+  .sidebar{padding-left:4px;padding-right:4px}
+  .side-btn{width:35px;min-width:35px;height:35px}
+  .nav button{width:37px;min-width:37px;height:37px}
+  .userbar .icon-btn{width:32px;height:32px}
+  .main-head{gap:6px;padding-left:7px;padding-right:7px}
+  .chat-tool{width:29px;height:29px}
+}
+
 </style>
 </head>
 
@@ -779,7 +894,7 @@ const state = {
   profile: null,       // my profile row
   started: false,
   view: "friends",     // friends | dms | groups
-  tab: "online",       // online | all | pending | blocked
+  tab: "all",       // online | all | pending | blocked
   filter: "",
   selectedId: null,
   friends: [],         // profile rows of accepted friends
@@ -940,6 +1055,12 @@ function renderAll() {
   renderRight();
 }
 
+function groupAvatarHTML(group, className) {
+  const name = group && group.name ? group.name : "Group";
+  const url = group && group.avatar_url && /^https:\/\//i.test(group.avatar_url) ? group.avatar_url : "";
+  return '<span class="group-list-icon ' + (className || '') + '">' + (url ? '<img src="' + esc(url) + '" alt="' + esc(name) + ' group picture" loading="lazy">' : esc(name.slice(0,1).toUpperCase())) + '</span>';
+}
+
 function renderGroupSidebar() {
   const box = $("groupSidebar");
   if (!box) return;
@@ -947,7 +1068,7 @@ function renderGroupSidebar() {
     box.innerHTML = '<div class="empty-mini">Create a group to start a shared chat.</div>';
     return;
   }
-  box.innerHTML = state.groups.map(g => '<button type="button" class="group-side-link ' + (state.selectedGroupId === g.id && state.view === "groups" ? 'active' : '') + '" data-group-id="' + esc(g.id) + '"><span class="group-side-avatar">' + esc((g.name || 'G').slice(0,1).toUpperCase()) + '</span><span class="group-side-name">' + esc(g.name) + '</span></button>').join('');
+  box.innerHTML = state.groups.map(g => '<button type="button" class="group-side-link ' + (state.selectedGroupId === g.id && state.view === "groups" ? 'active' : '') + '" data-group-id="' + esc(g.id) + '" title="' + esc(g.name) + '">' + groupAvatarHTML(g, 'group-side-photo') + '<span class="group-side-name">' + esc(g.name) + '</span></button>').join('');
 }
 
 
@@ -960,9 +1081,13 @@ async function loadGroups() {
     const ids = [...new Set((memberships || []).map(x => x.conversation_id))];
     if (!ids.length) { state.groups = []; renderGroupSidebar(); if (state.view === "groups") renderList(); return; }
 
-    const { data: conversations, error: conversationsError } = await db.from("conversations").select("id,name,type,owner_id,created_at").in("id", ids).eq("type", "group").order("created_at", { ascending: false });
-    if (conversationsError) throw conversationsError;
-    const groupIds = (conversations || []).map(g => g.id);
+    let conversationsResult = await db.from("conversations").select("id,name,type,owner_id,created_at,avatar_url").in("id", ids).eq("type", "group").order("created_at", { ascending: false });
+    if (conversationsResult.error && /avatar_url|column|schema cache/i.test(conversationsResult.error.message || "")) {
+      conversationsResult = await db.from("conversations").select("id,name,type,owner_id,created_at").in("id", ids).eq("type", "group").order("created_at", { ascending: false });
+    }
+    if (conversationsResult.error) throw conversationsResult.error;
+    const conversations = conversationsResult.data || [];
+    const groupIds = conversations.map(g => g.id);
     if (!groupIds.length) { state.groups = []; renderGroupSidebar(); if (state.view === "groups") renderList(); return; }
 
     const { data: members, error: membersError } = await db.from("conversation_members").select("conversation_id,user_id").in("conversation_id", groupIds);
@@ -975,9 +1100,9 @@ async function loadGroups() {
       const hydrated = await resolveProfileAvatars(profiles || []);
       hydrated.forEach(p => { profileMap[p.id] = p; });
     }
-    state.groups = (conversations || []).map(g => ({
-      ...g,
-      members: (members || []).filter(m => m.conversation_id === g.id).map(m => profileMap[m.user_id]).filter(Boolean)
+    state.groups = await Promise.all(conversations.map(async g => {
+      const resolved = g.avatar_url ? await resolveProfileAvatar({ avatar_url: g.avatar_url }) : { avatar_url: "" };
+      return { ...g, avatar_url: resolved.avatar_url || "", members: (members || []).filter(m => m.conversation_id === g.id).map(m => profileMap[m.user_id]).filter(Boolean) };
     }));
     renderGroupSidebar();
     if (state.view === "groups") renderList();
@@ -1079,15 +1204,10 @@ function renderTabs() {
   const box = $("listTabs");
   if (state.view !== "friends") { box.innerHTML = ""; box.style.display = "none"; return; }
   box.style.display = "flex";
-  const onlineCount = state.friends.filter(f => isOnline(f.id)).length;
   const pending = state.incoming.length + state.outgoing.length;
-  const tabs = [
-    ["online", "Online (" + onlineCount + ")"],
-    ["all", "All Friends (" + state.friends.length + ")"],
-    ["pending", "Pending (" + pending + ")"],
-    ["blocked", "Blocked"]
-  ];
-  box.innerHTML = tabs.map(t => '<button type="button" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? "active" : "") + '">' + esc(t[1]) + "</button>").join("");
+  const tabs = [["all", "Friends (" + state.friends.length + ")"], ["pending", "Requests (" + pending + ")"]];
+  box.innerHTML = tabs.map(t => '<button type="button" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? "active" : "") + '">' + esc(t[1]) + "</button>").join("") +
+    '<button type="button" class="friends-add-tab" onclick="openAddFriend()">＋ Add friend</button>';
 }
 
 function friendCard(f) {
@@ -1115,7 +1235,7 @@ function renderList() {
     title.textContent = "Group Chats";
     filterBox.classList.add("hidden");
     const create = '<div class="group-create-top"><span class="sub-label">Your conversations</span><button class="pill" type="button" onclick="openCreateGroup()">＋ New group</button></div>';
-    const rows = state.groups.map(g => '<button type="button" class="group-list-card ' + (state.selectedGroupId === g.id ? 'selected' : '') + '" data-group-id="' + esc(g.id) + '"><span class="group-list-icon">👥</span><span class="group-list-info"><b>' + esc(g.name) + '</b><span>' + g.members.length + ' members · Group chat</span></span></button>').join('');
+    const rows = state.groups.map(g => '<button type="button" class="group-list-card ' + (state.selectedGroupId === g.id ? 'selected' : '') + '" data-group-id="' + esc(g.id) + '">' + groupAvatarHTML(g, '') + '<span class="group-list-info"><b>' + esc(g.name) + '</b><span>' + g.members.length + ' members · Group chat</span></span></button>').join('');
     list.innerHTML = create + (rows || '<div class="empty"><b>No groups yet</b>Create a group and add your accepted friends.</div>');
     return;
   }
@@ -1124,14 +1244,12 @@ function renderList() {
   const q = state.filter.trim().toLowerCase();
   const match = f => !q || f.username.toLowerCase().includes(q) || (f.display_name || "").toLowerCase().includes(q);
 
-  if (state.tab === "online" || state.tab === "all") {
-    title.textContent = state.tab === "online" ? "Friends Activity" : "All Friends";
-    let rows = state.friends.filter(match);
-    if (state.tab === "online") rows = rows.filter(f => isOnline(f.id));
+  if (state.tab === "all" || state.tab === "online") {
+    title.textContent = "All Friends";
+    const rows = state.friends.filter(match);
     if (!rows.length) {
-      if (!state.friends.length) list.innerHTML = '<div class="empty"><b>No friends yet</b>Find people by username and send them a request.<br><br><button class="pill" type="button" onclick="openAddFriend()">Add a friend</button></div>';
-      else if (q) list.innerHTML = '<div class="empty"><b>No matches</b>No friends match “' + esc(state.filter) + '”.</div>';
-      else list.innerHTML = '<div class="empty"><b>Nobody is online</b>Your friends will show up here when they open ZENTRO.</div>';
+      if (!state.friends.length) list.innerHTML = '<div class="empty"><b>No friends yet</b>Find people by username and send them a request.</div>';
+      else list.innerHTML = '<div class="empty"><b>No matches</b>No friends match “' + esc(state.filter) + '”.</div>';
       return;
     }
     list.innerHTML = rows.map(friendCard).join("");
@@ -1154,8 +1272,8 @@ function renderList() {
     list.innerHTML = html;
     return;
   }
-  title.textContent = "Blocked";
-  list.innerHTML = '<div class="empty"><b>No blocked users</b>Blocking is coming soon.</div>';
+  title.textContent = "Pending Requests";
+  list.innerHTML = '<div class="empty"><b>No pending requests</b>Requests you send or receive will appear here.</div>';
 }
 
 function selectedProfile() {
@@ -1178,7 +1296,7 @@ function renderMain() {
   }
   stage.style.display = "none";
   if (group) {
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button><div class="group-list-icon" style="width:38px;height:38px">👥</div><div><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="call-pill">Group chat</div>';
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + groupAvatarHTML(group, 'group-head-photo') + '<div class="group-head-title"><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="View members" onclick="openGroupMembers()">♟</button>' + (group.owner_id === state.me.id ? '<button class="chat-tool" type="button" title="Group settings" onclick="openGroupSettings()">⚙</button>' : '') + '</div>';
   } else {
     const on = isOnline(f.id);
     head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + avatarHTML(f, "sm", on) + '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? 'Online now' : 'Offline') + ' · @' + esc(f.username) + '</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Start voice call" aria-label="Start voice call" onclick="startCall(\'audio\')">☎</button><button class="chat-tool" type="button" title="Start video call" aria-label="Start video call" onclick="startCall(\'video\')">▣</button></div>';
@@ -1390,7 +1508,8 @@ function renderRight() {
   const box = $("rightCol");
   const activeGroup = state.view === "groups" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
   if (activeGroup) {
-    box.innerHTML = '<div class="profile-card"><div class="group-list-icon" style="width:76px;height:76px;margin:0 auto 12px;font-size:28px">👥</div><h3>' + esc(activeGroup.name) + '</h3><div class="handle">Group conversation</div><div class="status-line">' + activeGroup.members.length + ' members</div></div><div class="profile-section-title">Members</div>' + activeGroup.members.map(p => '<div class="profile-fact">' + avatarHTML(p, "sm", isOnline(p.id)) + '<span>' + esc(p.display_name || p.username) + (p.id === state.me.id ? ' (you)' : '') + '</span></div>').join('');
+    const orderedMembers = [...activeGroup.members].sort((a,b) => a.id === activeGroup.owner_id ? -1 : b.id === activeGroup.owner_id ? 1 : Number(isOnline(b.id)) - Number(isOnline(a.id)));
+    box.innerHTML = '<div class="group-panel-head">' + groupAvatarHTML(activeGroup, 'group-panel-photo') + '<h3>' + esc(activeGroup.name) + '</h3><p>' + orderedMembers.length + ' members · Private group</p>' + (activeGroup.owner_id === state.me.id ? '<button class="pill ghost" type="button" onclick="openGroupSettings()">⚙ Group settings</button>' : '') + '</div><div class="group-members-heading"><b>Members</b><span>' + orderedMembers.length + '</span></div><div class="group-members-list">' + orderedMembers.map(p => '<div class="group-member-card">' + avatarHTML(p, "sm", isOnline(p.id)) + '<span class="group-member-info"><b>' + esc(p.display_name || p.username) + '</b><small>@' + esc(p.username) + '</small></span>' + (p.id === activeGroup.owner_id ? '<em>Owner</em>' : p.id === state.me.id ? '<em>You</em>' : '') + '</div>').join('') + '</div>';
     return;
   }
   const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
@@ -1466,6 +1585,8 @@ $("avatarFileInput").addEventListener("change", async (event) => {
     if (saveError) throw saveError;
     state.profile = await resolveProfileAvatar({ ...state.profile, avatar_url: path });
     renderMe();
+    const settingsAvatar = document.querySelector(".settings-profile-row .avatar");
+    if (settingsAvatar) settingsAvatar.outerHTML = avatarHTML(state.profile, "lg", true);
     renderAll();
     await loadFriends();
     toast("Profile picture updated.");
@@ -1707,7 +1828,7 @@ function renderActiveCall(statusText) {
   if (!call) return;
   const name = esc(call.remoteName || "ZENTRO friend");
   const video = call.mode === "video";
-  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage">' + (video ? '<video id="remoteCallVideo" class="remote-video" autoplay playsinline></video><video id="localCallVideo" class="local-video" autoplay muted playsinline></video>' : '<div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>Voice call</span></div>') + '<audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Use headphones when possible. Calls connect directly between the two browsers.</p></section></div>';
+  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage"><div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>' + (video ? 'Video call' : 'Voice call') + '</span></div><video id="remoteCallVideo" class="remote-video" autoplay playsinline hidden></video><video id="localCallVideo" class="local-video" autoplay muted playsinline ' + (video ? '' : 'hidden') + '></video><audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" data-call-action="screen" id="screenCallButton">Share screen</button><button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Screen sharing requires browser permission. Use headphones when possible.</p></section></div>';
   attachCallMediaElements();
 }
 
@@ -1717,8 +1838,17 @@ function attachCallMediaElements() {
   const local = $("localCallVideo");
   const remoteVideo = $("remoteCallVideo");
   const remoteAudio = $("remoteCallAudio");
-  if (local && call.localStream) local.srcObject = call.localStream;
-  if (remoteVideo && call.remoteStream) { remoteVideo.srcObject = call.remoteStream; remoteVideo.muted = true; }
+  if (local) {
+    const preview = call.screenStream || call.localStream;
+    if (preview) local.srcObject = preview;
+    local.hidden = !(call.mode === "video" || call.sharingScreen);
+  }
+  if (remoteVideo) {
+    const hasRemoteVideo = !!(call.remoteStream && call.remoteStream.getVideoTracks().length);
+    if (hasRemoteVideo) { remoteVideo.srcObject = call.remoteStream; remoteVideo.muted = true; }
+    remoteVideo.hidden = !hasRemoteVideo;
+    const avatar = $("callAudioAvatar"); if (avatar) avatar.hidden = hasRemoteVideo;
+  }
   if (remoteAudio && call.remoteStream) remoteAudio.srcObject = call.remoteStream;
 }
 function updateCallStatus(text) { const el = $("callStatus"); if (el) el.textContent = text; }
@@ -1726,7 +1856,12 @@ function updateCallStatus(text) { const el = $("callStatus"); if (el) el.textCon
 async function createPeerConnection(call) {
   const pc = new RTCPeerConnection({ iceServers: CALL_ICE_SERVERS });
   call.pc = pc;
-  call.localStream.getTracks().forEach(track => pc.addTrack(track, call.localStream));
+  call.cameraTrack = call.localStream.getVideoTracks()[0] || null;
+  call.localStream.getTracks().forEach(track => {
+    const sender = pc.addTrack(track, call.localStream);
+    if (track.kind === "video") call.videoSender = sender;
+  });
+  if (!call.videoSender) call.videoSender = pc.addTransceiver("video", { direction: "sendrecv" }).sender;
   pc.onicecandidate = event => {
     if (event.candidate && callState.active === call) sendCallSignal("ice", { candidate: event.candidate.toJSON() }).catch(console.warn);
   };
@@ -1760,6 +1895,43 @@ async function sendCallSignal(type, extra = {}) {
   if (result !== "ok") throw new Error("Could not send call signal.");
 }
 
+async function toggleScreenShare() {
+  const call = callState.active;
+  if (!call || !call.pc || !call.videoSender) return;
+  if (call.sharingScreen) { await stopScreenShare(true); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+    toast("Screen sharing is not supported in this browser.", true); return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
+    const track = stream.getVideoTracks()[0];
+    if (!track) { stream.getTracks().forEach(t => t.stop()); throw new Error("No screen or window was selected."); }
+    await call.videoSender.replaceTrack(track);
+    call.screenStream = stream; call.screenTrack = track; call.sharingScreen = true;
+    track.onended = () => { if (callState.active === call && call.sharingScreen) stopScreenShare(false); };
+    const button = $("screenCallButton"); if (button) button.textContent = "Stop sharing";
+    attachCallMediaElements();
+    updateCallStatus("Sharing your screen");
+  } catch (error) {
+    console.error("Screen share error:", error);
+    if (error.name === "NotAllowedError") toast("Screen sharing was cancelled or blocked.", true);
+    else toast("Could not share screen: " + (error.message || "unknown error"), true);
+  }
+}
+
+async function stopScreenShare(showStatus) {
+  const call = callState.active;
+  if (!call || !call.sharingScreen) return;
+  const track = call.screenTrack;
+  call.sharingScreen = false; call.screenTrack = null;
+  try { await call.videoSender.replaceTrack(call.cameraTrack || null); } catch (error) { console.warn("Could not restore camera track:", error); }
+  if (call.screenStream) call.screenStream.getTracks().forEach(t => t.stop());
+  call.screenStream = null;
+  const button = $("screenCallButton"); if (button) button.textContent = "Share screen";
+  attachCallMediaElements();
+  if (showStatus) updateCallStatus("Screen sharing stopped");
+}
+
 async function startCall(mode) {
   const friend = selectedProfile();
   if (!friend || state.view === "groups") { toast("Open a friend's private chat before calling.", true); return; }
@@ -1768,7 +1940,7 @@ async function startCall(mode) {
     toast("This browser does not support voice/video calls.", true); return;
   }
   const room = (crypto.randomUUID ? crypto.randomUUID() : "call-" + Date.now() + "-" + Math.random().toString(36).slice(2));
-  const call = { role: "caller", room, mode, remoteId: friend.id, remoteName: friend.display_name || friend.username, remoteProfile: friend, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false };
+  const call = { role: "caller", room, mode, remoteId: friend.id, remoteName: friend.display_name || friend.username, remoteProfile: friend, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
   try {
     call.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === "video" });
     callState.active = call;
@@ -1778,7 +1950,8 @@ async function startCall(mode) {
     await sendCallInboxEvent(friend.id, "call-invite", { room, from: state.me.id, to: friend.id, from_name: state.profile.display_name || state.profile.username, mode });
   } catch (error) {
     console.error("Start call error:", error);
-    toast("Could not start call: " + (error.message || "unknown error"), true);
+    const detail = error.name === "NotFoundError" ? "No microphone or camera was found. Connect a device, or choose Voice call if you do not have a camera." : error.name === "NotAllowedError" ? "Microphone or camera permission was blocked. Allow it in your browser site settings." : (error.message || "unknown error");
+    toast("Could not start call: " + detail, true);
     await cleanupCall(false);
   }
 }
@@ -1787,7 +1960,7 @@ async function acceptIncomingCall() {
   const invite = callState.incoming;
   if (!invite || callState.active) return;
   callState.incoming = null;
-  const call = { role: "callee", room: invite.room, mode: invite.mode, remoteId: invite.from, remoteName: invite.caller.display_name || invite.caller.username, remoteProfile: invite.caller, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false };
+  const call = { role: "callee", room: invite.room, mode: invite.mode, remoteId: invite.from, remoteName: invite.caller.display_name || invite.caller.username, remoteProfile: invite.caller, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
   callState.active = call;
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("This browser cannot access a microphone or camera.");
@@ -1850,6 +2023,7 @@ async function cleanupCall(notifyRemote) {
   if (call && notifyRemote && call.channel) {
     try { await sendCallSignal("hangup"); } catch (_) {}
   }
+  if (call && call.screenStream) call.screenStream.getTracks().forEach(track => track.stop());
   if (call && call.pc) { try { call.pc.close(); } catch (_) {} }
   if (call && call.localStream) call.localStream.getTracks().forEach(track => track.stop());
   if (call && call.channel) { try { await db.removeChannel(call.channel); } catch (_) {} }
@@ -1879,20 +2053,104 @@ $("callRoot").addEventListener("click", async event => {
   else if (action === "hangup") await cleanupCall(true);
   else if (action === "mute") await toggleCallMute();
   else if (action === "camera") await toggleCallCamera();
+  else if (action === "screen") await toggleScreenShare();
 });
 
 /* ================= SETTINGS MODAL ================= */
 function openSettings() {
-  const p = state.profile;
-  $("modalRoot").innerHTML =
-    '<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Settings">' +
-    '<div class="modal-head"><h3>Account</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div>' +
-    '<div class="modal-body" style="padding-top:12px">' +
-    '<div class="card" style="cursor:default">' + avatarHTML(p, "", true) + '<div class="info"><b>' + esc(p.display_name || p.username) + "</b><span>@" + esc(p.username) + "</span></div></div>" +
-    '<p class="hint" style="padding:0 0 16px">Click your small profile picture in the bottom-left corner to change it. Privacy controls and account recovery are coming soon.</p>' +
-    '<button class="pill danger" type="button" style="width:100%;height:42px;font-size:14px" onclick="logout()">Log out</button>' +
-    "</div></div></div>";
-  $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeModal(); });
+  const p = state.profile || {};
+  const settingsGroup = state.groups.find(g => g.id === state.selectedGroupId);
+  const groupSettingsLink = settingsGroup && settingsGroup.owner_id === state.me.id ? '<div class="settings-section"><h4>Current group</h4><p class="settings-note">Manage the name and picture of ' + esc(settingsGroup.name) + '.</p><button class="pill ghost" type="button" id="settingsGroupButton">Open group settings</button></div>' : '';
+  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="Settings"><div class="modal-head"><h3>Settings</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div><div class="modal-body settings-body">' +
+    '<div class="settings-profile-row">' + avatarHTML(p, "lg", true) + '<div><b>' + esc(p.display_name || p.username) + '</b><small>@' + esc(p.username) + '</small><button class="pill ghost" type="button" id="settingsPhotoButton">Change profile picture</button></div></div>' +
+    '<form id="profileSettingsForm"><label class="settings-label" for="settingsDisplayName">Display name</label><input class="search" id="settingsDisplayName" maxlength="32" required value="' + esc(p.display_name || p.username) + '"><small class="settings-note">Your username cannot be changed here.</small>' +
+    '<label class="settings-label" for="settingsBio">Bio</label><textarea class="search settings-textarea" id="settingsBio" maxlength="160" placeholder="Tell people a little about yourself…">' + esc(p.bio || '') + '</textarea><small class="settings-note">Up to 160 characters.</small><button class="pill settings-save" id="saveProfileSettings" type="submit">Save profile</button></form>' +
+    '<div class="settings-section"><h4>Change password</h4><input class="search" id="settingsNewPassword" type="password" minlength="8" placeholder="New password (at least 8 characters)"><input class="search" id="settingsConfirmPassword" type="password" minlength="8" placeholder="Confirm new password"><button class="pill ghost" type="button" id="updatePasswordButton">Update password</button></div>' +
+    groupSettingsLink + '<div class="settings-section settings-logout"><button class="pill danger" type="button" onclick="logout()">Log out of ZENTRO</button></div></div></div></div>';
+  $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
+  $("settingsPhotoButton").addEventListener("click", () => $("avatarFileInput").click());
+  const groupButton = $("settingsGroupButton"); if (groupButton) groupButton.addEventListener("click", openGroupSettings);
+  $("profileSettingsForm").addEventListener("submit", saveProfileSettings);
+  $("updatePasswordButton").addEventListener("click", updateAccountPassword);
+}
+
+async function saveProfileSettings(event) {
+  event.preventDefault();
+  const displayName = $("settingsDisplayName").value.trim();
+  const bio = $("settingsBio").value.trim();
+  if (displayName.length < 2 || displayName.length > 32) { toast("Display name must be 2–32 characters.", true); return; }
+  if (bio.length > 160) { toast("Bio must be 160 characters or shorter.", true); return; }
+  const button = $("saveProfileSettings"); button.disabled = true; button.textContent = "Saving…";
+  try {
+    const { error } = await db.rpc("zentro_update_my_profile", { p_display_name: displayName, p_bio: bio });
+    if (error) throw error;
+    state.profile = { ...state.profile, display_name: displayName, bio };
+    renderMe(); renderAll();
+    toast("Profile updated.");
+  } catch (error) {
+    console.error("Profile settings error:", error);
+    toast("Could not save profile: " + (error.message || "unknown error") + ". Run the ZENTRO settings SQL first.", true);
+  } finally { button.disabled = false; button.textContent = "Save profile"; }
+}
+
+async function updateAccountPassword() {
+  const password = $("settingsNewPassword").value;
+  const confirm = $("settingsConfirmPassword").value;
+  if (password.length < 8) { toast("New password must be at least 8 characters.", true); return; }
+  if (password !== confirm) { toast("The passwords do not match.", true); return; }
+  const button = $("updatePasswordButton"); button.disabled = true; button.textContent = "Updating…";
+  try {
+    const { error } = await db.auth.updateUser({ password });
+    if (error) throw error;
+    $("settingsNewPassword").value = ""; $("settingsConfirmPassword").value = "";
+    toast("Password updated successfully.");
+  } catch (error) {
+    console.error("Password update error:", error);
+    toast("Could not update password: " + (error.message || "unknown error"), true);
+  } finally { button.disabled = false; button.textContent = "Update password"; }
+}
+
+function openGroupSettings() {
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  if (!group) { toast("Select a group first.", true); return; }
+  if (group.owner_id !== state.me.id) { toast("Only the group owner can edit group details.", true); return; }
+  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="Group settings"><div class="modal-head"><h3>Group settings</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div><div class="modal-body settings-body"><div class="settings-profile-row">' + groupAvatarHTML(group, 'group-settings-photo') + '<div><b>' + esc(group.name) + '</b><small>' + group.members.length + ' members</small></div></div><label class="settings-label" for="groupSettingsName">Group name</label><input class="search" id="groupSettingsName" maxlength="40" value="' + esc(group.name) + '"><label class="settings-label" for="groupSettingsPhoto">Group picture</label><input class="search" id="groupSettingsPhoto" type="file" accept="image/png,image/jpeg,image/webp"><small class="settings-note">JPG, PNG or WEBP · maximum 2 MB</small><button class="pill settings-save" id="saveGroupSettings" type="button">Save group settings</button><div class="settings-section"><h4>Members (' + group.members.length + ')</h4>' + group.members.map(m => '<div class="group-member-card">' + avatarHTML(m, 'sm', isOnline(m.id)) + '<span class="group-member-info"><b>' + esc(m.display_name || m.username) + '</b><small>@' + esc(m.username) + '</small></span>' + (m.id === group.owner_id ? '<em>Owner</em>' : '') + '</div>').join('') + '</div></div></div></div>';
+  $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
+  $("saveGroupSettings").addEventListener("click", saveGroupSettings);
+}
+
+async function saveGroupSettings() {
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  const name = $("groupSettingsName").value.trim();
+  const file = $("groupSettingsPhoto").files && $("groupSettingsPhoto").files[0];
+  if (!group || group.owner_id !== state.me.id) return;
+  if (name.length < 2 || name.length > 40) { toast("Group name must be 2–40 characters.", true); return; }
+  if (file && (!({"image/jpeg":1,"image/png":1,"image/webp":1}[file.type]) || file.size > 2 * 1024 * 1024)) { toast("Choose a JPG, PNG or WEBP image up to 2 MB.", true); return; }
+  const button = $("saveGroupSettings"); button.disabled = true; button.textContent = "Saving…";
+  try {
+    let avatarPath = null;
+    if (file) {
+      const ext = {"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];
+      avatarPath = state.me.id + "/groups/" + group.id + "/" + Date.now() + "." + ext;
+      const { error: uploadError } = await db.storage.from("avatars").upload(avatarPath, file, { cacheControl:"3600", upsert:false, contentType:file.type });
+      if (uploadError) throw uploadError;
+    }
+    const { error } = await db.rpc("zentro_update_group_details", { p_conversation_id: group.id, p_name: name, p_avatar_path: avatarPath });
+    if (error) throw error;
+    closeModal(); await loadGroups(); renderAll();
+    toast("Group settings updated.");
+  } catch (error) {
+    console.error("Group settings error:", error);
+    toast("Could not update group: " + (error.message || "unknown error") + ". Run the ZENTRO settings SQL first.", true);
+  } finally { const b = $("saveGroupSettings"); if (b) { b.disabled = false; b.textContent = "Save group settings"; } }
+}
+
+function openGroupMembers() {
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  if (!group) return;
+  const members = [...group.members].sort((a,b) => a.id === group.owner_id ? -1 : b.id === group.owner_id ? 1 : Number(isOnline(b.id)) - Number(isOnline(a.id)));
+  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="Group members"><div class="modal-head"><h3>' + esc(group.name) + ' · Members</h3><button class="icon-btn" type="button" onclick="closeModal()">✕</button></div><div class="modal-body settings-body">' + members.map(m => '<div class="group-member-card">' + avatarHTML(m, 'sm', isOnline(m.id)) + '<span class="group-member-info"><b>' + esc(m.display_name || m.username) + '</b><small>@' + esc(m.username) + '</small></span>' + (m.id === group.owner_id ? '<em>Owner</em>' : m.id === state.me.id ? '<em>You</em>' : '') + '</div>').join('') + '</div></div></div>';
+  $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
 }
 
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
@@ -1925,7 +2183,7 @@ async function logout() {
   state.groups = [];
   state.activeConversationType = null;
   state.view = "friends";
-  state.tab = "online";
+  state.tab = "all";
   state.filter = "";
   $("friendFilter").value = "";
 
