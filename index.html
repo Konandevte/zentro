@@ -726,7 +726,7 @@ New to Zentro? <a href="#" onclick="showRegister();return false;">Create an acco
 <div class="float-card card-four">🎮 GAME TOGETHER</div>
 </div>
 
-<div class="download-panel" aria-label="Download ZENTRO apps">
+<div class="download-panel" id="downloadPanel" aria-label="Download ZENTRO apps">
   <div class="download-heading"><span class="download-kicker">TAKE ZENTRO WITH YOU</span><h3>Get the ZENTRO app</h3><p>Install ZENTRO on Android or Windows. No iPhone download.</p></div>
   <div class="download-actions">
     <a class="download-button android-download" href="https://github.com/Konandevte/zentro/releases/latest/download/Zentro.apk" data-platform="android"><span class="download-icon">▣</span><span><b>Download for Android</b><small>Android APK · Zentro.apk</small></span><span class="download-arrow">↓</span></a>
@@ -1907,7 +1907,7 @@ function renderActiveCall(statusText) {
   if (!call) return;
   const name = esc(call.remoteName || "ZENTRO friend");
   const video = call.mode === "video";
-  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage"><div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>' + (video ? 'Video call' : 'Voice call') + '</span></div><video id="remoteCallVideo" class="remote-video" autoplay playsinline hidden></video><video id="localCallVideo" class="local-video" autoplay muted playsinline ' + (video ? '' : 'hidden') + '></video><audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" data-call-action="screen" id="screenCallButton">Share screen</button><button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Screen sharing requires browser permission. Use headphones when possible.</p></section></div>';
+  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage"><div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>' + (video ? 'Video call' : 'Voice call') + '</span></div><video id="remoteCallVideo" class="remote-video" autoplay playsinline hidden></video><video id="localCallVideo" class="local-video" autoplay muted playsinline ' + (video ? '' : 'hidden') + '></video><audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" data-call-action="screen" id="screenCallButton">Share screen</button><button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Microphone and camera are optional. You can join without them and share your screen if supported. Screen sharing requires browser permission.</p></section></div>';
   attachCallMediaElements();
 }
 
@@ -1932,15 +1932,47 @@ function attachCallMediaElements() {
 }
 function updateCallStatus(text) { const el = $("callStatus"); if (el) el.textContent = text; }
 
+async function captureOptionalCallMedia(mode) {
+  // Calls can connect even if this device has no microphone or camera.
+  const stream = new MediaStream();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return stream;
+
+  try {
+    const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    audioStream.getAudioTracks().forEach(track => stream.addTrack(track));
+  } catch (error) {
+    console.info("Joining without a microphone:", error && error.name ? error.name : error);
+  }
+
+  if (mode === "video") {
+    try {
+      const videoStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+      videoStream.getVideoTracks().forEach(track => stream.addTrack(track));
+    } catch (error) {
+      console.info("Joining without a camera:", error && error.name ? error.name : error);
+    }
+  }
+  return stream;
+}
+
 async function createPeerConnection(call) {
   const pc = new RTCPeerConnection({ iceServers: CALL_ICE_SERVERS });
   call.pc = pc;
+  call.localStream = call.localStream || new MediaStream();
   call.cameraTrack = call.localStream.getVideoTracks()[0] || null;
-  call.localStream.getTracks().forEach(track => {
+  const tracks = call.localStream.getTracks();
+  tracks.forEach(track => {
     const sender = pc.addTrack(track, call.localStream);
     if (track.kind === "video") call.videoSender = sender;
   });
-  if (!call.videoSender) call.videoSender = pc.addTransceiver("video", { direction: "sendrecv" }).sender;
+  // Reserve an audio receive/send channel even when this device has no mic.
+  if (!tracks.some(track => track.kind === "audio")) {
+    pc.addTransceiver("audio", { direction: "sendrecv" });
+  }
+  // This video sender also allows screen sharing during an audio-only call.
+  if (!call.videoSender) {
+    call.videoSender = pc.addTransceiver("video", { direction: "sendrecv" }).sender;
+  }
   pc.onicecandidate = event => {
     if (event.candidate && callState.active === call) sendCallSignal("ice", { candidate: event.candidate.toJSON() }).catch(console.warn);
   };
@@ -2015,13 +2047,13 @@ async function startCall(mode) {
   const friend = selectedProfile();
   if (!friend || state.view === "groups") { toast("Open a friend's private chat before calling.", true); return; }
   if (callState.active || callState.incoming) { toast("Finish the current call first.", true); return; }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === "undefined") {
-    toast("This browser does not support voice/video calls.", true); return;
+  if (typeof RTCPeerConnection === "undefined") {
+    toast("This browser does not support calls.", true); return;
   }
   const room = (crypto.randomUUID ? crypto.randomUUID() : "call-" + Date.now() + "-" + Math.random().toString(36).slice(2));
   const call = { role: "caller", room, mode, remoteId: friend.id, remoteName: friend.display_name || friend.username, remoteProfile: friend, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
   try {
-    call.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === "video" });
+    call.localStream = await captureOptionalCallMedia(mode);
     callState.active = call;
     await createPeerConnection(call);
     await openCallRoom(call);
@@ -2042,8 +2074,7 @@ async function acceptIncomingCall() {
   const call = { role: "callee", room: invite.room, mode: invite.mode, remoteId: invite.from, remoteName: invite.caller.display_name || invite.caller.username, remoteProfile: invite.caller, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
   callState.active = call;
   try {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("This browser cannot access a microphone or camera.");
-    call.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.mode === "video" });
+    call.localStream = await captureOptionalCallMedia(call.mode);
     await createPeerConnection(call);
     await openCallRoom(call);
     renderActiveCall("Joining call…");
@@ -2285,6 +2316,18 @@ async function checkSession() {
     console.error("Session error:", error);
   }
 }
+
+// Hide download choices in the installed Windows app and native mobile app.
+(function detectInstalledApp(){
+  const isElectronApp = /\bElectron\//i.test(navigator.userAgent || "");
+  const isNativeApp = !!(
+    window.Capacitor &&
+    typeof window.Capacitor.isNativePlatform === "function" &&
+    window.Capacitor.isNativePlatform()
+  );
+  const panel = document.getElementById("downloadPanel");
+  if (panel && (isElectronApp || isNativeApp)) panel.classList.add("hidden");
+})();
 
 // Download helper: keep both platform choices available and highlight the likely match.
 (function setDownloadHint(){
