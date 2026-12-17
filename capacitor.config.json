@@ -1,0 +1,10 @@
+{
+  "appId": "com.zentro.app",
+  "appName": "ZENTRO",
+  "webDir": "www",
+  "server": {
+    "url": "https://zentro.konanwork99.workers.dev",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "zentro-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZENTRO desktop wrapper",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.zentro.app",
+    "productName": "ZENTRO",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Zentro-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
