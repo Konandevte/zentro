@@ -645,6 +645,43 @@ body:before{
 .group-settings-channel button{border:0;border-radius:7px;padding:6px 9px;background:#2b2030;color:#ff9eae;cursor:pointer}
 @media(max-width:650px){.group-call-overlay{padding:0}.group-call-shell{border-radius:0}.group-call-grid{gap:4px;padding:6px}.group-call-footer{height:62px}.group-call-control{width:38px;height:38px}}
 
+
+/* ============ CHAT / CALL / SETTINGS POLISH ============ */
+.chat .message-row{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;width:100%;min-width:0}
+.chat .message-row.sent{flex-direction:row-reverse!important}
+.chat .message-row .message-avatar{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;margin-top:3px;overflow:hidden;border-radius:50%;display:grid;place-items:center}
+.chat .message-row .message-avatar .avatar{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;overflow:hidden}
+.chat .message-row .message-group{max-width:min(78%,620px);min-width:0;flex:0 1 auto}
+.chat .message-row.sent .message-group{align-items:flex-end}
+.chat .message-row .message-footer{margin-top:5px;min-height:14px}
+.chat .message-row .message-content-row{align-items:flex-end}
+.chat .message-row .bubble{min-width:48px;max-width:100%;overflow-wrap:anywhere}
+.group-call-tile{isolation:isolate}
+.group-call-avatar{width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;flex:0 0 58px!important;border-radius:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important}
+.group-call-avatar img,.group-call-avatar .avatar,.group-call-avatar .avatar img{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important}
+.group-call-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.group-call-tile audio{display:none}
+.group-call-name{z-index:3;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-modal{max-width:min(540px,calc(100vw - 24px));width:540px;border:1px solid #39466a!important;border-radius:18px!important;box-shadow:0 25px 80px #0009!important}
+.settings-modal .modal-head{padding:18px 21px;border-bottom:1px solid #293553;background:linear-gradient(110deg,#1b2340,#171d33)}
+.settings-modal .modal-head h3{font-size:17px;letter-spacing:.2px}
+.settings-body{max-height:min(78vh,760px);overflow-y:auto;padding:18px 21px 22px}
+.settings-profile-row{background:linear-gradient(135deg,#1a2442,#141a30);border-color:#344164;border-radius:14px;padding:15px}
+.settings-label{margin-top:16px;font-size:12px;color:#d9e0f4}
+.settings-body input.search,.settings-body textarea.search{width:100%;min-height:42px;border:1px solid #35415f;border-radius:10px;background:#0e1528;color:#f2f4fb;padding:10px 12px;outline:none}
+.settings-body input.search:focus,.settings-body textarea.search:focus{border-color:#8b70df;box-shadow:0 0 0 3px #8b5cf622}
+.settings-section{margin-top:20px;padding-top:17px}
+.settings-section h4{margin:0 0 10px;color:#e5e9f6;font-size:13px}
+.settings-save{border-radius:10px;background:linear-gradient(120deg,#7652d5,#4262bb);font-weight:700}
+.settings-logout{padding-top:17px}
+.settings-logout .pill{width:100%;min-height:40px;border-radius:10px}
+@media(max-width:650px){
+ .chat .message-row .message-avatar,.chat .message-row .message-avatar .avatar{width:30px!important;height:30px!important;min-width:30px!important;flex-basis:30px!important}
+ .chat .message-row .message-group{max-width:calc(100% - 42px)}
+ .settings-modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}
+ .settings-body{padding:14px;max-height:78vh}
+}
+
 </style>
 </head>
 
@@ -1419,10 +1456,10 @@ function renderMain() {
   }
   stage.style.display = "none";
   if (group) {
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + groupAvatarHTML(group, 'group-head-photo') + '<div class="group-head-title"><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Join group voice" onclick="joinDefaultGroupVoice()">☎</button><button class="chat-tool" type="button" title="View members" onclick="openGroupMembers()">♟</button>' + (group.owner_id === state.me.id ? '<button class="chat-tool" type="button" title="Group settings" onclick="openGroupSettings()">⚙</button>' : '') + '</div>';
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + groupAvatarHTML(group, 'group-head-photo') + '<div class="group-head-title"><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Join group voice" onclick="joinDefaultGroupVoice()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.8 9 3.2a1.5 1.5 0 0 1 1.7.9l1.1 2.7a1.5 1.5 0 0 1-.4 1.7l-1.5 1.2a14.2 14.2 0 0 0 4.4 4.4l1.2-1.5a1.5 1.5 0 0 1 1.7-.4l2.7 1.1a1.5 1.5 0 0 1 .9 1.7l-.6 2.4a2 2 0 0 1-2 1.5A15.2 15.2 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-tool" type="button" title="View members" onclick="openGroupMembers()">♟</button>' + (group.owner_id === state.me.id ? '<button class="chat-tool" type="button" title="Group settings" onclick="openGroupSettings()">⚙</button>' : '') + '</div>';
   } else {
     const on = isOnline(f.id);
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + avatarHTML(f, "sm", on) + '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? 'Online now' : 'Offline') + ' · @' + esc(f.username) + '</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Start voice call" aria-label="Start voice call" onclick="startCall(\'audio\')">☎</button><button class="chat-tool" type="button" title="Start video call" aria-label="Start video call" onclick="startCall(\'video\')">▣</button></div>';
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + avatarHTML(f, "sm", on) + '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? 'Online now' : 'Offline') + ' · @' + esc(f.username) + '</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Start voice call" aria-label="Start voice call" onclick="startCall(\'audio\')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.8 9 3.2a1.5 1.5 0 0 1 1.7.9l1.1 2.7a1.5 1.5 0 0 1-.4 1.7l-1.5 1.2a14.2 14.2 0 0 0 4.4 4.4l1.2-1.5a1.5 1.5 0 0 1 1.7-.4l2.7 1.1a1.5 1.5 0 0 1 .9 1.7l-.6 2.4a2 2 0 0 1-2 1.5A15.2 15.2 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-tool" type="button" title="Start video call" aria-label="Start video call" onclick="startCall(\'video\')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6.5h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm12 4 6-3v9l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
   }
   stage.innerHTML = '';
   composer.disabled = !state.activeConversationId;
@@ -1451,10 +1488,11 @@ function renderMessages() {
     const quote = m.reply_to ? '<div class="reply-quote"><strong>' + esc(quoteName) + '</strong><span>' + esc(quoted ? quoted.content : "Original message") + '</span></div>' : '';
 
     return '<div class="message-row ' + (mine ? 'sent' : 'received') + '">' +
+      '<div class="message-avatar">' + avatar + '</div>' +
       '<div class="message-group"><span class="message-sender">' + esc(person ? (person.display_name || person.username) : (mine ? 'You' : 'Member')) + '</span>' +
       '<div class="message-content-row"><div class="bubble' + (mine ? ' mine' : '') + '">' + quote + '<span class="message-text">' + esc(m.content) + '</span></div>' +
       '<button class="message-reply" type="button" data-reply-id="' + esc(m.id) + '" title="Reply" aria-label="Reply to message"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-      '<div class="message-footer"><span class="message-meta">' + esc(when) + '</span><div class="message-avatar">' + avatar + '</div></div></div></div>';
+      '<div class="message-footer"><span class="message-meta">' + esc(when) + '</span></div></div></div>';
   }).join("");
 
   if (!state.messages.length && !state.typingFriend) {
@@ -1957,9 +1995,9 @@ function renderActiveCall(statusText) {
     '<div class="group-call-tile" data-private-tile="local"><div class="group-call-avatar" id="localCallAvatar">' + localAvatar + '</div><video id="localCallVideo" autoplay muted playsinline hidden></video><span class="group-call-name">' + myName + ' · You</span></div>' +
     '</div><div class="group-call-footer"><span class="group-call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span>' +
     '<button class="group-call-control" type="button" data-call-action="mute" id="muteCallButton" title="Mute microphone">🎙</button>' +
-    (video ? '<button class="group-call-control" type="button" data-call-action="camera" id="cameraCallButton" title="Toggle camera">▣</button>' : '') +
+    (video ? '<button class="group-call-control" type="button" data-call-action="camera" id="cameraCallButton" title="Toggle camera"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6.5h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm12 4 6-3v9l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') +
     '<button class="group-call-control" type="button" data-call-action="screen" id="screenCallButton" title="Share screen">▤</button>' +
-    '<button class="group-call-control end" type="button" data-call-action="hangup" title="End call">☎</button></div></section></div>';
+    '<button class="group-call-control end" type="button" data-call-action="hangup" title="End call"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.8 9 3.2a1.5 1.5 0 0 1 1.7.9l1.1 2.7a1.5 1.5 0 0 1-.4 1.7l-1.5 1.2a14.2 14.2 0 0 0 4.4 4.4l1.2-1.5a1.5 1.5 0 0 1 1.7-.4l2.7 1.1a1.5 1.5 0 0 1 .9 1.7l-.6 2.4a2 2 0 0 1-2 1.5A15.2 15.2 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section></div>';
   attachCallMediaElements();
 }
 
@@ -2106,9 +2144,10 @@ async function startCall(mode) {
   }
   const room = (crypto.randomUUID ? crypto.randomUUID() : "call-" + Date.now() + "-" + Math.random().toString(36).slice(2));
   const call = { role: "caller", room, mode, remoteId: friend.id, remoteName: friend.display_name || friend.username, remoteProfile: friend, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
+  callState.active = call;
+  renderActiveCall("Calling " + (friend.display_name || friend.username) + "…");
   try {
     call.localStream = await captureOptionalCallMedia(mode);
-    callState.active = call;
     await createPeerConnection(call);
     await openCallRoom(call);
     renderActiveCall("Calling…");
@@ -2127,6 +2166,7 @@ async function acceptIncomingCall() {
   callState.incoming = null;
   const call = { role: "callee", room: invite.room, mode: invite.mode, remoteId: invite.from, remoteName: invite.caller.display_name || invite.caller.username, remoteProfile: invite.caller, localStream: null, remoteStream: null, pc: null, channel: null, queuedCandidates: [], muted: false, cameraOff: false, screenStream: null, screenTrack: null, cameraTrack: null, videoSender: null, sharingScreen: false };
   callState.active = call;
+  renderActiveCall("Joining " + (invite.caller.display_name || invite.caller.username) + "…");
   try {
     call.localStream = await captureOptionalCallMedia(call.mode);
     await createPeerConnection(call);
@@ -2155,6 +2195,7 @@ async function handleCallSignal(message) {
   if (!call || !message || message.from !== call.remoteId || !call.pc) return;
   try {
     if (message.type === "accepted" && call.role === "caller") {
+      updateCallStatus("Accepted · connecting…");
       const offer = await call.pc.createOffer();
       await call.pc.setLocalDescription(offer);
       await sendCallSignal("offer", { description: call.pc.localDescription });
@@ -2200,7 +2241,7 @@ async function toggleCallMute() {
   const call = callState.active; if (!call || !call.localStream) return;
   call.muted = !call.muted;
   call.localStream.getAudioTracks().forEach(track => { track.enabled = !call.muted; });
-  const button = $("muteCallButton"); if (button) button.textContent = call.muted ? "Unmute mic" : "Mute mic";
+  const button = $("muteCallButton"); if (button) { button.classList.toggle("off", call.muted); button.setAttribute("aria-label", call.muted ? "Unmute microphone" : "Mute microphone"); button.title = call.muted ? "Unmute microphone" : "Mute microphone"; }
 }
 async function toggleCallCamera() {
   const call = callState.active; if (!call || !call.localStream) return;
@@ -2323,7 +2364,7 @@ function renderGroupCall(status) {
     const p = group.members.find(m => m.id === id) || { username:"Member", display_name:"Member" };
     tiles += groupCallTileHTML(p, id, false);
   });
-  $("callRoot").innerHTML = '<div class="group-call-overlay"><section class="group-call-shell" role="dialog" aria-label="Group voice call"><div class="group-call-grid" id="groupCallGrid">' + tiles + '</div><div class="group-call-footer"><span class="group-call-status" id="groupCallStatus">' + esc(status || "Voice channel") + '</span><button class="group-call-control ' + (groupCallState.muted ? 'off' : '') + '" type="button" data-group-call="mute" title="Mute microphone">🎙</button><button class="group-call-control" type="button" data-group-call="screen" title="Share screen">▣</button><button class="group-call-control end" type="button" data-group-call="leave" title="Leave voice">☎</button></div></section></div>';
+  $("callRoot").innerHTML = '<div class="group-call-overlay"><section class="group-call-shell" role="dialog" aria-label="Group voice call"><div class="group-call-grid" id="groupCallGrid">' + tiles + '</div><div class="group-call-footer"><span class="group-call-status" id="groupCallStatus">' + esc(status || "Voice channel") + '</span><button class="group-call-control ' + (groupCallState.muted ? 'off' : '') + '" type="button" data-group-call="mute" title="Mute microphone">🎙</button><button class="group-call-control" type="button" data-group-call="screen" title="Share screen">▣</button><button class="group-call-control end" type="button" data-group-call="leave" title="Leave voice"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.8 9 3.2a1.5 1.5 0 0 1 1.7.9l1.1 2.7a1.5 1.5 0 0 1-.4 1.7l-1.5 1.2a14.2 14.2 0 0 0 4.4 4.4l1.2-1.5a1.5 1.5 0 0 1 1.7-.4l2.7 1.1a1.5 1.5 0 0 1 .9 1.7l-.6 2.4a2 2 0 0 1-2 1.5A15.2 15.2 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section></div>';
   groupCallState.peers.forEach((peer, id) => {
     if (peer.remoteStream) {
       const tile = $("groupCallGrid")?.querySelector('[data-group-tile="' + CSS.escape(id) + '"]');
