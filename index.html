@@ -609,6 +609,42 @@ body:before{
  .message-group{max-width:84%}.composer{padding:10px 10px 13px}.message-reply{opacity:1;pointer-events:auto}
 }
 
+
+/* ============ GROUP CHANNELS + DISCORD-STYLE CALL STAGE ============ */
+.group-channel-block{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.group-channel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.group-channel-heading b{font-size:12px;letter-spacing:.5px;color:#aeb8d2;text-transform:uppercase}
+.group-channel-list{display:grid;gap:6px}
+.group-channel-row{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#cbd3e8;text-align:left;font-size:13px;cursor:pointer}
+.group-channel-row:hover,.group-channel-row.active{background:#1b2342;border-color:#3c4772;color:#fff}
+.group-channel-row .channel-symbol{width:20px;text-align:center;color:#a78bfa}
+.group-channel-row small{margin-left:auto;color:#8e9aba;font-size:10px}
+.group-channel-add{border:0;background:transparent;color:#a78bfa;font-size:18px;padding:2px 6px;cursor:pointer}
+.group-voice-join{width:100%;margin-top:8px;padding:9px;border:1px solid #315c61;border-radius:9px;background:#102b30;color:#9af0d0;font-size:12px;font-weight:700;cursor:pointer}
+.group-voice-join:hover{background:#174047}
+.group-call-overlay{position:fixed;inset:0;z-index:140;background:#101214;display:flex;align-items:stretch;justify-content:center;padding:10px}
+.group-call-shell{width:100%;height:100%;max-width:1500px;display:flex;flex-direction:column;background:#17191c;border:1px solid #25282d;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px #000a}
+.group-call-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;padding:12px;background:#17191c}
+.group-call-tile{position:relative;min-height:120px;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:#3b3d40}
+.group-call-tile:nth-child(4n+2){background:#858c9a}
+.group-call-tile:nth-child(4n+3){background:#ad8d6d}
+.group-call-tile:nth-child(4n){background:#713233}
+.group-call-tile video{width:100%;height:100%;object-fit:cover;background:#202226}
+.group-call-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#5865f2;color:#fff;font-weight:800;font-size:22px}
+.group-call-avatar img{width:100%;height:100%;object-fit:cover}
+.group-call-name{position:absolute;left:12px;bottom:10px;padding:5px 9px;border-radius:6px;background:#111a;color:#fff;font-size:12px}
+.group-call-footer{height:68px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;background:#17191c}
+.group-call-control{width:42px;height:42px;border:0;border-radius:10px;background:#25282d;color:#e9edf6;font-size:17px;cursor:pointer}
+.group-call-control:hover{background:#343941}
+.group-call-control.off{background:#451c28;color:#ff7188}
+.group-call-control.end{width:48px;border-radius:12px;background:#d92d45;color:white}
+.group-call-status{position:absolute;left:20px;bottom:25px;color:#aab2c1;font-size:12px}
+.group-settings-channel{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.group-settings-channel span{flex:1;font-size:13px}
+.group-settings-channel small{color:var(--muted)}
+.group-settings-channel button{border:0;border-radius:7px;padding:6px 9px;background:#2b2030;color:#ff9eae;cursor:pointer}
+@media(max-width:650px){.group-call-overlay{padding:0}.group-call-shell{border-radius:0}.group-call-grid{gap:4px;padding:6px}.group-call-footer{height:62px}.group-call-control{width:38px;height:38px}}
+
 </style>
 </head>
 
@@ -1000,7 +1036,9 @@ const state = {
   groups: [],
   selectedGroupId: null,
   activeConversationType: null,
-  callInbox: null
+  callInbox: null,
+  groupChannels: [],
+  selectedGroupChannelId: null
 };
 
 /* ================= DASHBOARD START ================= */
@@ -1218,6 +1256,7 @@ async function createGroupFromModal() {
     $("app").classList.add("show-main");
     renderAll();
     await openGroupChat(data);
+    await loadGroupChannels(data);
     toast("Group created.");
   } catch (error) {
     console.error("Create group error:", error);
@@ -1237,6 +1276,8 @@ async function openGroupChat(groupId) {
   state.selectedGroupId = groupId;
   state.activeConversationId = groupId;
   state.activeConversationType = "group";
+  state.selectedGroupChannelId = null;
+  await loadGroupChannels(groupId);
   state.typingFriend = false;
   state.typingUserId = null;
   renderMain();
@@ -1378,7 +1419,7 @@ function renderMain() {
   }
   stage.style.display = "none";
   if (group) {
-    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + groupAvatarHTML(group, 'group-head-photo') + '<div class="group-head-title"><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="View members" onclick="openGroupMembers()">♟</button>' + (group.owner_id === state.me.id ? '<button class="chat-tool" type="button" title="Group settings" onclick="openGroupSettings()">⚙</button>' : '') + '</div>';
+    head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + groupAvatarHTML(group, 'group-head-photo') + '<div class="group-head-title"><h2>' + esc(group.name) + '</h2><small>' + group.members.length + ' members · Group conversation</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Join group voice" onclick="joinDefaultGroupVoice()">☎</button><button class="chat-tool" type="button" title="View members" onclick="openGroupMembers()">♟</button>' + (group.owner_id === state.me.id ? '<button class="chat-tool" type="button" title="Group settings" onclick="openGroupSettings()">⚙</button>' : '') + '</div>';
   } else {
     const on = isOnline(f.id);
     head.innerHTML = '<button class="icon-btn back" type="button" onclick="backToList()">←</button>' + avatarHTML(f, "sm", on) + '<div><h2>' + esc(f.display_name || f.username) + '</h2><small>' + (on ? 'Online now' : 'Offline') + ' · @' + esc(f.username) + '</small></div><div class="chat-tools"><button class="chat-tool" type="button" title="Start voice call" aria-label="Start voice call" onclick="startCall(\'audio\')">☎</button><button class="chat-tool" type="button" title="Start video call" aria-label="Start video call" onclick="startCall(\'video\')">▣</button></div>';
@@ -1591,7 +1632,8 @@ function renderRight() {
   const activeGroup = state.view === "groups" ? state.groups.find(g => g.id === state.selectedGroupId) : null;
   if (activeGroup) {
     const orderedMembers = [...activeGroup.members].sort((a,b) => a.id === activeGroup.owner_id ? -1 : b.id === activeGroup.owner_id ? 1 : Number(isOnline(b.id)) - Number(isOnline(a.id)));
-    box.innerHTML = '<div class="group-panel-head">' + groupAvatarHTML(activeGroup, 'group-panel-photo') + '<h3>' + esc(activeGroup.name) + '</h3><p>' + orderedMembers.length + ' members · Private group</p>' + (activeGroup.owner_id === state.me.id ? '<button class="pill ghost" type="button" onclick="openGroupSettings()">⚙ Group settings</button>' : '') + '</div><div class="group-members-heading"><b>Members</b><span>' + orderedMembers.length + '</span></div><div class="group-members-list">' + orderedMembers.map(p => '<div class="group-member-card">' + avatarHTML(p, "sm", isOnline(p.id)) + '<span class="group-member-info"><b>' + esc(p.display_name || p.username) + '</b><small>@' + esc(p.username) + '</small></span>' + (p.id === activeGroup.owner_id ? '<em>Owner</em>' : p.id === state.me.id ? '<em>You</em>' : '') + '</div>').join('') + '</div>';
+    box.innerHTML = '<div class="group-panel-head">' + groupAvatarHTML(activeGroup, 'group-panel-photo') + '<h3>' + esc(activeGroup.name) + '</h3><p>' + orderedMembers.length + ' members · Private group</p>' + (activeGroup.owner_id === state.me.id ? '<button class="pill ghost" type="button" onclick="openGroupSettings()">⚙ Group settings</button>' : '') + '</div><div class="group-channel-block"><div class="group-channel-heading"><b>Channels</b>' + (activeGroup.owner_id === state.me.id ? '<button class="group-channel-add" type="button" onclick="createGroupVoiceChannel()" title="Create voice channel">＋</button>' : '') + '</div><div class="group-channel-list" id="groupChannelList"><span class="empty-mini">Loading channels…</span></div></div><div class="group-members-heading"><b>Members</b><span>' + orderedMembers.length + '</span></div><div class="group-members-list">' + orderedMembers.map(p => '<div class="group-member-card">' + avatarHTML(p, "sm", isOnline(p.id)) + '<span class="group-member-info"><b>' + esc(p.display_name || p.username) + '</b><small>@' + esc(p.username) + '</small></span>' + (p.id === activeGroup.owner_id ? '<em>Owner</em>' : p.id === state.me.id ? '<em>You</em>' : '') + '</div>').join('') + '</div>';
+    loadGroupChannels(activeGroup.id).catch(error => { console.warn("Group channels:", error); });
     return;
   }
   const f = (state.view === "friends" || state.view === "dms") ? selectedProfile() : null;
@@ -1907,7 +1949,17 @@ function renderActiveCall(statusText) {
   if (!call) return;
   const name = esc(call.remoteName || "ZENTRO friend");
   const video = call.mode === "video";
-  $("callRoot").innerHTML = '<div class="call-overlay"><section class="call-card" role="dialog" aria-modal="true" aria-label="ZENTRO call"><div class="call-top"><strong>' + (video ? "Video call" : "Voice call") + ' · ' + name + '</strong><span class="call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span></div><div class="call-stage" id="callStage"><div class="call-audio-avatar" id="callAudioAvatar">' + avatarHTML(call.remoteProfile, "lg", undefined) + '<b>' + name + '</b><span>' + (video ? 'Video call' : 'Voice call') + '</span></div><video id="remoteCallVideo" class="remote-video" autoplay playsinline hidden></video><video id="localCallVideo" class="local-video" autoplay muted playsinline ' + (video ? '' : 'hidden') + '></video><audio id="remoteCallAudio" autoplay></audio></div><div class="call-controls"><button type="button" data-call-action="mute" id="muteCallButton">Mute mic</button>' + (video ? '<button type="button" data-call-action="camera" id="cameraCallButton">Turn camera off</button>' : '') + '<button type="button" data-call-action="screen" id="screenCallButton">Share screen</button><button type="button" class="danger" data-call-action="hangup">End call</button></div><p class="call-note">Microphone and camera are optional. You can join without them and share your screen if supported. Screen sharing requires browser permission.</p></section></div>';
+  const myName = esc(state.profile?.display_name || state.profile?.username || "You");
+  const remoteAvatar = call.remoteProfile ? avatarHTML(call.remoteProfile, "lg", undefined) : '<div class="avatar lg">Z</div>';
+  const localAvatar = avatarHTML(state.profile || {username:"You",display_name:"You"}, "lg", true);
+  $("callRoot").innerHTML = '<div class="group-call-overlay"><section class="group-call-shell" role="dialog" aria-label="ZENTRO call"><div class="group-call-grid" id="callStage">' +
+    '<div class="group-call-tile" data-private-tile="remote"><div class="group-call-avatar" id="callAudioAvatar">' + remoteAvatar + '</div><video id="remoteCallVideo" autoplay playsinline hidden></video><audio id="remoteCallAudio" autoplay></audio><span class="group-call-name">' + name + '</span></div>' +
+    '<div class="group-call-tile" data-private-tile="local"><div class="group-call-avatar" id="localCallAvatar">' + localAvatar + '</div><video id="localCallVideo" autoplay muted playsinline hidden></video><span class="group-call-name">' + myName + ' · You</span></div>' +
+    '</div><div class="group-call-footer"><span class="group-call-status" id="callStatus">' + esc(statusText || "Connecting…") + '</span>' +
+    '<button class="group-call-control" type="button" data-call-action="mute" id="muteCallButton" title="Mute microphone">🎙</button>' +
+    (video ? '<button class="group-call-control" type="button" data-call-action="camera" id="cameraCallButton" title="Toggle camera">▣</button>' : '') +
+    '<button class="group-call-control" type="button" data-call-action="screen" id="screenCallButton" title="Share screen">▤</button>' +
+    '<button class="group-call-control end" type="button" data-call-action="hangup" title="End call">☎</button></div></section></div>';
   attachCallMediaElements();
 }
 
@@ -1920,7 +1972,9 @@ function attachCallMediaElements() {
   if (local) {
     const preview = call.screenStream || call.localStream;
     if (preview) local.srcObject = preview;
-    local.hidden = !(call.mode === "video" || call.sharingScreen);
+    const hasLocalVideo = !!(preview && preview.getVideoTracks().length);
+    local.hidden = !hasLocalVideo;
+    const localAvatar = $("localCallAvatar"); if (localAvatar) localAvatar.hidden = hasLocalVideo;
   }
   if (remoteVideo) {
     const hasRemoteVideo = !!(call.remoteStream && call.remoteStream.getVideoTracks().length);
@@ -2046,7 +2100,7 @@ async function stopScreenShare(showStatus) {
 async function startCall(mode) {
   const friend = selectedProfile();
   if (!friend || state.view === "groups") { toast("Open a friend's private chat before calling.", true); return; }
-  if (callState.active || callState.incoming) { toast("Finish the current call first.", true); return; }
+  if (callState.active || callState.incoming || groupCallState.active) { toast("Finish the current call first.", true); return; }
   if (typeof RTCPeerConnection === "undefined") {
     toast("This browser does not support calls.", true); return;
   }
@@ -2166,6 +2220,297 @@ $("callRoot").addEventListener("click", async event => {
   else if (action === "screen") await toggleScreenShare();
 });
 
+
+/* ================= GROUP CHANNELS ================= */
+const groupCallState = { active:false, groupId:null, channelId:null, room:null, channel:null, localStream:null, peers:new Map(), muted:false, sharing:false, screenStream:null, screenTrack:null, localVideoSender:null };
+const GROUP_CALL_ICE = [{ urls:"stun:stun.l.google.com:19302" }];
+
+async function loadGroupChannels(groupId) {
+  if (!groupId || !db) return [];
+  const { data, error } = await db.from("zentro_group_channels")
+    .select("id,conversation_id,name,kind,created_at")
+    .eq("conversation_id", groupId).order("created_at", { ascending:true });
+  if (error) throw error;
+  state.groupChannels = data || [];
+  if (!state.selectedGroupChannelId || !state.groupChannels.some(c => c.id === state.selectedGroupChannelId)) {
+    state.selectedGroupChannelId = state.groupChannels.find(c => c.kind === "text")?.id || null;
+  }
+  renderGroupChannelList();
+  renderGroupSettingsChannels();
+  return state.groupChannels;
+}
+
+function renderGroupChannelList() {
+  const box = $("groupChannelList");
+  if (!box) return;
+  const channels = state.groupChannels || [];
+  box.innerHTML = channels.map(c => {
+    const voice = c.kind === "voice";
+    const active = state.selectedGroupChannelId === c.id;
+    return '<button class="group-channel-row ' + (active ? 'active' : '') + '" type="button" data-channel-id="' + esc(c.id) + '" data-channel-kind="' + esc(c.kind) + '"><span class="channel-symbol">' + (voice ? '◖' : '#') + '</span><span>' + esc(c.name) + '</span>' + (voice ? '<small>VOICE</small>' : '') + '</button>' + (voice ? '<button class="group-voice-join" type="button" data-join-voice="' + esc(c.id) + '">Join voice</button>' : '');
+  }).join('') || '<div class="empty-mini">No channels found. Run the group channels SQL migration.</div>';
+  box.onclick = async event => {
+    const join = event.target.closest("[data-join-voice]");
+    if (join) { await joinGroupVoice(join.dataset.joinVoice); return; }
+    const row = event.target.closest("[data-channel-id]");
+    if (row && row.dataset.channelKind === "text") {
+      state.selectedGroupChannelId = row.dataset.channelId;
+      renderGroupChannelList();
+      toast("General chat is ready.");
+    }
+  };
+}
+
+function renderGroupSettingsChannels() {
+  const box = $("groupSettingsChannels");
+  if (!box) return;
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  if (!group || group.owner_id !== state.me.id) { box.innerHTML = ""; return; }
+  const voices = (state.groupChannels || []).filter(c => c.kind === "voice");
+  box.innerHTML = voices.length ? voices.map(c => '<div class="group-settings-channel"><span>◖ ' + esc(c.name) + '</span><small>Voice</small>' + (c.name.toLowerCase() === 'voice' ? '<small>Default</small>' : '<button type="button" data-rename-group-channel="' + esc(c.id) + '">Rename</button><button type="button" data-delete-group-channel="' + esc(c.id) + '">Delete</button>') + '</div>').join('') : '<small class="settings-note">No extra voice channels yet.</small>';
+  box.querySelectorAll("[data-rename-group-channel]").forEach(button => button.addEventListener("click", async () => {
+    const channel = state.groupChannels.find(c => c.id === button.dataset.renameGroupChannel);
+    if (!channel) return;
+    const name = prompt("New voice channel name:", channel.name);
+    if (name === null) return;
+    const clean = name.trim();
+    if (clean.length < 2 || clean.length > 32) { toast("Channel name must be 2–32 characters.", true); return; }
+    try {
+      const { error } = await db.from("zentro_group_channels").update({name:clean}).eq("id",channel.id).eq("conversation_id",group.id);
+      if (error) throw error;
+      await loadGroupChannels(group.id);
+      toast("Voice channel renamed.");
+    } catch (error) { toast("Could not rename channel: " + error.message, true); }
+  }));
+  box.querySelectorAll("[data-delete-group-channel]").forEach(button => button.addEventListener("click", async () => {
+    if (!confirm("Delete this voice channel?")) return;
+    try {
+      const { error } = await db.from("zentro_group_channels").delete().eq("id", button.dataset.deleteGroupChannel).eq("conversation_id", group.id);
+      if (error) throw error;
+      await loadGroupChannels(group.id);
+      toast("Voice channel deleted.");
+    } catch (error) { toast("Could not delete channel: " + error.message, true); }
+  }));
+}
+
+async function createGroupVoiceChannel() {
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  if (!group || group.owner_id !== state.me.id) { toast("Only the group owner can create voice channels.", true); return; }
+  const name = prompt("Voice channel name:", "Voice 2");
+  if (name === null) return;
+  const clean = name.trim();
+  if (clean.length < 2 || clean.length > 32) { toast("Channel name must be 2–32 characters.", true); return; }
+  try {
+    const { error } = await db.from("zentro_group_channels").insert({ conversation_id:group.id, name:clean, kind:"voice", created_by:state.me.id });
+    if (error) throw error;
+    await loadGroupChannels(group.id);
+    toast("Voice channel created.");
+  } catch (error) { toast("Could not create channel: " + error.message + ". Run the group channels SQL first.", true); }
+}
+
+function groupCallTileHTML(profile, id, isLocal) {
+  const name = profile ? (profile.display_name || profile.username) : (isLocal ? (state.profile.display_name || state.profile.username) : "Participant");
+  const avatar = profile ? (profile.avatar_url ? '<img src="' + esc(profile.avatar_url) + '" alt="">' : esc((name || "Z").slice(0,1).toUpperCase())) : esc((name || "Z").slice(0,1).toUpperCase());
+  return '<div class="group-call-tile" data-group-tile="' + esc(id) + '"><div class="group-call-avatar">' + avatar + '</div><audio autoplay playsinline></audio><span class="group-call-name">' + esc(name) + (isLocal ? ' · You' : '') + '</span></div>';
+}
+
+function renderGroupCall(status) {
+  const group = state.groups.find(g => g.id === groupCallState.groupId);
+  if (!group) return;
+  const peers = [...groupCallState.peers.entries()];
+  let tiles = groupCallTileHTML(state.profile, "local", true);
+  peers.forEach(([id, peer]) => {
+    const p = group.members.find(m => m.id === id) || { username:"Member", display_name:"Member" };
+    tiles += groupCallTileHTML(p, id, false);
+  });
+  $("callRoot").innerHTML = '<div class="group-call-overlay"><section class="group-call-shell" role="dialog" aria-label="Group voice call"><div class="group-call-grid" id="groupCallGrid">' + tiles + '</div><div class="group-call-footer"><span class="group-call-status" id="groupCallStatus">' + esc(status || "Voice channel") + '</span><button class="group-call-control ' + (groupCallState.muted ? 'off' : '') + '" type="button" data-group-call="mute" title="Mute microphone">🎙</button><button class="group-call-control" type="button" data-group-call="screen" title="Share screen">▣</button><button class="group-call-control end" type="button" data-group-call="leave" title="Leave voice">☎</button></div></section></div>';
+  groupCallState.peers.forEach((peer, id) => {
+    if (peer.remoteStream) {
+      const tile = $("groupCallGrid")?.querySelector('[data-group-tile="' + CSS.escape(id) + '"]');
+      if (tile) {
+        const audio = tile.querySelector("audio");
+        if (audio) audio.srcObject = peer.remoteStream;
+        const avatar = tile.querySelector(".group-call-avatar");
+        if (avatar && peer.remoteStream.getVideoTracks().length) {
+          const video = document.createElement("video"); video.autoplay = true; video.playsInline = true; video.srcObject = peer.remoteStream;
+          avatar.replaceWith(video);
+        } else {
+          const existingVideo = tile.querySelector("video");
+          if (existingVideo) existingVideo.srcObject = peer.remoteStream;
+        }
+      }
+    }
+  });
+}
+
+function groupCallStatus(text) {
+  const el = $("groupCallStatus");
+  if (el) el.textContent = text;
+}
+
+async function joinDefaultGroupVoice() {
+  const voice = (state.groupChannels || []).find(c => c.kind === "voice" && c.name.toLowerCase() === "voice")
+    || (state.groupChannels || []).find(c => c.kind === "voice");
+  if (!voice) { toast("No voice channel is available. Run the group channels SQL migration.", true); return; }
+  await joinGroupVoice(voice.id);
+}
+
+async function joinGroupVoice(channelId) {
+  const group = state.groups.find(g => g.id === state.selectedGroupId);
+  if (!group || !channelId) return;
+  if (groupCallState.active || callState.active || callState.incoming) { toast("Finish your current call first.", true); return; }
+  if (typeof RTCPeerConnection === "undefined") { toast("This browser does not support voice calls.", true); return; }
+  const voiceChannel = state.groupChannels.find(c => c.id === channelId && c.kind === "voice");
+  if (!voiceChannel) { toast("Voice channel not found. Refresh the group.", true); return; }
+  groupCallState.active = true;
+  groupCallState.groupId = group.id;
+  groupCallState.channelId = channelId;
+  groupCallState.room = "zentro-group-voice-" + channelId;
+  groupCallState.peers = new Map();
+  groupCallState.localStream = new MediaStream();
+  try {
+    if (navigator.mediaDevices?.getUserMedia) {
+      try {
+        const audio = await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+        audio.getAudioTracks().forEach(t => groupCallState.localStream.addTrack(t));
+      } catch (error) { console.info("Group call joined without microphone:", error); }
+    }
+    const channel = db.channel(groupCallState.room, { config:{ broadcast:{self:false}, presence:{key:state.me.id} } });
+    groupCallState.channel = channel;
+    channel.on("presence", {event:"sync"}, () => syncGroupCallPeers());
+    channel.on("broadcast", {event:"group-signal"}, message => handleGroupCallSignal(message?.payload));
+    await subscribeToChannel(channel);
+    await channel.track({user_id:state.me.id, display_name:state.profile.display_name || state.profile.username, joined_at:Date.now()});
+    renderGroupCall("Connected to " + voiceChannel.name);
+    syncGroupCallPeers();
+  } catch (error) {
+    console.error("Group voice join error:", error);
+    toast("Could not join voice channel: " + (error.message || "unknown error"), true);
+    await leaveGroupVoice(false);
+  }
+}
+
+function syncGroupCallPeers() {
+  const call = groupCallState;
+  if (!call.active || !call.channel) return;
+  const presence = call.channel.presenceState();
+  const ids = Object.keys(presence).filter(id => id !== state.me.id && state.groups.find(g => g.id === call.groupId)?.members.some(m => m.id === id));
+  ids.forEach(id => {
+    if (state.me.id.localeCompare(id) < 0 && !call.peers.has(id)) createGroupPeer(id, true).catch(console.error);
+  });
+  for (const [id, peer] of call.peers) {
+    if (!ids.includes(id)) { try { peer.pc.close(); } catch (_) {} call.peers.delete(id); }
+  }
+  renderGroupCall("In voice · " + (ids.length + 1) + " participants");
+}
+
+async function createGroupPeer(remoteId, makeOffer) {
+  const call = groupCallState;
+  if (!call.active || call.peers.has(remoteId)) return;
+  const pc = new RTCPeerConnection({iceServers:GROUP_CALL_ICE});
+  const peer = {pc, remoteStream:new MediaStream(), pendingIce:[]};
+  call.peers.set(remoteId, peer);
+  call.localStream.getTracks().forEach(track => pc.addTrack(track, call.localStream));
+  if (!call.localStream.getAudioTracks().length) pc.addTransceiver("audio",{direction:"sendrecv"});
+  const video = pc.addTransceiver("video",{direction:"sendrecv"});
+  peer.videoSender = video.sender;
+  if (call.sharing && call.screenTrack) await peer.videoSender.replaceTrack(call.screenTrack);
+  pc.ontrack = event => {
+    const stream = event.streams?.[0];
+    if (stream) peer.remoteStream = stream;
+    else if (!peer.remoteStream.getTracks().some(t => t.id === event.track.id)) peer.remoteStream.addTrack(event.track);
+    renderGroupCall("Voice channel active");
+  };
+  pc.onicecandidate = event => {
+    if (event.candidate) sendGroupCallSignal({type:"ice",to:remoteId,candidate:event.candidate.toJSON()}).catch(console.warn);
+  };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === "failed") groupCallStatus("Connection failed — network may require a TURN relay.");
+  };
+  if (makeOffer) {
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await sendGroupCallSignal({type:"offer",to:remoteId,description:pc.localDescription});
+  }
+}
+
+async function sendGroupCallSignal(payload) {
+  if (!groupCallState.channel) return;
+  const result = await groupCallState.channel.send({type:"broadcast",event:"group-signal",payload:{...payload,from:state.me.id}});
+  if (result !== "ok") throw new Error("Could not send group call signal.");
+}
+
+async function handleGroupCallSignal(message) {
+  if (!message || message.to !== state.me.id || message.from === state.me.id || !groupCallState.active) return;
+  try {
+    let peer = groupCallState.peers.get(message.from);
+    if (message.type === "offer") {
+      if (!peer) { await createGroupPeer(message.from, false); peer = groupCallState.peers.get(message.from); }
+      await peer.pc.setRemoteDescription(message.description);
+      for (const candidate of peer.pendingIce.splice(0)) await peer.pc.addIceCandidate(candidate);
+      const answer = await peer.pc.createAnswer();
+      await peer.pc.setLocalDescription(answer);
+      await sendGroupCallSignal({type:"answer",to:message.from,description:peer.pc.localDescription});
+    } else if (message.type === "answer" && peer) {
+      await peer.pc.setRemoteDescription(message.description);
+      for (const candidate of peer.pendingIce.splice(0)) await peer.pc.addIceCandidate(candidate);
+    } else if (message.type === "ice" && message.candidate && peer) {
+      const candidate = new RTCIceCandidate(message.candidate);
+      if (peer.pc.remoteDescription) await peer.pc.addIceCandidate(candidate);
+      else peer.pendingIce.push(candidate);
+    }
+  } catch (error) { console.error("Group call signal error:",error); groupCallStatus("Call connection issue"); }
+}
+
+async function toggleGroupCallMute() {
+  groupCallState.muted = !groupCallState.muted;
+  groupCallState.localStream?.getAudioTracks().forEach(track => track.enabled = !groupCallState.muted);
+  renderGroupCall(groupCallState.muted ? "Microphone muted" : "Voice channel active");
+}
+
+async function toggleGroupCallScreen() {
+  if (!groupCallState.active) return;
+  if (groupCallState.sharing) {
+    for (const peer of groupCallState.peers.values()) await peer.videoSender?.replaceTrack(null);
+    groupCallState.screenStream?.getTracks().forEach(t=>t.stop());
+    groupCallState.screenStream = null; groupCallState.screenTrack = null; groupCallState.sharing = false; groupCallStatus("Screen sharing stopped"); return;
+  }
+  if (!navigator.mediaDevices?.getDisplayMedia) { toast("Screen sharing is not supported here.",true); return; }
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});
+    const track = stream.getVideoTracks()[0];
+    for (const peer of groupCallState.peers.values()) await peer.videoSender?.replaceTrack(track);
+    groupCallState.screenStream = stream; groupCallState.screenTrack = track; groupCallState.sharing = true;
+    track.onended = () => toggleGroupCallScreen();
+    groupCallStatus("Sharing your screen");
+  } catch(error) { toast("Could not share screen: " + (error.message || "permission denied"),true); }
+}
+
+async function leaveGroupVoice(notify=true) {
+  if (!groupCallState.active) return;
+  const call = groupCallState;
+  call.active = false;
+  call.peers.forEach(peer => { try { peer.pc.close(); } catch (_) {} });
+  call.peers.clear();
+  call.screenStream?.getTracks().forEach(t=>t.stop());
+  call.localStream?.getTracks().forEach(t=>t.stop());
+  if (call.channel) {
+    try { if (notify) await call.channel.untrack(); } catch (_) {}
+    try { await db.removeChannel(call.channel); } catch (_) {}
+  }
+  Object.assign(groupCallState,{active:false,groupId:null,channelId:null,room:null,channel:null,localStream:null,peers:new Map(),muted:false,sharing:false,screenStream:null,screenTrack:null});
+  $("callRoot").innerHTML = "";
+}
+
+$("callRoot").addEventListener("click", async event => {
+  const button = event.target.closest("[data-group-call]");
+  if (!button) return;
+  if (button.dataset.groupCall === "leave") await leaveGroupVoice(true);
+  else if (button.dataset.groupCall === "mute") await toggleGroupCallMute();
+  else if (button.dataset.groupCall === "screen") await toggleGroupCallScreen();
+});
+
+
 /* ================= SETTINGS MODAL ================= */
 function openSettings() {
   const p = state.profile || {};
@@ -2224,9 +2569,11 @@ function openGroupSettings() {
   const group = state.groups.find(g => g.id === state.selectedGroupId);
   if (!group) { toast("Select a group first.", true); return; }
   if (group.owner_id !== state.me.id) { toast("Only the group owner can edit group details.", true); return; }
-  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="Group settings"><div class="modal-head"><h3>Group settings</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div><div class="modal-body settings-body"><div class="settings-profile-row">' + groupAvatarHTML(group, 'group-settings-photo') + '<div><b>' + esc(group.name) + '</b><small>' + group.members.length + ' members</small></div></div><label class="settings-label" for="groupSettingsName">Group name</label><input class="search" id="groupSettingsName" maxlength="40" value="' + esc(group.name) + '"><label class="settings-label" for="groupSettingsPhoto">Group picture</label><input class="search" id="groupSettingsPhoto" type="file" accept="image/png,image/jpeg,image/webp"><small class="settings-note">JPG, PNG or WEBP · maximum 2 MB</small><button class="pill settings-save" id="saveGroupSettings" type="button">Save group settings</button><div class="settings-section"><h4>Members (' + group.members.length + ')</h4>' + group.members.map(m => '<div class="group-member-card">' + avatarHTML(m, 'sm', isOnline(m.id)) + '<span class="group-member-info"><b>' + esc(m.display_name || m.username) + '</b><small>@' + esc(m.username) + '</small></span>' + (m.id === group.owner_id ? '<em>Owner</em>' : '') + '</div>').join('') + '</div></div></div></div>';
+  $("modalRoot").innerHTML = '<div class="overlay" id="overlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="Group settings"><div class="modal-head"><h3>Group settings</h3><button class="icon-btn" type="button" onclick="closeModal()" aria-label="Close">✕</button></div><div class="modal-body settings-body"><div class="settings-profile-row">' + groupAvatarHTML(group, 'group-settings-photo') + '<div><b>' + esc(group.name) + '</b><small>' + group.members.length + ' members</small></div></div><label class="settings-label" for="groupSettingsName">Group name</label><input class="search" id="groupSettingsName" maxlength="40" value="' + esc(group.name) + '"><label class="settings-label" for="groupSettingsPhoto">Group picture</label><input class="search" id="groupSettingsPhoto" type="file" accept="image/png,image/jpeg,image/webp"><small class="settings-note">JPG, PNG or WEBP · maximum 2 MB</small><button class="pill settings-save" id="saveGroupSettings" type="button">Save group settings</button><div class="settings-section"><h4>Voice channels</h4><p class="settings-note">Create extra voice rooms for this group. General chat is the default text channel.</p><div id="groupSettingsChannels">Loading channels…</div><button class="pill ghost" id="addGroupVoiceChannel" type="button" style="margin-top:10px">＋ Add voice channel</button></div><div class="settings-section"><h4>Members (' + group.members.length + ')</h4>' + group.members.map(m => '<div class="group-member-card">' + avatarHTML(m, 'sm', isOnline(m.id)) + '<span class="group-member-info"><b>' + esc(m.display_name || m.username) + '</b><small>@' + esc(m.username) + '</small></span>' + (m.id === group.owner_id ? '<em>Owner</em>' : '') + '</div>').join('') + '</div></div></div></div>';
   $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
   $("saveGroupSettings").addEventListener("click", saveGroupSettings);
+  loadGroupChannels(group.id).then(() => renderGroupSettingsChannels()).catch(error => toast("Could not load channels: " + error.message, true));
+  $("addGroupVoiceChannel").addEventListener("click", createGroupVoiceChannel);
 }
 
 async function saveGroupSettings() {
@@ -2268,6 +2615,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal
 /* ================= LOGOUT ================= */
 async function logout() {
   try {
+    await leaveGroupVoice(false);
     await cleanupCall(false);
     if (callState.inbox) { await db.removeChannel(callState.inbox); callState.inbox = null; }
     if (state.presence) { await db.removeChannel(state.presence); state.presence = null; }
